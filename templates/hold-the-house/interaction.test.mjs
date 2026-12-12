@@ -109,3 +109,27 @@ test("choosing a different split pair clears consent and updates the total", asy
   assert.equal(get(".total").textContent, "$132");
   assert.ok(get("[data-rail]"));
 });
+
+test("the last listed pair stays selected through a locked hold and release", async (t) => {
+  const { get, choose, click } = await mount(t);
+  const menu = 'select[aria-label="All pairs"]';
+  const last = get(menu).options.length - 1;
+  assert.ok(last > 5);
+  assert.equal(
+    get(menu).options[last].textContent,
+    "G2 & G3 · $124\nDress circle · Clear view",
+  );
+  await choose(menu, last);
+  assert.equal(get("h3").textContent, "View from G2 & G3");
+  assert.equal(get(".total").textContent, "$124");
+  assert.equal(get("[data-rail]"), null);
+  await click("#hold");
+  assert.equal(get(menu), null);
+  assert.ok(get("#performance").disabled);
+  await click("#hold");
+  assert.equal(get(menu).selectedIndex, last);
+  assert.equal(get("#performance").disabled, false);
+  await choose("#performance", 1);
+  assert.equal(get("#hold").disabled, true);
+  assert.equal(get("#consent").checked, false);
+});

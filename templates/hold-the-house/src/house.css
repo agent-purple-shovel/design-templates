@@ -91,11 +91,70 @@
   opacity: 0;
 }
 .house .picker.small {
-  padding: 6px 0;
-  background: none;
-  border: 0;
+  padding: 7px 9px;
   font-size: 14px;
   gap: 4px;
+}
+.house .picker:has(select:enabled:hover),
+.house .picker:has(select:open) {
+  border-color: var(--wine);
+  background: var(--paper);
+}
+.house .picker:has(select:open) svg:last-of-type {
+  transform: rotate(180deg);
+}
+.house .picker select:disabled {
+  cursor: default;
+}
+@supports (appearance: base-select) and selector(::picker(select)) {
+  .house .picker select,
+  .house .picker select::picker(select) {
+    appearance: base-select;
+  }
+  .house .picker select::picker(select) {
+    margin-block: 7px;
+    padding: 5px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px #391e2133;
+    background: #fffcf3;
+    color: #391e21;
+    font:
+      15px/1.35 Arial,
+      sans-serif;
+    max-block-size: min(20rem, 48dvh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-color: var(--wine) var(--paper);
+  }
+  .house .small select::picker(select) {
+    inline-size: min(21rem, 92vw);
+  }
+  .house .small option {
+    white-space: pre-line;
+  }
+  .house .small option + option {
+    border-top: 1px dashed #e8d9c1;
+  }
+  .house .picker option {
+    padding: 10px;
+    min-height: 44px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .house .picker option:checked {
+    background: var(--green);
+    color: white;
+    font-weight: bold;
+  }
+  .house .picker option:hover,
+  .house .picker option:focus {
+    background: var(--wine);
+    color: white;
+    outline-color: var(--paper);
+    outline-offset: -4px;
+  }
 }
 .house .layout {
   display: grid;

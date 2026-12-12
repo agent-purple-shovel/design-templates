@@ -116,8 +116,7 @@ export default function App({ shows = programme }: { shows?: Performance[] }) {
                       >
                         {list.map((p, i) => (
                           <option key={p.label} value={i}>
-                            {p.label} · {section(p)} · {viewName(p)} · $
-                            {p.price}
+                            {`${p.label} · $${p.price}\n${section(p)} · ${viewName(p)}`}
                           </option>
                         ))}
                       </select>
