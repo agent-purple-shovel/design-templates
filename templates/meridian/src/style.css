@@ -739,6 +739,9 @@
   .meridian-preview ~ .meridian-panel {
     max-height: min(452px, 54dvh);
   }
+  .meridian-preview .meridian-tools {
+    display: flex;
+  }
   .meridian-preview .meridian-zoom {
     display: none;
   }
