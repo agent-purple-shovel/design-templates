@@ -1,0 +1,652 @@
+.haven-app {
+  --haven-ink: #f7f6ff;
+  --haven-muted: #b3b6d0;
+  --haven-purple: #bdaaff;
+  --haven-line: #ffffff1a;
+  color-scheme: dark;
+  background:
+    radial-gradient(ellipse at 34% 46%, #303164 0%, transparent 49%),
+    linear-gradient(135deg, #13152c, #0d1022 80%);
+  min-height: calc(100svh - 48px);
+  box-shadow: 0 48px #0d1022;
+  font:
+    15px/1.4 "Inter",
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.015em;
+  color: var(--haven-ink);
+  padding-bottom: 32px;
+}
+.haven-app * {
+  box-sizing: border-box;
+}
+.haven-app :is(h1, h2, h3, p) {
+  margin: 0;
+}
+.haven-app svg {
+  display: block;
+  flex-shrink: 0;
+}
+.haven-app button {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
+}
+.haven-app button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+.haven-app button:enabled:active {
+  transform: scale(0.97);
+}
+.haven-app :focus-visible {
+  outline: 3px solid #dfd3ff;
+  outline-offset: 4px;
+}
+.haven-wrap {
+  width: min(1180px, 90%);
+  margin: auto;
+}
+.haven-app header {
+  border-bottom: 1px solid var(--haven-line);
+  background: #10122599;
+}
+.haven-bar,
+.haven-row,
+.haven-summary,
+.haven-weather,
+.haven-place,
+.haven-save,
+.haven-slider,
+.haven-tones,
+.haven-temp,
+.haven-temp span,
+.haven-pin {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.haven-bar {
+  height: 76px;
+}
+.haven-bar > svg,
+.haven-app h1 span,
+.haven-weather svg {
+  color: var(--haven-purple);
+}
+.haven-bar b {
+  font-size: 25px;
+  letter-spacing: -0.05em;
+  font-weight: 650;
+}
+.haven-place {
+  margin-left: 14px;
+  padding-left: 23px;
+  border-left: 1px solid var(--haven-line);
+  font-weight: 500;
+  color: #d6d7ed;
+  gap: 7px;
+}
+.haven-weather {
+  margin-left: auto;
+  font-weight: 550;
+}
+.haven-weather span {
+  color: var(--haven-muted);
+  font-weight: 400;
+}
+.haven-avatar,
+.haven-round,
+.haven-room-icon {
+  display: grid;
+  place-items: center;
+}
+.haven-avatar {
+  margin-left: 16px;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #e2c9ff, #ada6ff);
+  color: #312857;
+  width: 37px;
+  height: 37px;
+  font-size: 13px;
+  font-weight: 650;
+}
+.haven-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(340px, 32%, 385px);
+  gap: 4%;
+  align-items: center;
+  padding: 36px 0 18px;
+}
+.haven-app h1 {
+  font-weight: 500;
+  font-size: clamp(30px, 3vw, 42px);
+  line-height: 1.2;
+  letter-spacing: -0.047em;
+}
+.haven-summary {
+  font-size: 14px;
+  color: var(--haven-muted);
+  margin-top: 12px;
+  gap: 7px;
+}
+.haven-summary i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #737799;
+  margin: 0 5px;
+}
+.haven-summary svg:first-child,
+.haven-gold {
+  color: #ffd48f;
+}
+.haven-house {
+  position: relative;
+  width: 100%;
+  max-width: 740px;
+  margin: auto;
+  isolation: isolate;
+}
+.haven-house:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(#acafff 1px, transparent 1.2px),
+    radial-gradient(#787fb6 0.8px, transparent 1px);
+  background-position:
+    5px 3px,
+    20px 39px;
+  background-size:
+    111px 97px,
+    79px 59px;
+  opacity: 0.32;
+  z-index: -1;
+  mask-image: radial-gradient(ellipse, #000 50%, transparent 78%);
+}
+.haven-house > svg {
+  width: 100%;
+  filter: saturate(1.25) contrast(1.08) drop-shadow(0 24px 17px #090b2180);
+}
+.haven-hit {
+  cursor: pointer;
+}
+.haven-shade {
+  transition: opacity 0.27s;
+}
+.haven-app .haven-pin {
+  position: absolute;
+  translate: -50% -50%;
+  border-radius: 40px;
+  padding: 9px 15px;
+  gap: 8px;
+  white-space: nowrap;
+  font-size: 13px;
+  background: #191b36f5;
+  border: 1px solid #ffffff38;
+  font-weight: 550;
+  box-shadow: 0 5px 14px #080b2559;
+}
+.haven-pin span,
+.haven-tones span {
+  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+  background: #8386a6;
+  box-shadow: 0 0 9px #ffffff33;
+}
+.haven-app .haven-pin[aria-pressed="true"] {
+  color: #231939;
+  background: #cbbbff;
+  border-color: #f2e7ff;
+  box-shadow:
+    0 0 0 5px #aa97ff30,
+    0 6px 12px #11122a66;
+}
+.haven-panel,
+.haven-dialog {
+  border-radius: 26px;
+  border: 1px solid #ffffff20;
+  background: linear-gradient(140deg, #272945, #191b32);
+  box-shadow: 0 20px 50px #07091d33;
+  padding: 26px;
+}
+.haven-room-icon {
+  width: 44px;
+  height: 44px;
+  background: #ad94ff24;
+  color: var(--haven-purple);
+  border-radius: 14px;
+}
+.haven-app h2 {
+  font-weight: 580;
+  font-size: 22px;
+  letter-spacing: -0.035em;
+}
+.haven-row :is(h2, h3) {
+  margin-right: auto;
+}
+.haven-app .haven-round {
+  border-radius: 50%;
+  background: #ffffff08;
+  border: 1px solid #ffffff21;
+  width: 34px;
+  height: 34px;
+}
+.haven-round svg {
+  width: 18px;
+}
+.haven-section {
+  margin-top: 24px;
+  border-top: 1px solid var(--haven-line);
+  padding-top: 23px;
+}
+.haven-section .haven-row > svg {
+  width: 20px;
+}
+.haven-app h3 {
+  font-size: 17px;
+  font-weight: 550;
+}
+.haven-blue,
+.haven-summary svg:last-of-type {
+  color: #9bcaff;
+}
+.haven-app .haven-switch {
+  width: 46px;
+  height: 26px;
+  position: relative;
+  border-radius: 30px;
+  background: #53546f;
+}
+.haven-switch span {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  left: 3px;
+  top: 3px;
+  transition: translate 0.2s;
+  box-shadow: 0 2px 3px #0002;
+}
+.haven-switch[aria-checked="true"] span {
+  translate: 20px 0;
+}
+.haven-app .haven-switch[aria-checked="true"] {
+  background: #ae93ff;
+}
+.haven-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--haven-muted);
+  margin: 22px 0 3px;
+}
+.haven-label strong {
+  color: var(--haven-ink);
+  font-weight: 550;
+}
+.haven-slider {
+  height: 36px;
+  color: #ffd58e;
+  gap: 14px;
+}
+.haven-slider input {
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  cursor: pointer;
+  height: 36px;
+  border-radius: 10px;
+  outline-offset: 7px;
+}
+.haven-slider input::-webkit-slider-thumb {
+  appearance: none;
+  background: white;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  box-shadow: 0 1px 8px #17132666;
+}
+.haven-tones {
+  gap: 5px;
+  background: #0a0e2288;
+  border-radius: 13px;
+  padding: 4px;
+  margin-top: 16px;
+}
+.haven-tones button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  flex: 1;
+  font-size: 13px;
+  color: var(--haven-muted);
+  font-weight: 500;
+  height: 36px;
+  border-radius: 10px;
+}
+.haven-tones button[aria-pressed="true"] {
+  background: #41415f;
+  color: white;
+}
+.haven-tones span {
+  background: #ffbf79;
+  width: 11px;
+  height: 11px;
+}
+.haven-tones button:nth-child(2) span {
+  background: #fff1d3;
+}
+.haven-tones button:last-child span {
+  background: #a4d7ff;
+}
+.haven-temp {
+  justify-content: space-between;
+  margin: 21px 8px 0;
+  text-align: center;
+}
+.haven-temp strong {
+  font-size: 44px;
+  font-weight: 450;
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+}
+.haven-temp small {
+  font-size: 28px;
+}
+.haven-temp span {
+  font-size: 13px;
+  gap: 4px;
+  justify-content: center;
+  margin-top: 6px;
+}
+.haven-temp .haven-round {
+  height: 44px;
+  width: 44px;
+}
+.haven-temp svg {
+  stroke-width: 2;
+}
+.haven-scenes {
+  margin-top: 5px;
+}
+.haven-app .haven-save {
+  font-size: 14px;
+  color: var(--haven-purple);
+  font-weight: 550;
+  gap: 6px;
+  padding: 8px 0 8px 8px;
+}
+.haven-save:hover {
+  color: white;
+}
+.haven-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.haven-grid button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid #ffffff20;
+  border-radius: 18px;
+  padding: 17px 20px;
+  background: linear-gradient(115deg, #24243e 32%, #484075);
+  font-size: 16px;
+  font-weight: 550;
+  --haven-accent: #cec0ff;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.haven-grid button:first-child {
+  background: linear-gradient(115deg, #372746 25%, #954f67);
+  --haven-accent: #ffc28c;
+}
+.haven-grid button:nth-child(3) {
+  background: linear-gradient(115deg, #1d233e 30%, #33487c);
+  --haven-accent: #a2caff;
+}
+.haven-grid button:nth-child(4) {
+  background: linear-gradient(120deg, #273341 25%, #567776);
+  --haven-accent: #ffdd94;
+}
+.haven-grid svg {
+  color: var(--haven-accent);
+}
+.haven-art {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  z-index: -1;
+  opacity: 0.7;
+  mask-image: linear-gradient(90deg, transparent, #000 65%);
+}
+.haven-grid [aria-pressed="true"] {
+  border-color: var(--haven-accent);
+  box-shadow: inset 0 0 0 1px var(--haven-accent);
+}
+.haven-grid .lucide-check {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background: var(--haven-accent);
+  color: #201b30;
+  border-radius: 50%;
+  padding: 3px;
+  width: 19px;
+  height: 19px;
+}
+.haven-dialog {
+  width: min(390px, 92%);
+  margin: auto;
+  color: inherit;
+}
+.haven-dialog::backdrop {
+  background: #080a20bb;
+  backdrop-filter: blur(6px);
+}
+.haven-dialog p {
+  margin: 16px 0;
+  color: var(--haven-muted);
+}
+.haven-dialog input,
+.haven-dialog .haven-submit {
+  display: block;
+  border-radius: 12px;
+  padding: 12px;
+  width: 100%;
+  margin-top: 10px;
+  background: #141529;
+  border: 1px solid var(--haven-line);
+}
+.haven-dialog .haven-submit {
+  margin-top: 22px;
+  background: var(--haven-purple);
+  font-weight: 600;
+  color: #191731;
+}
+.haven-dialog [role="alert"] {
+  color: #ffb6ac;
+}
+@media (hover: hover) {
+  .haven-app :is(.haven-pin, .haven-grid button, .haven-round):enabled:hover {
+    border-color: white;
+    transform: translateY(-2px);
+  }
+  .haven-tones button:hover {
+    background: #ffffff14;
+  }
+}
+@media (max-width: 1050px) {
+  .haven-main {
+    gap: 2%;
+  }
+  .haven-wrap {
+    width: 94%;
+  }
+  .haven-panel {
+    padding: 21px;
+  }
+  .haven-app .haven-pin {
+    font-size: 12px;
+    padding: 7px 10px;
+  }
+  .haven-grid {
+    gap: 10px;
+  }
+}
+@media (max-width: 820px) {
+  .haven-wrap {
+    width: min(91%, 600px);
+  }
+  .haven-bar {
+    height: 64px;
+  }
+  .haven-main {
+    display: block;
+    padding: 24px 0;
+  }
+  .haven-house {
+    margin: 14px auto 6px;
+  }
+  .haven-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .haven-grid button {
+    padding: 14px;
+    font-size: 14px;
+  }
+  .haven-art {
+    height: 80%;
+    opacity: 0.49;
+  }
+  .haven-place {
+    display: none;
+  }
+  .haven-app .haven-round {
+    width: 40px;
+    height: 40px;
+  }
+  .haven-app .haven-switch:before {
+    content: "";
+    position: absolute;
+    inset: -9px 0;
+  }
+}
+@media (max-width: 520px) {
+  .haven-bar {
+    gap: 6px;
+  }
+  .haven-bar b {
+    font-size: 21px;
+  }
+  .haven-bar > svg,
+  .haven-avatar {
+    width: 31px;
+    height: 31px;
+  }
+  .haven-avatar {
+    font-size: 11px;
+    margin-left: 7px;
+  }
+  .haven-weather {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .haven-app h1 {
+    font-size: clamp(24px, 7vw, 30px);
+  }
+  .haven-summary {
+    font-size: 12px;
+    gap: 4px;
+    margin-top: 7px;
+  }
+  .haven-app .haven-pin {
+    font-size: 11px;
+    padding: 6px 9px;
+    gap: 5px;
+  }
+  .haven-pin:before {
+    content: "";
+    position: absolute;
+    inset: -6px 0;
+  }
+  .haven-app h2 {
+    font-size: 19px;
+  }
+  .haven-panel {
+    padding: 18px;
+  }
+  .haven-section {
+    margin-top: 16px;
+    padding-top: 16px;
+  }
+  .haven-label {
+    margin-top: 14px;
+  }
+  .haven-tones {
+    margin-top: 9px;
+    gap: 2px;
+  }
+  .haven-tones button {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .haven-temp {
+    margin-top: 13px;
+  }
+  .haven-row {
+    gap: 7px;
+  }
+  .haven-temp strong {
+    font-size: 38px;
+  }
+  .haven-room-icon {
+    width: 37px;
+    height: 37px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .haven-app * {
+    transition: none !important;
+  }
+}
+
+@media (min-width: 821px) and (max-height: 920px) {
+  .haven-main {
+    padding: 20px 0 6px;
+  }
+  .haven-house {
+    max-width: min(100%, max(535px, calc((100svh - 387px) * 1.45)));
+  }
+  .haven-bar {
+    height: 64px;
+  }
+  .haven-grid {
+    margin-top: 9px;
+  }
+  .haven-grid button {
+    padding: 13px 18px;
+  }
+  .haven-app {
+    padding-bottom: 18px;
+  }
+}
