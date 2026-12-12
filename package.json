@@ -1,0 +1,28 @@
+{
+  "name": "design-templates",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "check": "tsc --noEmit && tsx --test scripts/*.test.mjs templates/*/*.test.mjs && node scripts/catalogue.mjs",
+    "package": "npm run check && node scripts/package.mjs",
+    "lint": "prettier --check ."
+  },
+  "dependencies": {
+    "lucide-react": "^1.90.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^31.2.0",
+    "prettier": "^3.10.2",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.2"
+  }
+}
