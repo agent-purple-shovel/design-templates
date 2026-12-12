@@ -833,3 +833,43 @@
     height: 34px;
   }
 }
+@supports (appearance: base-select) {
+  .pulse-dialog select,
+  .pulse-dialog select::picker(select) {
+    appearance: base-select;
+  }
+  .pulse-dialog select {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pulse-dialog select::picker(select) {
+    background: white;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 5px;
+    margin-block: 5px;
+    box-shadow: 0 8px 24px #0002;
+    max-height: min(45dvh, 320px);
+    max-width: calc(100vw - 16px);
+  }
+  .pulse-dialog select option {
+    padding: 9px 12px;
+    min-height: 40px;
+    border-radius: 7px;
+    font: 500 14px/1.4 system-ui;
+    cursor: pointer;
+  }
+  .pulse-dialog select option:checked {
+    color: var(--teal);
+    font-weight: 650;
+  }
+  .pulse-dialog select option:is(:hover, :focus-visible, :checked) {
+    background: color-mix(in srgb, var(--teal) 10%, white);
+  }
+  .pulse-dialog select option:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: -2px;
+  }
+}
