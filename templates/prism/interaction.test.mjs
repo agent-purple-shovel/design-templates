@@ -113,6 +113,16 @@ test("drag, inspect, regroup, filter, recover and undo without corrupting the ch
     find(".prism-overview strong").textContent,
     format("Orders", sum(filtered)),
   );
+  // Selecting the last missing value removes the filter entirely.
+  await click(".prism-toolbar > button:last-child");
+  await choose("dialog", "Mobile");
+  await choose("dialog", "Apply filters");
+  assert.equal(find(".prism-applied"), null);
+  assert.equal(
+    find(".prism-overview strong").textContent,
+    format("Orders", sum(records)),
+  );
+  await byName("Undo");
   await click(".prism-hit");
   assert.equal(
     find(".prism-tooltip b").textContent,

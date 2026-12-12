@@ -240,13 +240,12 @@ export function Filter({
                 key={item}
                 aria-pressed={checked}
                 onClick={() => {
-                  const next = {
-                    ...filters,
-                    [key]: checked
-                      ? list.filter((s) => s !== item)
-                      : [...list, item],
-                  };
-                  if (next[key].length === values[key].length) delete next[key];
+                  const selection = checked
+                    ? list.filter((s) => s !== item)
+                    : [...list, item];
+                  const next = { ...filters };
+                  if (selection.length === values[key].length) delete next[key];
+                  else next[key] = selection;
                   setFilters(next);
                 }}
               >
