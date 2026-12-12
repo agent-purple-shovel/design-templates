@@ -1,0 +1,749 @@
+.talent-app {
+  --ink: #341937;
+  --sub: #756473;
+  --line: #e6dcd6;
+  --paper: #fffdf9;
+  --tint: #ffede1;
+  --orange: #f67443;
+  background: #faf6f0;
+  color: var(--ink);
+  min-height: calc(100dvh - 48px);
+  font:
+    15px/1.4 Arial,
+    sans-serif;
+}
+.talent-app :where(button, input, textarea, fieldset) {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+}
+.talent-app * {
+  box-sizing: border-box;
+}
+.talent-app :is(h1, h2, p, ol, fieldset, legend) {
+  padding: 0;
+  margin: 0;
+}
+.talent-app button {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-weight: 600;
+  color: inherit;
+  border-radius: 10px;
+  transition: background 0.15s;
+}
+.talent-app button:hover {
+  background: #3516370d;
+}
+.talent-app button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+.talent-app :focus-visible {
+  outline: 3px solid #8342b0;
+  outline-offset: 2px;
+}
+.talent-app svg {
+  flex: none;
+}
+.talent-wrap {
+  width: min(1360px, 94%);
+  margin: auto;
+}
+.talent-between,
+.talent-line,
+.talent-brand,
+.talent-actions,
+.talent-facts,
+.talent-facts span,
+.talent-search,
+.talent-total,
+.talent-rating,
+.talent-undo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.talent-between {
+  justify-content: space-between;
+}
+.talent-app header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.talent-app header .talent-wrap {
+  height: 74px;
+}
+.talent-brand {
+  font-size: 32px;
+  letter-spacing: -2px;
+  font-weight: 800;
+  gap: 9px;
+}
+.talent-brand svg {
+  fill: var(--ink);
+}
+.talent-account {
+  font-weight: 600;
+  font-size: 14px;
+  gap: 18px;
+}
+.talent-initials {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  background: #ebd9f5;
+  border-radius: 100%;
+  font-size: 13px;
+}
+.talent-layout {
+  display: grid;
+  grid-template-columns: clamp(336px, 28vw, 390px) 1fr;
+  gap: clamp(22px, 2.4vw, 40px);
+  padding: 30px 0 48px;
+}
+.talent-app aside,
+.talent-profile,
+.talent-cards article {
+  border-radius: 22px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.talent-app aside {
+  padding: 16px 12px;
+  align-self: start;
+}
+.talent-app h2 {
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: -1px;
+}
+.talent-roster-title {
+  padding: 3px 10px 0;
+}
+.talent-roster-title small {
+  vertical-align: middle;
+  display: inline-block;
+  font-size: 13px;
+  letter-spacing: 0;
+  background: #f2ebe6;
+  border-radius: 50px;
+  padding: 2px 9px;
+  margin-left: 4px;
+}
+.talent-menu {
+  position: relative;
+}
+.talent-menu > button,
+.talent-square,
+.talent-compare,
+.talent-actions > button {
+  border: 1px solid var(--line);
+  width: 38px;
+  height: 38px;
+}
+.talent-options {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  width: 190px;
+  z-index: 5;
+  padding: 6px;
+  border-radius: 15px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  box-shadow: 0 10px 30px #321d3826;
+  max-height: 45dvh;
+  overflow: auto;
+}
+.talent-options button {
+  justify-content: space-between;
+  height: 42px;
+  padding: 0 12px;
+  width: 100%;
+  font-size: 14px;
+}
+.talent-options button[aria-pressed="true"],
+.talent-clear {
+  background: var(--tint);
+}
+.talent-search {
+  margin: 16px 10px;
+  gap: 9px;
+  background: #faf7f3;
+  height: 44px;
+  border: 1px solid var(--line);
+  padding: 0 12px;
+  border-radius: 12px;
+  color: var(--sub);
+}
+.talent-search input {
+  min-width: 0;
+  flex: 1;
+  color: var(--ink);
+  font-size: 14px;
+}
+.talent-search input::placeholder {
+  color: var(--sub);
+}
+.talent-search button {
+  height: 36px;
+  width: 28px;
+}
+.talent-clear {
+  margin: 0 10px 10px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+.talent-app .talent-entry {
+  width: 100%;
+  padding: 17px 11px;
+  gap: 11px;
+  text-align: left;
+  border: 1px solid transparent;
+  border-radius: 14px;
+}
+.talent-app .talent-entry[aria-current] {
+  background: #ffe5d2;
+  border-color: #ffbb90;
+}
+.talent-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.talent-who {
+  flex: 1;
+}
+.talent-who strong {
+  display: block;
+  font-size: 16px;
+  letter-spacing: -0.4px;
+}
+.talent-who small,
+.talent-total small {
+  display: block;
+  font-size: 13px;
+  color: var(--sub);
+  font-weight: 400;
+  margin-top: 3px;
+}
+.talent-badge {
+  font-size: 12px;
+  border-radius: 30px;
+  padding: 5px 10px;
+  font-weight: 600;
+  background: #efeae6;
+  color: #695965;
+}
+.talent-stage1 {
+  background: #e1edfa;
+  color: #35587b;
+}
+.talent-stage2 {
+  background: #ebdef7;
+  color: #5e357a;
+}
+.talent-stage3,
+.talent-stage4 {
+  background: #dcefdc;
+  color: #2f6247;
+}
+.talent-empty {
+  padding: 40px 0;
+  text-align: center;
+}
+.talent-empty button {
+  margin: 12px auto;
+  text-decoration: underline;
+  padding: 10px;
+}
+.talent-mobile {
+  display: none;
+}
+.talent-app main {
+  min-width: 0;
+}
+.talent-profile {
+  border: 0;
+  background: #ffbd8e;
+}
+.talent-hero {
+  position: relative;
+}
+.talent-copy {
+  position: relative;
+  padding: clamp(30px, 3vw, 48px);
+}
+.talent-app h1 {
+  font-size: clamp(44px, 5.3vw, 78px);
+  letter-spacing: -0.073em;
+  line-height: 1.05;
+  font-weight: 750;
+  max-width: 66%;
+  text-wrap: balance;
+}
+.talent-role {
+  font-size: clamp(18px, 1.55vw, 23px);
+  margin: 8px 0 16px;
+  letter-spacing: -0.6px;
+}
+.talent-facts {
+  font-size: 14px;
+  gap: 20px;
+}
+.talent-facts span {
+  gap: 6px;
+}
+.talent-facts svg {
+  width: 17px;
+  height: 17px;
+}
+.talent-actions {
+  margin-top: 30px;
+}
+.talent-actions .talent-menu > button,
+.talent-app .talent-primary {
+  background: var(--ink);
+  color: white;
+  border: 0;
+  height: 46px;
+  width: auto;
+  padding: 0 20px;
+  gap: 14px;
+  border-radius: 13px;
+}
+.talent-actions .talent-menu > button:hover,
+.talent-app .talent-primary:hover {
+  background: #583253;
+}
+.talent-actions .talent-options {
+  left: 0;
+}
+.talent-actions > button {
+  height: 46px;
+  width: 46px;
+  border-color: #53253566;
+  border-radius: 13px;
+}
+.talent-picture {
+  position: absolute;
+  inset: 0 2% 0 auto;
+  width: 43%;
+  overflow: hidden;
+}
+.talent-art,
+.talent-stars {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+}
+.talent-profile ol {
+  display: flex;
+  background: #ffddc2;
+  border-radius: 0 0 22px 22px;
+  padding: 24px 6%;
+  list-style: none;
+}
+.talent-profile li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #74584e;
+  font-size: 14px;
+}
+.talent-profile li + li {
+  flex: 1;
+}
+.talent-profile li + li:before {
+  content: "";
+  height: 1px;
+  background: #cea98d;
+  flex: 1;
+  margin: 0 8px 0 16px;
+}
+.talent-profile li.talent-past {
+  color: var(--ink);
+  font-weight: 600;
+}
+.talent-profile li.talent-past:before,
+.talent-past span {
+  background: var(--ink);
+}
+.talent-profile li span {
+  width: 20px;
+  height: 20px;
+  border: 1px solid #b28a73;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: white;
+}
+.talent-profile .talent-past span {
+  border-color: var(--ink);
+}
+.talent-profile li[aria-current] span {
+  box-shadow: inset 0 0 0 4px #ffddc2;
+  border-width: 2px;
+}
+.talent-undo {
+  margin-top: 12px;
+  justify-content: space-between;
+  background: #eddff4;
+  padding: 6px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.talent-undo button {
+  padding: 8px;
+}
+.talent-heading {
+  margin: 30px 0 18px;
+}
+.talent-compare {
+  width: auto;
+  background: var(--paper);
+  font-size: 14px;
+  padding: 0 14px;
+  height: 42px;
+}
+.talent-compare span {
+  margin-left: -4px;
+}
+.talent-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.talent-heading + p {
+  margin-bottom: 16px;
+  color: var(--sub);
+}
+.talent-cards article {
+  min-width: 0;
+  padding: clamp(17px, 1.8vw, 28px);
+}
+.talent-square svg {
+  width: 18px;
+}
+.talent-total {
+  margin: 20px 0 12px;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  gap: 6px;
+}
+.talent-total svg {
+  color: #ed6a33;
+}
+.talent-total small {
+  letter-spacing: 0;
+  font-size: 15px;
+}
+.talent-rating {
+  margin-top: 10px;
+  font-size: 14px;
+}
+.talent-rating span {
+  margin-left: auto;
+  display: flex;
+  width: 45%;
+  gap: 4px;
+}
+.talent-rating i {
+  flex: 1;
+  height: 8px;
+  border-radius: 5px;
+  background: #eee7e2;
+}
+.talent-rating .talent-on {
+  background: var(--orange);
+}
+.talent-cards p,
+.talent-modal p {
+  color: var(--sub);
+  font-size: 15px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.talent-cards p {
+  margin-top: 21px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.talent-add {
+  margin: 32px auto 10px;
+  background: var(--tint);
+  padding: 12px 18px;
+}
+.talent-modal {
+  margin: auto;
+  padding: 24px;
+  background: var(--paper);
+  color: var(--ink);
+  width: min(94%, 460px);
+  border: 0;
+  border-radius: 20px;
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+}
+.talent-modal::backdrop {
+  background: #27132988;
+}
+.talent-modal form,
+.talent-modal fieldset,
+.talent-modal section,
+.talent-modal table {
+  margin: 16px 0;
+}
+.talent-modal form {
+  margin-bottom: 0;
+}
+.talent-modal legend,
+.talent-modal label,
+.talent-modal th {
+  font-weight: bold;
+  font-size: 14px;
+}
+.talent-modal fieldset button {
+  flex: 1;
+  border: 1px solid var(--line);
+  height: 40px;
+  margin-top: 6px;
+}
+.talent-modal fieldset button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.talent-modal textarea {
+  margin: 6px 0 16px;
+  display: block;
+  font-weight: 400;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  width: 100%;
+  font-size: 16px;
+}
+.talent-modal [role="alert"] {
+  color: #a12a25;
+  margin-bottom: 12px;
+}
+.talent-modal table {
+  width: 100%;
+  text-align: left;
+}
+.talent-modal :is(th, td) {
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--line);
+}
+.talent-gap {
+  background: var(--tint);
+}
+.talent-roster {
+  margin: 10px -10px;
+  min-height: 55dvh;
+}
+@media (max-width: 1150px) {
+  .talent-profile ol {
+    padding: 20px 3%;
+  }
+  .talent-profile li {
+    gap: 5px;
+    font-size: 13px;
+  }
+  .talent-profile li + li:before {
+    margin: 0 4px 0 9px;
+  }
+  .talent-facts {
+    gap: 10px;
+    font-size: 13px;
+  }
+  .talent-cards {
+    gap: 12px;
+  }
+  .talent-rating span {
+    width: 38%;
+  }
+  .talent-picture {
+    right: 0;
+  }
+}
+@media (max-width: 1000px) {
+  .talent-layout {
+    display: block;
+    padding-top: 12px;
+  }
+  .talent-app aside {
+    display: none;
+  }
+  .talent-mobile {
+    display: flex;
+    margin-bottom: 12px;
+  }
+  .talent-mobile button {
+    height: 42px;
+    padding: 0 8px;
+  }
+  .talent-mobile svg {
+    width: 19px;
+  }
+  .talent-search input {
+    font-size: 16px;
+  }
+}
+@media (max-width: 660px) {
+  .talent-wrap {
+    width: 92%;
+  }
+  .talent-app header .talent-wrap {
+    height: 60px;
+  }
+  .talent-brand {
+    font-size: 27px;
+  }
+  .talent-brand svg,
+  .talent-initials {
+    width: 32px;
+    height: 32px;
+  }
+  .talent-account {
+    font-size: 13px;
+    gap: 10px;
+  }
+  .talent-layout {
+    padding-top: 6px;
+  }
+  .talent-mobile {
+    margin-bottom: 6px;
+  }
+  .talent-copy {
+    padding: 23px 18px 18px;
+  }
+  .talent-app h1 {
+    font-size: clamp(32px, 8.8vw, 48px);
+    max-width: 67%;
+  }
+  .talent-role {
+    font-size: 15px;
+    margin: 5px 0 16px;
+  }
+  .talent-facts {
+    display: grid;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .talent-facts svg {
+    width: 15px;
+    height: 15px;
+  }
+  .talent-picture {
+    width: 52%;
+    right: 0;
+  }
+  .talent-actions {
+    margin-top: 20px;
+    gap: 7px;
+  }
+  .talent-actions .talent-menu > button,
+  .talent-actions > button {
+    height: 41px;
+    font-size: 13px;
+    gap: 6px;
+    border-radius: 10px;
+  }
+  .talent-actions .talent-menu > button {
+    padding: 0 11px;
+  }
+  .talent-actions > button {
+    width: 38px;
+  }
+  .talent-profile ol {
+    padding: 16px 1%;
+  }
+  .talent-profile li {
+    position: relative;
+    flex: 1;
+    flex-direction: column;
+    font-size: clamp(10px, 2.75vw, 13px);
+  }
+  .talent-profile li + li:before {
+    position: absolute;
+    width: calc(100% - 28px);
+    top: 10px;
+    right: calc(50% + 14px);
+    margin: 0;
+  }
+  .talent-heading {
+    margin: 22px 0 12px;
+    gap: 6px;
+  }
+  .talent-app h2 {
+    font-size: 20px;
+    letter-spacing: -0.8px;
+  }
+  .talent-compare {
+    font-size: 13px;
+    gap: 5px;
+    padding: 0 9px;
+  }
+  .talent-compare span {
+    display: none;
+  }
+  .talent-cards {
+    grid-template-columns: 1fr;
+  }
+  .talent-cards article {
+    padding: 20px;
+  }
+  .talent-rating span {
+    width: 43%;
+  }
+  .talent-modal {
+    padding: 18px;
+  }
+  .talent-app .talent-entry {
+    padding: 13px 7px;
+    gap: 8px;
+  }
+  .talent-roster .talent-who small {
+    font-size: 12px;
+  }
+  .talent-badge {
+    font-size: 11px;
+    padding: 4px 7px;
+  }
+}
+@media (max-width: 380px) {
+  .talent-picture {
+    width: 45%;
+  }
+  .talent-app h2 {
+    font-size: 18px;
+  }
+  .talent-role {
+    font-size: 14px;
+  }
+  .talent-copy {
+    padding-left: 14px;
+  }
+  .talent-heading button {
+    padding: 0 6px;
+    font-size: 12px;
+  }
+  .talent-rays {
+    display: none;
+  }
+  .talent-actions .talent-menu > button {
+    padding: 0 8px;
+  }
+}
