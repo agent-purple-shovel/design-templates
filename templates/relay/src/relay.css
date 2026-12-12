@@ -1,0 +1,750 @@
+.relay-app {
+  --purple: #6440ca;
+  --ink: #262238;
+  --dim: #6e687e;
+  --line: #eae7f1;
+  --wash: #f0ebff;
+  font:
+    14px/1.45 "Inter",
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  letter-spacing: -0.012em;
+  background: linear-gradient(115deg, #ede8ff, #f5f3ff 75%, #eae3ff);
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 18px 18px;
+  text-align: left;
+}
+.relay-app * {
+  box-sizing: border-box;
+}
+.relay-app :is(p, h1, h2, h3) {
+  margin: 0;
+}
+.relay-app :is(button, summary) {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  list-style: none;
+  font-weight: 550;
+}
+.relay-app summary::-webkit-details-marker {
+  display: none;
+}
+.relay-app :is(button, textarea, input) {
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  border: none;
+  padding: 0;
+}
+.relay-app :is(button, summary):hover {
+  color: var(--purple);
+}
+.relay-app :focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: -2px;
+}
+.relay-app :is(h1, h2):focus {
+  outline: none;
+}
+.relay-app :is(strong, b, h1, h2, h3) {
+  font-weight: 650;
+}
+.relay-app svg {
+  flex: none;
+}
+.relay-avatar {
+  border-radius: 50%;
+}
+.relay-top,
+.relay-brand,
+.relay-top nav,
+.relay-agent,
+.relay-head,
+.relay-listTitle,
+.relay-line,
+.relay-search,
+.relay-profile header,
+.relay-meta,
+.relay-product,
+.relay-by,
+.relay-suggestion,
+.relay-compose footer,
+.relay-done {
+  display: flex;
+  align-items: center;
+}
+.relay-top {
+  min-height: 76px;
+  padding: 0 13px;
+  gap: clamp(22px, 6vw, 96px);
+}
+.relay-brand {
+  font-size: 26px;
+  font-weight: 750;
+  letter-spacing: -0.06em;
+  gap: 9px;
+}
+.relay-top nav {
+  gap: 6px;
+}
+.relay-top nav button {
+  border-radius: 11px;
+  font-weight: 580;
+  padding: 10px 17px;
+  color: #59516c;
+}
+.relay-top nav button[aria-pressed="true"] {
+  background: white;
+  color: var(--purple);
+  box-shadow: 0 2px 6px #4d318617;
+}
+.relay-agent {
+  margin-left: auto;
+  position: relative;
+  gap: 10px;
+  font-weight: 600;
+}
+.relay-agent:before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 24px;
+  border: 2px solid #f5f3ff;
+  background: #239974;
+  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+}
+.relay-work {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: clamp(304px, 25%, 390px) minmax(0, 1fr) clamp(
+      265px,
+      22%,
+      330px
+    );
+  background: white;
+  border: 1px solid #e3def4;
+  border-radius: 21px;
+  overflow: hidden;
+  box-shadow: 0 7px 26px #59458908;
+}
+.relay-list,
+.relay-thread {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.relay-list {
+  border-right: 1px solid var(--line);
+}
+.relay-listTitle {
+  gap: 10px;
+  margin: 20px 22px 15px;
+}
+.relay-listTitle h1 {
+  font-size: 23px;
+  letter-spacing: -0.045em;
+}
+.relay-listTitle span {
+  font-size: 13px;
+  color: var(--purple);
+  background: var(--wash);
+  padding: 1px 8px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.relay-app .relay-icon {
+  width: 34px;
+  height: 34px;
+  color: var(--dim);
+  border-radius: 9px;
+  flex: none;
+}
+.relay-listTitle button {
+  margin-left: auto;
+}
+.relay-app .relay-icon:is(:hover, [aria-pressed="true"]) {
+  color: var(--purple);
+  background: var(--wash);
+}
+.relay-search {
+  margin: 0 22px 15px;
+  background: #f7f6fa;
+  border: 1px solid var(--line);
+  height: 39px;
+  flex: none;
+  border-radius: 11px;
+  padding: 0 12px;
+  color: var(--dim);
+  gap: 9px;
+}
+.relay-search input {
+  width: 100%;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--ink);
+}
+.relay-search input::placeholder {
+  color: var(--dim);
+}
+.relay-search:focus-within {
+  outline: 2px solid var(--purple);
+}
+.relay-search input:focus {
+  outline: none;
+}
+.relay-rows,
+.relay-log,
+.relay-profile {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #dcd6ed transparent;
+}
+.relay-rows {
+  padding: 0 10px 12px;
+}
+.relay-rows .relay-row {
+  width: 100%;
+  padding: 17px 12px;
+  align-items: flex-start;
+  gap: 12px;
+  border-radius: 14px;
+  text-align: left;
+  margin-bottom: 3px;
+}
+.relay-rows .relay-row:hover {
+  background: #f8f7fd;
+  color: inherit;
+}
+.relay-rows .relay-row[aria-current="true"] {
+  background: var(--wash);
+}
+.relay-row .relay-avatar {
+  margin-top: 2px;
+}
+.relay-summary {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+.relay-line {
+  gap: 6px;
+  min-width: 0;
+}
+.relay-line time {
+  margin-left: auto;
+}
+.relay-line strong,
+.relay-line b,
+.relay-preview {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.relay-line strong {
+  font-size: 15px;
+}
+.relay-line b {
+  font-weight: 530;
+  font-size: 13px;
+}
+.relay-preview {
+  font-size: 13px;
+  color: var(--dim);
+}
+.relay-dot {
+  margin-left: auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #7b52e0;
+  flex: none;
+}
+.relay-gold,
+.relay-app .relay-star[aria-pressed="true"] {
+  color: #ce8312;
+}
+.relay-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 36px;
+  gap: 14px;
+  color: var(--dim);
+  text-align: center;
+}
+.relay-empty button,
+.relay-list .relay-clear {
+  color: var(--purple);
+  font-weight: 600;
+  padding: 8px;
+}
+.relay-thread {
+  --space: clamp(18px, 2vw, 36px);
+}
+.relay-head,
+.relay-profile header {
+  padding: 0 var(--space);
+  min-height: 76px;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.relay-head h2 {
+  font-size: 19px;
+  letter-spacing: -0.034em;
+  line-height: 1.25;
+}
+.relay-head .relay-resolve {
+  margin-left: auto;
+  font-weight: 600;
+  font-size: 13px;
+  border: 1px solid #dcd5ee;
+  box-shadow: 0 2px 3px #35228308;
+  padding: 8px 13px;
+  border-radius: 10px;
+}
+.relay-head .relay-resolve:hover {
+  background: var(--wash);
+}
+.relay-app :is(.relay-back, .relay-profileButton) {
+  display: none;
+}
+.relay-log {
+  flex: 1;
+  min-height: 0;
+  padding: 22px var(--space);
+}
+.relay-day {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--dim);
+}
+.relay-day:before,
+.relay-day:after {
+  content: "";
+  height: 1px;
+  background: var(--line);
+  flex: 1;
+}
+.relay-message {
+  display: flex;
+  gap: 11px;
+  margin-top: clamp(18px, 3.4vh, 38px);
+}
+.relay-content {
+  max-width: min(78%, 480px);
+  min-width: 0;
+}
+.relay-by {
+  gap: 8px;
+  margin-bottom: 7px;
+}
+.relay-app time {
+  color: var(--dim);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.relay-message p {
+  background: #f5f5f8;
+  border-radius: 4px 17px 17px;
+  padding: 13px 17px;
+  font-size: 15px;
+  line-height: 1.56;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.relay-mine {
+  flex-direction: row-reverse;
+}
+.relay-mine .relay-by {
+  justify-content: flex-end;
+}
+.relay-by svg {
+  color: var(--purple);
+}
+.relay-mine p {
+  background: #ede6ff;
+  border-radius: 17px 4px 17px 17px;
+}
+.relay-compose {
+  margin: 8px var(--space) 24px;
+  border: 1px solid #cfc3f0;
+  border-radius: 17px;
+  padding: 12px 16px;
+  box-shadow:
+    0 4px 15px #472c9110,
+    0 0 0 3px #f7f4ff;
+}
+.relay-compose:focus-within {
+  border-color: #8867df;
+}
+.relay-suggestion {
+  font-size: 13px;
+  gap: 7px;
+  font-weight: 600;
+  color: var(--purple);
+}
+.relay-suggestion button {
+  margin-left: auto;
+  min-height: 26px;
+  padding: 0 4px;
+}
+.relay-compose textarea {
+  display: block;
+  resize: none;
+  width: 100%;
+  margin: 8px 0 14px;
+  line-height: 1.55;
+}
+.relay-compose textarea:focus {
+  outline: none;
+}
+.relay-compose footer {
+  justify-content: space-between;
+  color: var(--dim);
+  font-size: 12px;
+}
+.relay-compose .relay-send {
+  background: var(--purple);
+  border-radius: 10px;
+  color: white;
+  font-size: 14px;
+  font-weight: 550;
+  padding: 10px 16px;
+  box-shadow: 0 2px 5px #5735b732;
+}
+.relay-compose .relay-send:hover {
+  background: #5028b5;
+  color: white;
+}
+.relay-compose .relay-send:focus-visible {
+  outline-color: white;
+}
+.relay-compose .relay-send:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.relay-done {
+  justify-content: center;
+  gap: 8px;
+  color: #197453;
+  background: #effaf6;
+  padding: 18px;
+}
+.relay-profile {
+  --space: clamp(18px, 1.8vw, 32px);
+  border-left: 1px solid var(--line);
+  background: #fdfcff;
+  padding: 0 var(--space);
+}
+.relay-profile header {
+  padding: 0;
+  justify-content: space-between;
+  border: 0;
+  font-size: 16px;
+  letter-spacing: -0.03em;
+}
+.relay-person {
+  text-align: center;
+  margin: 6px 0 24px;
+}
+.relay-person svg {
+  margin: 0 auto 12px;
+  display: block;
+}
+.relay-person h3 {
+  font-size: 18px;
+  letter-spacing: -0.03em;
+}
+.relay-profile p,
+.relay-profile small {
+  color: var(--dim);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.relay-meta {
+  gap: 10px;
+  margin: 11px 0;
+  font-size: 13px;
+}
+.relay-meta svg,
+.relay-section summary svg {
+  color: var(--dim);
+}
+.relay-section {
+  border-top: 1px solid var(--line);
+  padding: 21px 0 0;
+  margin: 24px 0;
+}
+.relay-section h3 {
+  font-size: 15px;
+  margin-bottom: 11px;
+}
+.relay-section summary {
+  justify-content: flex-start;
+  font-size: 13px;
+  padding: 7px 0;
+  gap: 9px;
+}
+.relay-section summary svg:last-child {
+  margin-left: auto;
+}
+.relay-section summary svg:first-child {
+  align-self: flex-start;
+  margin-top: 2px;
+}
+.relay-section small {
+  display: block;
+  font-weight: 400;
+  font-size: 12px;
+  margin: 4px 0;
+}
+.relay-section details[open] summary svg:last-child {
+  transform: rotate(90deg);
+}
+.relay-section details:first-of-type:last-child[open] .relay-status + svg {
+  transform: rotate(180deg);
+}
+.relay-section details > p {
+  padding: 0 0 12px 25px;
+}
+.relay-status {
+  background: #fff1d4;
+  color: #8e5808;
+  padding: 3px 9px;
+  font-size: 12px;
+  border-radius: 12px;
+}
+.relay-product {
+  gap: 12px;
+  font-size: 13px;
+  padding-top: 9px;
+}
+.relay-product p {
+  margin: 2px 0;
+}
+.relay-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (max-width: 1090px) {
+  .relay-work {
+    grid-template-columns: 304px minmax(0, 1fr);
+  }
+  .relay-profile,
+  .relay-app[data-page="profile"] .relay-thread {
+    display: none;
+  }
+  .relay-app[data-page="profile"] .relay-profile {
+    display: block;
+    border: none;
+    --space: 32px;
+  }
+  .relay-app .relay-profileButton {
+    display: flex;
+  }
+}
+@media (max-width: 760px) {
+  .relay-app {
+    padding: 0;
+  }
+  .relay-top {
+    min-height: 55px;
+    padding: 0 16px;
+    gap: 0;
+  }
+  .relay-brand {
+    font-size: 21px;
+    gap: 6px;
+  }
+  .relay-brand svg {
+    width: 29px;
+  }
+  .relay-agent {
+    font-size: 13px;
+  }
+  .relay-top nav,
+  .relay-thread,
+  .relay-list,
+  .relay-work > .relay-empty {
+    display: none;
+  }
+  .relay-app[data-page="list"] .relay-top {
+    flex-wrap: wrap;
+    height: 108px;
+  }
+  .relay-app[data-page="list"] nav {
+    display: flex;
+    width: 100%;
+    order: 3;
+    justify-content: space-between;
+  }
+  .relay-top nav button {
+    padding: 10px 8px;
+    gap: 5px;
+    font-size: 13px;
+  }
+  .relay-work {
+    grid-template-columns: minmax(0, 1fr);
+    border: none;
+    border-radius: 18px 18px 0 0;
+  }
+  .relay-app[data-page="list"] .relay-list,
+  .relay-app[data-page="thread"] .relay-thread,
+  .relay-app .relay-back {
+    display: flex;
+  }
+  .relay-head {
+    padding: 8px 9px;
+    min-height: 64px;
+    gap: 2px;
+  }
+  .relay-head h2 {
+    font-size: 15px;
+  }
+  .relay-head .relay-resolve {
+    font-size: 12px;
+    padding: 10px 8px;
+    gap: 4px;
+  }
+  .relay-head .relay-resolve svg {
+    display: none;
+  }
+  .relay-thread {
+    --space: 14px;
+  }
+  .relay-log {
+    padding-block: 12px;
+  }
+  .relay-message {
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .relay-message p {
+    font-size: 14px;
+    padding: 10px 13px;
+    line-height: 1.45;
+  }
+  .relay-content {
+    max-width: 84%;
+  }
+  .relay-by {
+    margin-bottom: 4px;
+    font-size: 13px;
+  }
+  .relay-message .relay-avatar {
+    width: 30px;
+    height: 30px;
+  }
+  .relay-compose {
+    margin: 4px 12px 14px;
+    padding: 10px 12px;
+  }
+  .relay-compose textarea {
+    font-size: 16px;
+    line-height: 1.35;
+    margin: 6px 0 10px;
+    height: 5.4em;
+  }
+  .relay-compose .relay-send {
+    font-size: 13px;
+  }
+  .relay-search input {
+    font-size: 16px;
+  }
+  .relay-app .relay-icon {
+    min-height: 40px;
+  }
+}
+@media (max-height: 680px) {
+  .relay-log {
+    padding-block: 10px;
+  }
+  .relay-message {
+    margin-top: 12px;
+  }
+  .relay-compose textarea {
+    height: 3em;
+  }
+  .relay-compose {
+    margin-bottom: 9px;
+  }
+}
+@media (min-width: 761px) and (max-height: 840px) {
+  .relay-top {
+    min-height: 62px;
+  }
+  .relay-head,
+  .relay-profile header {
+    min-height: 62px;
+  }
+  .relay-log {
+    padding-block: 12px;
+  }
+  .relay-message {
+    margin-top: 15px;
+  }
+  .relay-message p {
+    padding: 10px 14px;
+    font-size: 14px;
+    line-height: 1.46;
+  }
+  .relay-content {
+    max-width: 84%;
+  }
+  .relay-compose {
+    margin-bottom: 14px;
+    padding-block: 9px;
+  }
+  .relay-compose textarea {
+    margin-block: 6px;
+  }
+  .relay-section {
+    padding-top: 15px;
+    margin: 16px 0;
+  }
+  .relay-person {
+    margin-bottom: 14px;
+  }
+  .relay-rows .relay-row {
+    padding-block: 12px;
+  }
+}
+@media (max-width: 760px) and (min-height: 800px) {
+  .relay-message {
+    margin-top: 24px;
+  }
+  .relay-message p {
+    font-size: 15px;
+    padding: 12px 14px;
+  }
+  .relay-by {
+    margin-bottom: 7px;
+  }
+}
+@media (max-height: 450px) {
+  .relay-app {
+    min-height: 430px;
+  }
+  .relay-compose textarea {
+    height: 2.7em;
+  }
+}
