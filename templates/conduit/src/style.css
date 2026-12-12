@@ -675,3 +675,47 @@
     offset-distance: 42%;
   }
 }
+@supports (appearance: base-select) {
+  .conduit-dialog select,
+  .conduit-dialog select::picker(select) {
+    appearance: base-select;
+  }
+  .conduit-dialog select {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .conduit-dialog select::picker(select) {
+    background: var(--conduit-panel);
+    color: white;
+    border: 1px solid #34344c;
+    border-radius: 10px;
+    padding: 5px;
+    margin-block: 5px;
+    box-shadow: 0 8px 24px #0002;
+    max-height: min(45dvh, 320px);
+    max-width: calc(100vw - 16px);
+  }
+  .conduit-dialog select option {
+    padding: 9px 12px;
+    min-height: 40px;
+    border-radius: 7px;
+    font: 500 14px/1.4 system-ui;
+    cursor: pointer;
+  }
+  .conduit-dialog select option:checked {
+    color: var(--conduit-green);
+    font-weight: 650;
+  }
+  .conduit-dialog select option:is(:hover, :focus-visible, :checked) {
+    background: color-mix(
+      in srgb,
+      var(--conduit-green) 10%,
+      var(--conduit-panel)
+    );
+  }
+  .conduit-dialog select option:focus-visible {
+    outline: 2px solid var(--conduit-green);
+    outline-offset: -2px;
+  }
+}
