@@ -1,0 +1,734 @@
+.meridian-app {
+  --meridian-blue: #1255f6;
+  --meridian-line: #e7ebf0;
+  --meridian-muted: #657185;
+  --meridian-shadow: 0 4px 18px #14294a1a, 0 1px 4px #2438581a;
+  --meridian-edge: 24px;
+  --meridian-panel: 326px;
+  position: relative;
+  isolation: isolate;
+  color: #172136;
+  height: 100dvh;
+  min-height: 440px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #e4eaeb;
+  font:
+    14px/1.4 Inter,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+  letter-spacing: -0.015em;
+}
+.meridian-app * {
+  box-sizing: border-box;
+}
+.meridian-app button,
+.meridian-app input,
+.meridian-app select {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+.meridian-app button {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.meridian-app button:disabled {
+  cursor: default;
+  opacity: 0.42;
+}
+.meridian-app :focus-visible {
+  outline: 3px solid #245afe;
+  outline-offset: -3px;
+}
+.meridian-app svg {
+  flex: none;
+}
+.meridian-head,
+.meridian-head nav,
+.meridian-brand,
+.meridian-location,
+.meridian-avatar {
+  display: flex;
+  align-items: center;
+}
+.meridian-head {
+  background: #fff;
+  height: 70px;
+  flex: none;
+  gap: 22px;
+  padding: 0 26px;
+  box-shadow: 0 1px 5px #14294a22;
+  z-index: 4;
+}
+.meridian-brand {
+  font-weight: 750;
+  font-size: 24px;
+  letter-spacing: -1.3px;
+  gap: 8px;
+  margin-right: 28px;
+  color: #101c33;
+}
+.meridian-head nav {
+  height: 100%;
+  gap: 25px;
+}
+.meridian-head nav button {
+  position: relative;
+  height: 100%;
+  color: #596579;
+  padding: 0 5px;
+  font-weight: 600;
+}
+.meridian-head nav button:hover,
+.meridian-head nav button[aria-pressed="true"] {
+  color: var(--meridian-blue);
+}
+.meridian-head nav button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  height: 3px;
+  background: currentColor;
+  inset-inline: 0;
+  border-radius: 6px;
+}
+.meridian-location {
+  margin-left: auto;
+  gap: 6px;
+  font-size: 13px;
+  color: #48556b;
+  font-weight: 500;
+}
+.meridian-head .meridian-clock {
+  border-left: 1px solid #d6dde5;
+  padding-left: 20px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 13px;
+}
+.meridian-clock svg {
+  color: var(--meridian-blue);
+}
+.meridian-avatar {
+  border-radius: 50%;
+  background: #e1ebff;
+  color: #204892;
+  font-weight: 700;
+  width: 36px;
+  height: 36px;
+  justify-content: center;
+  font-size: 13px;
+}
+.meridian-work {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.meridian-canvas,
+.meridian-map {
+  position: absolute;
+  inset: 0;
+}
+.meridian-canvas {
+  left: calc(var(--meridian-panel) + var(--meridian-edge));
+  bottom: 60px;
+}
+.meridian-full {
+  left: 0;
+}
+.meridian-map {
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+.meridian-map:before {
+  content: "";
+  position: absolute;
+  inset: -80px -10px -150px -400px;
+}
+.meridian-map:active {
+  cursor: grabbing;
+}
+.meridian-city {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+  top: 50%;
+  left: 50%;
+  max-width: none;
+}
+.meridian-map .meridian-pin,
+.meridian-flag {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  z-index: 1;
+}
+.meridian-pin span,
+.meridian-flag {
+  width: 34px;
+  height: 34px;
+  border: 3px solid white;
+  display: grid;
+  place-items: center;
+  background: var(--meridian-tone);
+  border-radius: 50%;
+  color: white;
+  box-shadow: 0 2px 6px #112d6260;
+}
+.meridian-pin b {
+  position: absolute;
+  top: 100%;
+  border-radius: 6px;
+  background: white;
+  padding: 4px 7px;
+  font-size: 11px;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 1px 6px #132a5540;
+  color: #152440;
+}
+.meridian-Moving {
+  --meridian-tone: #1a60ff;
+}
+.meridian-Idle {
+  --meridian-tone: #ee9418;
+}
+.meridian-Offline {
+  --meridian-tone: #7b879c;
+}
+.meridian-map .meridian-pin[aria-pressed="true"],
+.meridian-pin:hover {
+  z-index: 2;
+}
+.meridian-pin[aria-pressed="true"] span {
+  width: 44px;
+  height: 44px;
+  box-shadow:
+    0 0 0 12px #1c67ff2e,
+    0 0 0 24px #2176ff18,
+    0 2px 6px #122b5560;
+}
+.meridian-pin[aria-pressed="true"] b,
+.meridian-pin:hover b {
+  background: #12223d;
+  color: #fff;
+}
+.meridian-pin[aria-pressed="true"] b {
+  top: calc(100% + 7px);
+  font-size: 12px;
+  padding: 5px 9px;
+}
+.meridian-flag {
+  transform: translate(-50%, -125%) rotate(-45deg);
+  border-radius: 50% 50% 50% 4px;
+  background: #152440;
+  pointer-events: none;
+}
+.meridian-flag svg {
+  transform: rotate(45deg);
+}
+.meridian-tools,
+.meridian-strip,
+.meridian-expand,
+.meridian-toggle,
+.meridian-panel {
+  position: absolute;
+  z-index: 3;
+}
+.meridian-tools {
+  top: var(--meridian-edge);
+  right: var(--meridian-edge);
+  display: grid;
+  gap: 10px;
+}
+.meridian-zoom {
+  top: auto;
+  bottom: calc(var(--meridian-edge) - 60px);
+}
+.meridian-tools > button,
+.meridian-tools div,
+.meridian-strip,
+.meridian-work .meridian-expand,
+.meridian-work .meridian-toggle,
+.meridian-panel {
+  background: white;
+  box-shadow: var(--meridian-shadow);
+  border-radius: 12px;
+}
+.meridian-tools button {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+.meridian-tools svg {
+  width: 20px;
+  height: 20px;
+}
+.meridian-tools div button + button {
+  border-top: 1px solid var(--meridian-line);
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+.meridian-tools button:hover,
+.meridian-tools button[aria-pressed="true"],
+.meridian-row:hover,
+.meridian-filters button:hover {
+  background: #f1f6ff;
+  color: var(--meridian-blue);
+}
+.meridian-strip {
+  bottom: calc(var(--meridian-edge) - 60px);
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 150px);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 17px;
+  width: max-content;
+}
+.meridian-strip strong {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.meridian-strip strong svg {
+  color: var(--meridian-muted);
+}
+.meridian-app small {
+  display: block;
+  color: var(--meridian-muted);
+  font-size: 13px;
+  margin-top: 3px;
+}
+.meridian-route-icon {
+  background: #edf3ff;
+  border-radius: 11px;
+  padding: 11px;
+  color: var(--meridian-blue);
+}
+.meridian-app .meridian-primary {
+  background: var(--meridian-blue);
+  color: white;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 0 15px;
+  height: 40px;
+  white-space: nowrap;
+  border-radius: 10px;
+  margin-left: 14px;
+  flex: none;
+}
+.meridian-app .meridian-primary:hover {
+  background: #0742c9;
+}
+.meridian-app .meridian-primary:focus-visible {
+  outline-color: white;
+}
+.meridian-panel,
+.meridian-work .meridian-expand {
+  top: var(--meridian-edge);
+  left: var(--meridian-edge);
+  padding: 14px;
+}
+.meridian-panel {
+  padding: 0;
+  width: var(--meridian-panel);
+  max-height: calc(100% - 2 * var(--meridian-edge));
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.meridian-title,
+.meridian-search,
+.meridian-filters {
+  margin: 0 18px;
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+.meridian-title {
+  justify-content: space-between;
+  padding: 17px 0 14px;
+}
+.meridian-title h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font-size: 21px;
+  letter-spacing: -0.75px;
+  font-weight: 700;
+}
+.meridian-title h2 span {
+  background: #eef1f6;
+  color: #556177;
+  padding: 2px 7px;
+  font-size: 12px;
+  letter-spacing: 0;
+  border-radius: 7px;
+}
+.meridian-title button {
+  color: #647087;
+  width: 32px;
+  height: 32px;
+  margin-right: -6px;
+}
+.meridian-title button:last-child,
+.meridian-work .meridian-toggle,
+.meridian-collapsed {
+  display: none;
+}
+.meridian-search {
+  background: #f6f8fb;
+  border: 1px solid var(--meridian-line);
+  height: 40px;
+  border-radius: 10px;
+  padding: 0 10px;
+  gap: 8px;
+  color: var(--meridian-muted);
+}
+.meridian-search input {
+  font-size: 13px;
+  flex: 1;
+  min-width: 0;
+  outline: none;
+  color: #172136;
+}
+.meridian-search input::placeholder {
+  color: #70798a;
+}
+.meridian-search:focus-within {
+  border-color: var(--meridian-blue);
+}
+.meridian-search kbd {
+  font: 12px Arial;
+  border: 1px solid #dfe4eb;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: white;
+}
+.meridian-filters {
+  padding: 13px 0 14px;
+  justify-content: space-between;
+  gap: 4px;
+}
+.meridian-filters button {
+  font-weight: 600;
+  color: #5c677a;
+  font-size: 12px;
+  border: 1px solid #dfe5ee;
+  border-radius: 16px;
+  padding: 6px 12px;
+}
+.meridian-filters button[aria-pressed="true"] {
+  color: white;
+  background: #17243b;
+  border-color: #17243b;
+}
+.meridian-list {
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.meridian-list .meridian-row {
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+  padding: 0 18px;
+  gap: 13px;
+  min-height: clamp(63px, 8.3dvh, 78px);
+  border-top: 1px solid #edf0f4;
+}
+.meridian-row strong {
+  font-size: 14px;
+  letter-spacing: -0.15px;
+}
+.meridian-row[aria-pressed="true"] {
+  box-shadow: inset 3px 0 var(--meridian-blue);
+  background: #ecf3ff;
+}
+.meridian-row[aria-pressed="true"] strong {
+  color: #104ecf;
+}
+.meridian-row > :last-child {
+  margin-left: auto;
+}
+.meridian-speed {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: #404c60;
+}
+.meridian-speed i {
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  background: var(--meridian-tone);
+}
+.meridian-speed.meridian-Moving i {
+  background: #0cb67f;
+}
+.meridian-box,
+.meridian-empty,
+.meridian-undo {
+  padding: 0 18px 22px;
+}
+.meridian-note,
+.meridian-box p,
+.meridian-box li {
+  color: var(--meridian-muted);
+  margin: 0 0 17px;
+}
+.meridian-note {
+  padding: 0 18px;
+}
+.meridian-box h3 {
+  font-size: 20px;
+  margin: 18px 0 4px;
+  font-weight: 700;
+}
+.meridian-box ol {
+  padding: 0 0 0 20px;
+  list-style: decimal;
+}
+.meridian-box li,
+.meridian-box li::marker {
+  color: #172136;
+  font-weight: 600;
+}
+.meridian-box select {
+  border-radius: 8px;
+  border: 1px solid #c9d2e2;
+  display: block;
+  padding: 10px;
+  width: 100%;
+  margin: 7px 0 20px;
+}
+.meridian-box .meridian-primary {
+  margin: 0;
+  width: 100%;
+}
+.meridian-undo {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding-top: 12px;
+}
+.meridian-empty button,
+.meridian-box .meridian-back,
+.meridian-undo button {
+  color: var(--meridian-blue);
+  font-weight: 600;
+  min-height: 36px;
+}
+.meridian-undo button {
+  margin-left: auto;
+}
+@media (max-width: 1060px) {
+  .meridian-app {
+    --meridian-edge: 14px;
+    --meridian-panel: 302px;
+  }
+  .meridian-brand {
+    margin-right: 0;
+  }
+  .meridian-head {
+    gap: 14px;
+    padding: 0 16px;
+  }
+  .meridian-head nav {
+    gap: 11px;
+  }
+  .meridian-head .meridian-clock {
+    padding-left: 10px;
+  }
+  .meridian-list .meridian-row {
+    padding: 0 14px;
+    gap: 9px;
+  }
+  .meridian-route-icon {
+    display: none;
+  }
+  .meridian-filters button {
+    padding: 6px 10px;
+  }
+  .meridian-strip {
+    max-width: calc(100% - 95px);
+    left: calc(50% - 21px);
+  }
+  .meridian-strip .meridian-primary {
+    margin: 0;
+  }
+}
+@media (max-width: 930px) {
+  .meridian-location {
+    display: none;
+  }
+  .meridian-head .meridian-clock {
+    margin-left: auto;
+  }
+}
+@media (max-width: 820px) {
+  .meridian-app {
+    --meridian-edge: 12px;
+  }
+  .meridian-head {
+    height: 100px;
+    flex-wrap: wrap;
+    gap: 0 12px;
+    padding: 0 15px;
+  }
+  .meridian-brand {
+    font-size: 21px;
+  }
+  .meridian-brand svg {
+    width: 31px;
+  }
+  .meridian-head nav {
+    order: 4;
+    width: 100%;
+    justify-content: space-between;
+    height: 42px;
+    gap: 0;
+  }
+  .meridian-head nav button {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .meridian-head .meridian-clock {
+    border: 0;
+  }
+  .meridian-avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+  .meridian-canvas {
+    left: 0;
+    bottom: 76px;
+  }
+  .meridian-panel,
+  .meridian-work .meridian-expand,
+  .meridian-title button:first-of-type {
+    display: none;
+  }
+  .meridian-work .meridian-toggle,
+  .meridian-title button:last-child {
+    display: flex;
+  }
+  .meridian-work .meridian-toggle {
+    top: 12px;
+    left: 12px;
+    font-weight: 600;
+    padding: 0 13px;
+    height: 44px;
+  }
+  .meridian-panel.meridian-open {
+    display: flex;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    max-height: 84%;
+    border-radius: 20px 20px 0 0;
+    z-index: 5;
+  }
+  .meridian-filters button {
+    height: 38px;
+    flex: 1;
+    padding: 5px;
+  }
+  .meridian-search input,
+  .meridian-box select {
+    font-size: 16px;
+  }
+  .meridian-search kbd {
+    display: none;
+  }
+  .meridian-zoom {
+    bottom: 16px;
+  }
+  .meridian-strip {
+    left: 12px;
+    right: 12px;
+    width: auto;
+    transform: none;
+    max-width: none;
+    bottom: -64px;
+    padding: 12px;
+    gap: 6px;
+    justify-content: space-between;
+  }
+  .meridian-strip strong {
+    font-size: 12px;
+    gap: 1px;
+  }
+  .meridian-strip small {
+    font-size: 12px;
+  }
+  .meridian-strip .meridian-primary {
+    padding: 0 10px;
+    gap: 3px;
+    font-size: 12px;
+  }
+  .meridian-tools {
+    gap: 6px;
+  }
+}
+@media (max-height: 540px) {
+  .meridian-app {
+    min-height: 350px;
+  }
+  .meridian-panel.meridian-open {
+    max-height: 100%;
+  }
+  .meridian-tools button {
+    height: 36px;
+    width: 36px;
+  }
+  .meridian-zoom {
+    bottom: 8px;
+  }
+  .meridian-title {
+    padding: 5px 0;
+  }
+  .meridian-filters {
+    padding: 6px 0;
+  }
+  .meridian-work .meridian-toggle {
+    height: 36px;
+  }
+}
+@media (max-width: 360px) {
+  .meridian-strip .meridian-primary svg {
+    display: none;
+  }
+  .meridian-strip .meridian-primary {
+    padding: 0 7px;
+  }
+  .meridian-head nav button {
+    font-size: 12px;
+    gap: 3px;
+  }
+}
