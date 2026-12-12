@@ -768,3 +768,43 @@
     display: none;
   }
 }
+@supports (appearance: base-select) {
+  .foundry-dialog select,
+  .foundry-dialog select::picker(select) {
+    appearance: base-select;
+  }
+  .foundry-dialog select {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .foundry-dialog select::picker(select) {
+    background: var(--panel);
+    color: white;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 5px;
+    margin-block: 5px;
+    box-shadow: 0 8px 24px #0002;
+    max-height: min(45dvh, 320px);
+    max-width: calc(100vw - 16px);
+  }
+  .foundry-dialog select option {
+    padding: 9px 12px;
+    min-height: 40px;
+    border-radius: 2px;
+    font: 500 14px/1.4 system-ui;
+    cursor: pointer;
+  }
+  .foundry-dialog select option:checked {
+    color: var(--orange);
+    font-weight: 650;
+  }
+  .foundry-dialog select option:is(:hover, :focus-visible, :checked) {
+    background: color-mix(in srgb, var(--orange) 10%, var(--panel));
+  }
+  .foundry-dialog select option:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: -2px;
+  }
+}
