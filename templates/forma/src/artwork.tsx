@@ -1,15 +1,15 @@
 import type { CSSProperties } from "react";
 
-export const ink = "#151415",
-  paper = "#FFF8E5",
-  blue = "#344BFA",
-  red = "#FF5027",
-  pink = "#FFABD3",
-  green = "#B9EB42",
-  yellow = "#FFDA32";
+export const ink = "#151415";
+export const paper = "#FFF8E5";
+export const blue = "#344BFA";
+export const red = "#FF5027";
+export const pink = "#FFABD3";
+export const green = "#B9EB42";
+export const yellow = "#FFDA32";
 export const colours = [ink, paper, red, yellow, green, blue, pink];
-export const W = 600,
-  H = 750;
+export const W = 600;
+export const H = 750;
 export type Layer = {
   id: string;
   kind: keyof typeof drawings;

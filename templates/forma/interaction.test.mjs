@@ -1,9 +1,36 @@
 import test from "node:test";
+import { readFileSync, readdirSync } from "node:fs";
+import ts from "typescript";
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
 import { act, createElement } from "react";
 import { registerHooks } from "node:module";
 import { zoom, resize } from "./src/studio.ts";
+
+test("Studio can load each exported variable as a separate declaration", () => {
+  // Studio's module transform loses names after the first in a grouped export.
+  const src = new URL("./src/", import.meta.url);
+  const grouped = [];
+  for (const file of readdirSync(src).filter((name) => /\.tsx?$/.test(name))) {
+    const source = ts.createSourceFile(
+      file,
+      readFileSync(new URL(file, src), "utf8"),
+      ts.ScriptTarget.Latest,
+    );
+    for (const statement of source.statements) {
+      if (
+        ts.isVariableStatement(statement) &&
+        statement.modifiers?.some(
+          (mod) => mod.kind === ts.SyntaxKind.ExportKeyword,
+        ) &&
+        statement.declarationList.declarations.length > 1
+      ) {
+        grouped.push(file + ": " + statement.getText(source));
+      }
+    }
+  }
+  assert.deepEqual(grouped, []);
+});
 
 test("zoom anchors a point and resizing a rotated shape keeps its opposite corner", () => {
   assert.deepEqual(zoom({ scale: 1, x: 10, y: 20 }, 2, { x: 50, y: 50 }), {
