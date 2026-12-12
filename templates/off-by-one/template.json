@@ -1,0 +1,5 @@
+{
+  "name": "Off by One",
+  "category": "Finance operations",
+  "description": "Reconcile a bank deposit across invoices, inspect a one-cent discrepancy and undo a confirmed match."
+}
