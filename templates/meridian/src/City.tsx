@@ -157,11 +157,11 @@ const areas: [number, number, string][] = [
   [95, -484, "Parkville"],
 ];
 const sights: [number, number, string, typeof TrainFront, string?][] = [
-  [19, 23, "Flinders Street", TrainFront],
+  [-77, 38, "Flinders Street", TrainFront],
   [-125, -171, "Queen Vic Market", ShoppingBag, "#a790c7"],
   [-301, -15, "Marvel Stadium", Trophy, "#8193b0"],
   [197, 93, "MCG", Trophy],
-  [82, -234, "Carlton Gardens", Trees, "#5aa989"],
+  [91, -236, "Carlton Gardens", Trees, "#5aa989"],
   [121, 250, "Royal Botanic Gardens", Trees, "#57a987"],
   [134, -85, "Parliament", Landmark],
   [-44, -340, "University of Melbourne", GraduationCap],

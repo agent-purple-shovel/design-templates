@@ -732,3 +732,14 @@
     gap: 3px;
   }
 }
+@media (max-width: 820px) and (min-height: 541px) {
+  .meridian-preview {
+    bottom: min(452px, 54dvh);
+  }
+  .meridian-preview ~ .meridian-panel {
+    max-height: min(452px, 54dvh);
+  }
+  .meridian-preview .meridian-zoom {
+    display: none;
+  }
+}

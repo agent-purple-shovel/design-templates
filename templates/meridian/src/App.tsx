@@ -170,7 +170,11 @@ export default function App() {
       </header>
       <section className="meridian-work">
         <div
-          className={"meridian-canvas" + (collapsed ? " meridian-full" : "")}
+          className={
+            "meridian-canvas" +
+            (open && detail ? " meridian-preview" : "") +
+            (collapsed ? " meridian-full" : "")
+          }
         >
           <MapView
             camera={camera}
