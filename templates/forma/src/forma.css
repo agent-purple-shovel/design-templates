@@ -1,0 +1,558 @@
+.forma-app {
+  --forma-blue: #3753ed;
+  --forma-line: #e8e9ed;
+  --forma-grey: #f4f5f7;
+  position: relative;
+  isolation: isolate;
+  container: forma-root / size;
+  width: 100%;
+  height: 100dvh;
+  max-height: 100%;
+  min-height: 360px;
+  overflow: hidden;
+  color: #202126;
+  background: #eff0f2;
+  font:
+    500 14px/1.35 Inter,
+    system-ui,
+    sans-serif;
+  user-select: none;
+}
+.forma-app * {
+  box-sizing: border-box;
+}
+.forma-app button,
+.forma-app input {
+  color: inherit;
+  font: inherit;
+  border: 0;
+  background: none;
+  margin: 0;
+  padding: 0;
+}
+.forma-app button {
+  touch-action: manipulation;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 36px;
+  min-height: 36px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.forma-app button:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+.forma-app button:hover:enabled {
+  background: #eff0f4;
+}
+.forma-app button[aria-pressed="true"] {
+  background: #ebefff;
+  color: var(--forma-blue);
+}
+.forma-app button:focus-visible,
+.forma-field:focus-within {
+  outline: 2px solid var(--forma-blue);
+  outline-offset: 1px;
+}
+.forma-app button svg,
+.forma-panel svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.8;
+  flex-shrink: 0;
+}
+.forma-app b {
+  width: 1px;
+  height: 20px;
+  background: #e0e1e6;
+  margin: 0 5px;
+}
+.forma-stage {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#d5d6dc 0.85px, transparent 1px);
+  background-size: 18px 18px;
+  touch-action: none;
+  cursor: grab;
+}
+.forma-stage:active {
+  cursor: grabbing;
+}
+.forma-page,
+.forma-print,
+.forma-selection,
+.forma-caption {
+  position: absolute;
+}
+.forma-sheet {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  background: white;
+  box-shadow:
+    0 6px 24px #17182313,
+    0 1px 4px #17182313;
+}
+.forma-print {
+  pointer-events: none;
+  overflow: visible;
+}
+.forma-print > * {
+  pointer-events: visiblePainted;
+  cursor: move;
+}
+.forma-hand .forma-print > * {
+  pointer-events: none;
+}
+.forma-caption {
+  bottom: calc(100% + 8px);
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  color: #656872;
+  font-size: 12px;
+}
+.forma-selection {
+  outline: 1.7px solid #274aff;
+  pointer-events: none;
+}
+.forma-selection div {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+.forma-selection div:after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border: 1.7px solid #274aff;
+  background: white;
+  border-radius: 2px;
+}
+.forma-float {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  padding: 5px;
+  border: 1px solid #161b3012;
+  border-radius: 14px;
+  background: white;
+  box-shadow:
+    0 3px 10px #2529370a,
+    0 1px 3px #2529370d;
+}
+.forma-brand,
+.forma-history,
+.forma-right {
+  top: 22px;
+}
+.forma-brand {
+  left: 22px;
+  padding-left: 14px;
+  width: 300px;
+  gap: 5px;
+}
+.forma-brand > svg {
+  width: 27px;
+  height: 27px;
+  color: var(--forma-blue);
+}
+.forma-brand strong {
+  font-size: 20px;
+  letter-spacing: -1px;
+  font-weight: 750;
+}
+.forma-brand b {
+  margin: 0 8px;
+}
+.forma-brand button {
+  padding: 0 6px;
+  min-width: 0;
+  flex: 1;
+  justify-content: space-between;
+}
+.forma-brand button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.forma-brand button svg {
+  width: 15px;
+}
+.forma-history {
+  left: 334px;
+  gap: 2px;
+}
+.forma-right {
+  position: absolute;
+  right: 22px;
+  display: flex;
+  gap: 10px;
+}
+.forma-right .forma-float {
+  position: relative;
+}
+.forma-right .forma-play,
+.forma-tools button[aria-pressed="true"],
+.forma-tools button[aria-pressed="true"]:hover {
+  background: var(--forma-blue);
+  color: white;
+}
+.forma-right .forma-play {
+  height: 48px;
+  padding: 0 19px;
+  font-weight: 600;
+  border-radius: 14px;
+}
+.forma-right .forma-play:hover:enabled {
+  background: #233acf;
+}
+.forma-play svg {
+  fill: currentColor;
+  width: 15px !important;
+}
+.forma-tools {
+  left: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  flex-direction: column;
+  gap: 5px;
+  padding: 7px;
+}
+.forma-tools button {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+.forma-tools button svg {
+  width: 21px;
+  height: 21px;
+}
+.forma-tools b {
+  height: 1px;
+  width: 26px;
+  margin: 3px 0;
+}
+.forma-zoom,
+.forma-help {
+  bottom: 22px;
+}
+.forma-zoom {
+  left: 22px;
+}
+.forma-zoom button:nth-child(2) {
+  font-size: 13px;
+  width: 54px;
+  font-variant-numeric: tabular-nums;
+}
+.forma-help,
+.forma-keys {
+  right: 22px;
+}
+.forma-panel {
+  top: 92px;
+  right: 22px;
+  display: block;
+  width: 262px;
+  max-height: calc(100% - 180px);
+  overflow: auto;
+  padding: 0;
+  font-size: 13px;
+  overscroll-behavior: contain;
+}
+.forma-tabs,
+.forma-actions,
+.forma-palette,
+.forma-row,
+.forma-keys div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.forma-tabs {
+  padding: 10px 12px;
+  gap: 4px;
+  border-bottom: 1px solid var(--forma-line);
+}
+.forma-tabs button:not(:last-child) {
+  padding: 0 10px;
+  font-weight: 600;
+  color: #676972;
+}
+.forma-tabs button:last-child {
+  margin-left: auto;
+}
+.forma-tabs button[aria-pressed="true"] {
+  color: #17181d;
+  background: #f0f1f4;
+}
+.forma-panel section {
+  border-bottom: 1px solid var(--forma-line);
+  padding: 18px;
+}
+.forma-panel h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 650;
+  margin: 0 0 12px;
+}
+.forma-panel h3 svg {
+  color: var(--forma-blue);
+  width: 20px;
+  height: 20px;
+}
+.forma-panel section:first-child h3 {
+  font-size: 15px;
+}
+.forma-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+.forma-field {
+  background: var(--forma-grey);
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  gap: 10px;
+  min-width: 0;
+  color: #696d78;
+  border-radius: 8px;
+  height: 36px;
+  position: relative;
+}
+.forma-field input {
+  outline: none;
+  width: 100%;
+  min-width: 0;
+  color: #22242b;
+  font-variant-numeric: tabular-nums;
+}
+.forma-field svg {
+  width: 14px;
+  height: 14px;
+}
+.forma-field span {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #9d213a;
+  color: white;
+  border-radius: 6px;
+  padding: 4px;
+  z-index: 1;
+  font-size: 11px;
+}
+.forma-field i,
+.forma-palette span,
+.forma-stack span {
+  border-radius: 5px;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  box-shadow: inset 0 0 0 1px #10141718;
+}
+.forma-palette {
+  margin: 10px -4px -5px;
+}
+.forma-palette button {
+  min-width: 30px;
+  background: none !important;
+}
+.forma-palette span {
+  border-radius: 50%;
+  height: 22px;
+  width: 22px;
+}
+.forma-palette button[aria-pressed="true"] span {
+  outline: 2px solid #23242a;
+  outline-offset: 2px;
+}
+.forma-row {
+  gap: 6px;
+}
+.forma-row button,
+.forma-actions button {
+  background: var(--forma-grey);
+  flex: 1;
+}
+.forma-actions {
+  gap: 8px;
+  padding: 16px 18px;
+}
+.forma-actions button:last-child {
+  flex: 0 0 40px;
+}
+.forma-actions button:last-child:hover {
+  background: #ffeded;
+  color: #b52a2a;
+}
+.forma-stack {
+  padding: 10px;
+}
+.forma-stack button {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 6px 10px;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.forma-stack svg {
+  margin-left: auto;
+  width: 14px;
+}
+.forma-panel p {
+  padding: 20px;
+  margin: 0;
+}
+.forma-keys,
+.forma-rename {
+  display: grid;
+  gap: 10px;
+  width: 260px;
+  padding: 18px;
+  font-size: 13px;
+  z-index: 2;
+}
+.forma-keys {
+  bottom: 80px;
+  max-height: 70%;
+  overflow: auto;
+}
+.forma-rename {
+  left: 22px;
+  top: 80px;
+}
+.forma-preview {
+  background: #23242a;
+}
+.forma-preview .forma-stage {
+  background: none;
+  pointer-events: none;
+}
+.forma-app .forma-exit {
+  top: 10px;
+  right: 12px;
+  padding: 8px 14px;
+}
+@container forma-root (max-width:949px) {
+  .forma-brand,
+  .forma-right {
+    top: 12px;
+  }
+  .forma-brand {
+    left: 12px;
+    width: min(295px, 100% - 140px);
+    padding-left: 10px;
+  }
+  .forma-brand strong,
+  .forma-brand b,
+  .forma-play span,
+  .forma-help {
+    display: none;
+  }
+  .forma-right {
+    right: 12px;
+    gap: 6px;
+  }
+  .forma-app button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .forma-right .forma-play {
+    height: 52px;
+    width: 52px;
+    padding: 0;
+  }
+  .forma-float {
+    padding: 3px;
+  }
+  .forma-tools {
+    flex-direction: row;
+    left: 50%;
+    top: auto;
+    bottom: 14px;
+    transform: translateX(-50%);
+    padding: 5px;
+  }
+  .forma-tools b {
+    width: 1px;
+    height: 24px;
+  }
+  .forma-history,
+  .forma-zoom {
+    bottom: 84px;
+    top: auto;
+  }
+  .forma-history {
+    left: 12px;
+  }
+  .forma-zoom {
+    left: auto;
+    right: 12px;
+  }
+  .forma-panel {
+    z-index: 1;
+    padding: 0;
+    bottom: 10px;
+    top: auto;
+    right: 10px;
+    width: min(360px, 100% - 20px);
+    height: calc(50% - 10px);
+    max-height: none;
+  }
+  .forma-rename {
+    padding: 16px;
+    left: 12px;
+    top: 70px;
+  }
+  .forma-field {
+    height: 44px;
+  }
+  .forma-field input {
+    font-size: 16px;
+  }
+  .forma-palette button {
+    min-width: 0;
+    flex: 1;
+  }
+  .forma-selection div {
+    width: 44px;
+    height: 44px;
+  }
+  .forma-selection div:after {
+    height: 12px;
+    width: 12px;
+  }
+}
+
+@container forma-root (max-width:340px) {
+  .forma-history {
+    left: 5px;
+  }
+  .forma-zoom {
+    right: 5px;
+  }
+  .forma-zoom button:nth-child(2) {
+    width: 44px;
+  }
+  .forma-zoom b {
+    margin: 0;
+  }
+}
+.forma-inspecting .forma-history,
+.forma-inspecting .forma-tools,
+.forma-inspecting .forma-zoom {
+  display: none;
+}
