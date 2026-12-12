@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
@@ -110,4 +111,38 @@ test("a shorter replacement interview updates the ruler, mixed speakers, duratio
   assert.equal(all(".line[aria-pressed=true]").length, 1);
   await click(one(".jump"));
   assert.equal(all(".line[aria-pressed=true]").length, 2);
+});
+
+test("the native interview menu follows source jumps and keeps selection checks", async (t) => {
+  const { one, all, change, click } = await mount(t);
+  const menu = one('select[aria-label="Interview"]');
+  assert.deepEqual(
+    Array.from(menu.options, (option) => option.value),
+    interviews.map((item) => item.id),
+  );
+  await click(one(".clip"));
+  await change("cab");
+  assert.equal(menu.selectedOptions[0].value, "cab");
+  await click(one(".jump"));
+  assert.equal(menu.selectedOptions[0].value, openingSelection.source);
+  assert.equal(
+    all(".line[aria-pressed=true] .check").length,
+    openingSelection.last - openingSelection.first + 1,
+  );
+});
+
+test("picker styling is progressive and selected rows and tabs use fill without bars", () => {
+  const css = readFileSync(new URL("./src/style.css", import.meta.url), "utf8");
+  assert.match(
+    css,
+    /@supports \(appearance: base-select\)[^{]*\{\s*select,\s*select::picker\(select\)\s*\{\s*appearance: base-select/,
+  );
+  for (const selector of [".line", ".tabs button", "select option"]) {
+    const state =
+      selector === "select option" ? ":checked" : '[aria-pressed="true"]';
+    const rule = css.split(selector + state)[1]?.split("}")[0];
+    assert.ok(rule, selector);
+    assert.match(rule, /background: var\(--selected\)/);
+    assert.doesNotMatch(rule, /box-shadow|border-/);
+  }
 });
