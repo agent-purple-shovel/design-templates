@@ -1,0 +1,677 @@
+.conduit-app {
+  --conduit-line: #ffffff20;
+  --conduit-panel: #15152c;
+  --conduit-muted: #a4a4c2;
+  --conduit-green: #5ce9c0;
+  color-scheme: dark;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 550px;
+  overflow: hidden;
+  background: #0e0e21;
+  color: #f7f6ff;
+  font:
+    500 14px/1.45 Inter,
+    ui-sans-serif,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.015em;
+}
+.conduit-app * {
+  box-sizing: border-box;
+}
+.conduit-app button,
+.conduit-app select,
+.conduit-app input {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+.conduit-app button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  white-space: nowrap;
+  padding: 0;
+  border-radius: 8px;
+}
+.conduit-app button:disabled {
+  cursor: default;
+}
+.conduit-app button:focus-visible,
+.conduit-app :focus-visible {
+  outline: 3px solid #c6b9ff;
+  outline-offset: 3px;
+}
+.conduit-app button:enabled:hover {
+  background-color: #ffffff0d;
+}
+.conduit-app svg {
+  flex: none;
+}
+.conduit-head,
+.conduit-actions,
+.conduit-logo,
+.conduit-history,
+.conduit-inputs,
+.conduit-app .conduit-tools,
+.conduit-log span,
+.conduit-dialog header,
+.conduit-dialog footer,
+.conduit-person,
+.conduit-notice,
+.conduit-results summary {
+  display: flex;
+  align-items: center;
+}
+.conduit-head {
+  height: 76px;
+  padding: 0 29px;
+  gap: 23px;
+  border-bottom: 1px solid var(--conduit-line);
+  background: #101024;
+}
+.conduit-logo {
+  font-size: 23px;
+  font-weight: 680;
+  letter-spacing: -0.045em;
+  gap: 8px;
+}
+.conduit-rule {
+  display: block;
+  width: 1px;
+  height: 21px;
+  background: var(--conduit-line);
+  flex: none;
+}
+.conduit-app .conduit-title {
+  font-size: 16px;
+  gap: 12px;
+  min-width: 0;
+  padding: 6px 0;
+}
+.conduit-title span,
+.conduit-caption span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.conduit-title svg,
+.conduit-muted,
+.conduit-summary span,
+.conduit-history,
+.conduit-tools svg {
+  color: var(--conduit-muted);
+}
+.conduit-actions {
+  margin-left: auto;
+  gap: 12px;
+}
+.conduit-history button,
+.conduit-zoom button,
+.conduit-dialog header button {
+  width: 36px;
+  height: 36px;
+}
+.conduit-history .conduit-rule {
+  margin: 0 9px 0 13px;
+}
+.conduit-history svg,
+.conduit-zoom svg,
+.conduit-summary > svg:last-child {
+  width: 18px;
+}
+.conduit-actions button:disabled,
+.conduit-zoom button:disabled,
+.conduit-dialog button:disabled {
+  opacity: 0.46;
+}
+.conduit-app .conduit-primary,
+.conduit-app .conduit-validate,
+.conduit-dialog footer button {
+  height: 39px;
+  padding: 0 16px;
+  font-weight: 600;
+  border: 1px solid #ffffff26;
+  background: #ffffff05;
+  border-radius: 10px;
+}
+.conduit-app .conduit-primary {
+  color: #13102b;
+  background: linear-gradient(115deg, #c4baff, #a58cff);
+  border-color: #d1c9ff88;
+  box-shadow: 0 3px 20px #785aff29;
+}
+.conduit-app .conduit-primary:hover {
+  filter: brightness(1.1);
+}
+.conduit-canvas {
+  overflow: hidden;
+  position: relative;
+  flex: 1;
+  background:
+    radial-gradient(#918df938 1px, transparent 1.3px) center/23px 23px,
+    radial-gradient(ellipse at 47% 51%, #242055 0%, #16163a 48%, #10102b 88%);
+}
+.conduit-view {
+  position: absolute;
+  inset: 78px 0 92px;
+  touch-action: none;
+  cursor: grab;
+}
+.conduit-app .conduit-view:focus-visible {
+  outline-offset: -4px;
+}
+.conduit-view:active {
+  cursor: grabbing;
+}
+.conduit-hand button {
+  pointer-events: none;
+}
+.conduit-map {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+.conduit-wires {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+}
+.conduit-bloom {
+  filter: blur(7px);
+  opacity: 0.53;
+}
+.conduit-pulse {
+  animation: conduit-flow 2.9s linear infinite;
+  filter: drop-shadow(0 0 5px #fff);
+}
+@keyframes conduit-flow {
+  to {
+    offset-distance: 100%;
+  }
+}
+.conduit-step {
+  --conduit-size: 92px;
+  position: absolute;
+  width: var(--conduit-size);
+  height: var(--conduit-size);
+  transform: translate(-50%, -50%);
+}
+.conduit-step .conduit-node {
+  width: 100%;
+  height: 100%;
+  border-radius: 24px;
+  background: #141431;
+  box-shadow:
+    0 14px 24px #07051d80,
+    0 0 45px color-mix(in srgb, var(--conduit-ink) 19%, transparent);
+}
+.conduit-step .conduit-node:enabled:hover {
+  background: #262348;
+}
+.conduit-tile {
+  color: var(--conduit-ink);
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  border: 1.5px solid color-mix(in srgb, currentColor 75%, #262050);
+  background: linear-gradient(
+    148deg,
+    color-mix(in srgb, currentColor 27%, transparent),
+    color-mix(in srgb, currentColor 5%, transparent) 75%
+  );
+  box-shadow:
+    inset 0 0 16px color-mix(in srgb, currentColor 18%, transparent),
+    inset 0 2px 1px #ffffff30;
+}
+.conduit-tile svg {
+  filter: drop-shadow(
+    0 2px 9px color-mix(in srgb, currentColor 33%, transparent)
+  );
+}
+.conduit-caption {
+  width: max-content;
+  position: absolute;
+  top: calc(100% + 16px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 3px;
+  font-size: 16px;
+  letter-spacing: -0.018em;
+  text-shadow: 0 2px 7px #080821;
+}
+.conduit-caption strong {
+  font-weight: 620;
+}
+.conduit-caption span {
+  font-size: 13px;
+  font-weight: 450;
+  color: #b2b1d3;
+  max-width: 190px;
+}
+.conduit-step .conduit-port,
+.conduit-in {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  transform: translate(-50%, -50%);
+}
+.conduit-step .conduit-port:enabled:hover {
+  background: none;
+}
+.conduit-port:before,
+.conduit-in:before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #131333;
+  border: 2px solid var(--conduit-ink);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--conduit-ink) 45%, transparent);
+}
+.conduit-port:enabled:hover:before,
+.conduit-missing:before {
+  background: var(--conduit-ink);
+  transform: scale(1.25);
+}
+.conduit-in {
+  left: 0;
+  pointer-events: none;
+}
+.conduit-step .conduit-out-yes {
+  top: calc(50% - 19px);
+}
+.conduit-step .conduit-out-no {
+  top: calc(50% + 19px);
+}
+.conduit-app .conduit-branch {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 14px;
+  background: #19263e;
+  border: 1px solid #5ce9c066;
+  color: var(--conduit-green);
+  font-size: 12px;
+  font-weight: 650;
+  padding: 3px 12px;
+}
+.conduit-app .conduit-no {
+  background: #312046;
+  border-color: #ff97bc70;
+  color: #ffa6c4;
+}
+.conduit-app .conduit-branch:enabled:hover {
+  background: #14142c;
+}
+.conduit-inputs {
+  position: absolute;
+  top: 24px;
+  left: 28px;
+  right: 28px;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 1;
+}
+.conduit-app .conduit-tools,
+.conduit-app .conduit-mini,
+.conduit-notice {
+  background: var(--conduit-panel);
+  border: 1px solid var(--conduit-line);
+  box-shadow: 0 5px 14px #08081e33;
+  border-radius: 12px;
+  pointer-events: auto;
+  padding: 0 14px;
+  height: 43px;
+  font-size: 13px;
+}
+.conduit-avatar {
+  display: grid;
+  place-items: center;
+  height: 24px;
+  width: 24px;
+  border-radius: 50%;
+  background: #393765;
+  color: #ccc5ff;
+  font-size: 10px;
+  letter-spacing: 0;
+  font-weight: 650;
+}
+.conduit-sample .conduit-muted {
+  padding-right: 10px;
+  border-right: 1px solid var(--conduit-line);
+}
+.conduit-app .conduit-tools:enabled:hover,
+.conduit-app .conduit-mini:enabled:hover {
+  background: #201f40;
+}
+.conduit-app .conduit-zoom {
+  position: absolute;
+  bottom: 24px;
+  left: 28px;
+  padding: 4px;
+  gap: 2px;
+  height: auto;
+  font-variant-numeric: tabular-nums;
+}
+.conduit-zoom button:nth-of-type(3) {
+  width: 53px;
+}
+.conduit-zoom button:first-child {
+  background: #9b84ff24;
+}
+.conduit-zoom button:first-child svg {
+  color: #c3b4ff;
+}
+.conduit-zoom .conduit-rule {
+  margin: 0 4px;
+}
+.conduit-app .conduit-mini {
+  position: absolute;
+  bottom: 24px;
+  right: 28px;
+  height: 82px;
+  padding: 10px;
+}
+.conduit-done {
+  position: absolute;
+  right: -7px;
+  top: -6px;
+  background: var(--conduit-green);
+  color: #15152e;
+  padding: 4px;
+  border-radius: 50%;
+}
+.conduit-notice {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  height: auto;
+  transform: translateX(-50%);
+  padding: 15px;
+  gap: 12px;
+  width: max-content;
+  max-width: 94%;
+}
+.conduit-notice svg,
+.conduit-results summary svg:nth-last-child(2),
+.conduit-summary span:has(svg:first-child) {
+  color: var(--conduit-green);
+}
+.conduit-notice button {
+  color: #c8b9ff;
+}
+.conduit-log {
+  background: #101023;
+  border-top: 1px solid var(--conduit-line);
+  position: relative;
+}
+.conduit-log .conduit-summary {
+  padding: 0 28px;
+  width: 100%;
+  height: 56px;
+  font-size: 14px;
+}
+.conduit-summary span {
+  gap: 8px;
+  font-size: 13px;
+}
+.conduit-summary .conduit-rule {
+  margin: 0 10px;
+}
+.conduit-summary > svg:last-child {
+  margin-left: auto;
+}
+.conduit-timing svg {
+  margin-left: 12px;
+}
+.conduit-results {
+  position: absolute;
+  bottom: 100%;
+  width: 100%;
+  max-height: 48dvh;
+  overflow: auto;
+  padding: 16px 6%;
+  background: #101023;
+  border-top: 1px solid var(--conduit-line);
+  box-shadow: 0 -18px 65px #09091d65;
+}
+.conduit-results summary {
+  cursor: pointer;
+  gap: 12px;
+  padding: 12px 0;
+}
+.conduit-results summary svg:first-child {
+  width: 22px;
+  height: 22px;
+}
+.conduit-results summary span {
+  margin-left: auto;
+  color: var(--conduit-muted);
+}
+.conduit-results details {
+  border-top: 1px solid var(--conduit-line);
+}
+.conduit-results details[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.conduit-results p,
+.conduit-dialog p,
+.conduit-person small {
+  color: var(--conduit-muted);
+  margin: 6px 0 14px;
+  overflow-wrap: anywhere;
+}
+.conduit-dialog {
+  width: min(420px, 94%);
+  margin: auto;
+  padding: 0;
+  background: var(--conduit-panel);
+  color: inherit;
+  border: 1px solid var(--conduit-line);
+  border-radius: 20px;
+  box-shadow: 0 35px 100px #08081988;
+}
+.conduit-dialog::backdrop {
+  background: #06061999;
+  backdrop-filter: blur(5px);
+}
+.conduit-dialog > div {
+  padding: 22px;
+}
+.conduit-dialog header {
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.conduit-dialog h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+.conduit-dialog input[type="text"],
+.conduit-dialog select {
+  background: #0f0f24;
+  border: 1px solid #34344c;
+  padding: 10px;
+  border-radius: 8px;
+}
+.conduit-dialog input[type="text"] {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+}
+.conduit-dialog fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.conduit-person {
+  cursor: pointer;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--conduit-line);
+  gap: 15px;
+}
+.conduit-person span:last-child {
+  margin-left: auto;
+}
+.conduit-person small {
+  display: block;
+  margin: 2px 0 0;
+}
+.conduit-dialog footer {
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+.conduit-dialog [role="alert"] {
+  color: #ffb49f;
+}
+.conduit-link {
+  display: grid;
+  grid-template-columns: 1fr 20px 48%;
+  align-items: center;
+  margin: 9px 0;
+  gap: 5px;
+}
+.conduit-vertical .conduit-step {
+  --conduit-size: 62px;
+}
+.conduit-vertical .conduit-node {
+  border-radius: 17px;
+}
+.conduit-vertical .conduit-tile svg {
+  width: 32px;
+  height: 32px;
+}
+.conduit-vertical .conduit-caption {
+  left: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: left;
+  font-size: 15px;
+}
+.conduit-vertical .conduit-caption span {
+  max-width: 114px;
+}
+.conduit-vertical .conduit-in {
+  left: 50%;
+  top: 0;
+}
+.conduit-vertical .conduit-port {
+  left: 50%;
+  top: 100%;
+}
+.conduit-vertical .conduit-out-yes {
+  left: calc(50% - 14px);
+}
+.conduit-vertical .conduit-out-no {
+  left: calc(50% + 14px);
+}
+@media (max-width: 800px) {
+  .conduit-head {
+    height: 62px;
+    padding: 0 14px;
+    gap: 12px;
+  }
+  .conduit-actions {
+    gap: 8px;
+  }
+  .conduit-logo span,
+  .conduit-app .conduit-mini,
+  .conduit-validate span {
+    display: none;
+  }
+  .conduit-app .conduit-validate {
+    padding: 0;
+    width: 39px;
+  }
+  .conduit-app .conduit-title {
+    font-size: 14px;
+  }
+  .conduit-inputs {
+    left: 14px;
+    right: 14px;
+    top: 14px;
+  }
+  .conduit-app .conduit-zoom {
+    left: 14px;
+    bottom: 14px;
+  }
+  .conduit-view {
+    inset: 60px 0 65px;
+  }
+}
+@media (max-width: 600px) {
+  .conduit-head {
+    gap: 8px;
+  }
+  .conduit-head > .conduit-rule,
+  .conduit-sample .conduit-muted,
+  .conduit-summary .conduit-timing {
+    display: none;
+  }
+  .conduit-head .conduit-primary {
+    padding: 0 10px;
+    gap: 5px;
+    font-size: 13px;
+  }
+  .conduit-history {
+    position: absolute;
+    bottom: 64px;
+    right: 14px;
+    z-index: 1;
+    border-radius: 12px;
+    background: var(--conduit-panel);
+    border: 1px solid var(--conduit-line);
+    padding: 4px;
+  }
+  .conduit-history .conduit-rule {
+    display: none;
+  }
+  .conduit-log .conduit-summary {
+    height: 49px;
+    padding: 0 16px;
+  }
+  .conduit-app .conduit-tools {
+    padding: 0 10px;
+    height: 40px;
+  }
+  .conduit-app .conduit-zoom {
+    padding: 4px;
+    height: 46px;
+    gap: 0;
+  }
+  .conduit-zoom button:first-child,
+  .conduit-zoom .conduit-rule:first-of-type {
+    display: none;
+  }
+  .conduit-dialog > div {
+    padding: 16px;
+  }
+  .conduit-link {
+    font-size: 13px;
+  }
+  .conduit-notice {
+    flex-wrap: wrap;
+    bottom: 72px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .conduit-pulse {
+    animation: none;
+    offset-distance: 42%;
+  }
+}
