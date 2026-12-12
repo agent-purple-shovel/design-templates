@@ -1,0 +1,675 @@
+.sentinel-app {
+  --bg: #090c10;
+  --surface: #101318;
+  --line: #282d34;
+  --dim: #9ca6b2;
+  --ink: #f2f4f6;
+  --gold: #ffb637;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --ui: Inter, Arial, sans-serif;
+  --pad: clamp(18px, 2vw, 34px);
+  background: var(--bg);
+  color: var(--ink);
+  font: 13px/1.45 var(--mono);
+  min-height: 100svh;
+  container-type: inline-size;
+  color-scheme: dark;
+}
+.sentinel-app * {
+  box-sizing: border-box;
+}
+.sentinel-app :is(h1, h2, h3, p) {
+  margin: 0;
+}
+.sentinel-app :is(button, select, input) {
+  color: inherit;
+  font: inherit;
+  border: none;
+  background: none;
+  padding: 0;
+}
+.sentinel-app :is(button, select, summary, input[type="checkbox"]) {
+  cursor: pointer;
+}
+.sentinel-app button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.sentinel-app button:hover:enabled {
+  color: var(--gold);
+}
+.sentinel-app :focus-visible,
+.sentinel-app label:focus-within {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+.sentinel-app .lucide {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.8;
+  flex-shrink: 0;
+}
+.sentinel-app :is(h1, h2, h3) {
+  font: 600 18px/1.3 var(--ui);
+  letter-spacing: -0.03em;
+}
+.sentinel-app :is(button, summary, label),
+.sentinel-header,
+.sentinel-brand,
+.sentinel-header nav,
+.sentinel-clock,
+.sentinel-heading,
+.sentinel-heading span,
+.sentinel-tools,
+.sentinel-tools div,
+.sentinel-meta,
+.sentinel-level,
+.sentinel-hostname,
+.sentinel-trace div,
+.sentinel-trace strong,
+.sentinel-links,
+.sentinel-empty,
+.sentinel-clear p {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.sentinel-header {
+  padding: 0 var(--pad);
+  border-bottom: 1px solid var(--line);
+  background: #0e1115;
+  height: 68px;
+  gap: 5vw;
+}
+.sentinel-brand {
+  font: 700 24px var(--ui);
+  letter-spacing: -1px;
+}
+.sentinel-brand svg,
+.sentinel-warn {
+  color: var(--gold);
+}
+.sentinel-header nav {
+  height: 100%;
+  gap: 26px;
+}
+.sentinel-header nav button {
+  height: 100%;
+  color: var(--dim);
+  font: 500 14px var(--ui);
+  padding: 0 5px;
+  border-bottom: 2px solid transparent;
+}
+.sentinel-header nav button[aria-current] {
+  color: var(--gold);
+  border-color: currentColor;
+}
+.sentinel-clock {
+  margin-left: auto;
+  gap: 20px;
+  color: var(--dim);
+  font-size: 12px;
+}
+.sentinel-clock button {
+  color: #61d7b4;
+  border: 1px solid #2a4843;
+  border-radius: 5px;
+  padding: 6px 10px;
+  background: #10201e;
+}
+.sentinel-clock .lucide {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+.sentinel-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(368px, 29%, 490px);
+  min-height: calc(100svh - 68px);
+}
+.sentinel-left,
+.sentinel-panel,
+.sentinel-stage {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.sentinel-panel {
+  background: var(--surface);
+  border-left: 1px solid var(--line);
+}
+.sentinel-stage {
+  flex: 1;
+  position: relative;
+  min-height: 450px;
+}
+.sentinel-heading {
+  justify-content: space-between;
+  padding: 0 var(--pad);
+  height: 62px;
+}
+.sentinel-stage .sentinel-heading {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  pointer-events: none;
+  justify-content: start;
+  gap: 16px;
+}
+.sentinel-heading > span {
+  color: var(--dim);
+  font-size: 12px;
+  border-left: 1px solid var(--line);
+  padding-left: 14px;
+}
+.sentinel-heading > span .lucide {
+  color: #69cab3;
+}
+.sentinel-map {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #131a22, transparent 77%);
+}
+.sentinel-viewport {
+  position: absolute;
+  inset: 18px 0 20px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.sentinel-viewport > svg {
+  display: block;
+  overflow: hidden;
+}
+.sentinel-host {
+  cursor: pointer;
+}
+.sentinel-app .sentinel-host:focus-visible {
+  outline: none;
+}
+.sentinel-host:is(:focus-visible, :hover) .sentinel-tag {
+  stroke: #fff;
+  stroke-width: 2;
+}
+.sentinel-packet {
+  animation: sentinel-flow 3.5s linear infinite;
+}
+@keyframes sentinel-flow {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+.sentinel-map[data-paused="true"] .sentinel-packet {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sentinel-packet {
+    animation: none;
+  }
+}
+.sentinel-tools {
+  position: absolute;
+  bottom: 18px;
+  left: var(--pad);
+  right: var(--pad);
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--dim);
+  pointer-events: none;
+}
+.sentinel-tools i {
+  width: 7px;
+  height: 7px;
+  background: #69cab3;
+  border-radius: 50%;
+}
+.sentinel-tools i + i {
+  background: var(--gold);
+  margin-left: 10px;
+}
+.sentinel-tools div + div {
+  pointer-events: auto;
+  gap: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.sentinel-tools button {
+  width: 34px;
+  height: 32px;
+  justify-content: center;
+  color: var(--ink);
+}
+.sentinel-tools button + button {
+  border-left: 1px solid var(--line);
+}
+.sentinel-queue {
+  border-top: 1px solid var(--line);
+  background: #0d1014;
+}
+.sentinel-heading h2 span {
+  display: inline;
+  font: 13px var(--mono);
+  color: var(--dim);
+  margin-left: 6px;
+}
+.sentinel-app label {
+  position: relative;
+  color: var(--dim);
+  border: 1px solid #343941;
+  border-radius: 6px;
+  padding: 7px 12px;
+  font: 13px var(--ui);
+}
+.sentinel-app select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+}
+.sentinel-app option {
+  background: var(--surface);
+  color: white;
+}
+.sentinel-app .sentinel-row {
+  display: grid;
+  grid-template-columns: 16% minmax(0, 1fr) 18% 17% 16px;
+}
+.sentinel-row,
+.sentinel-asset {
+  width: 100%;
+  padding: 0 var(--pad);
+  min-height: 49px;
+  color: var(--dim);
+  border-top: 1px solid #23282e;
+  text-align: left;
+}
+.sentinel-app :is(.sentinel-row, .sentinel-asset) {
+  border-top: 1px solid #23282e;
+  padding: 8px var(--pad);
+}
+.sentinel-app :is(.sentinel-row, .sentinel-asset):hover {
+  background: #171b21;
+}
+.sentinel-app button[aria-pressed="true"] {
+  box-shadow: inset 3px 0 var(--gold);
+  background: #241e15;
+  color: var(--ink);
+}
+.sentinel-app button[aria-pressed="true"] .lucide {
+  color: var(--gold);
+}
+.sentinel-row b,
+.sentinel-asset b {
+  color: var(--ink);
+  font: 500 14px var(--ui);
+}
+.sentinel-asset b {
+  font-family: var(--mono);
+  width: 24%;
+}
+.sentinel-asset em {
+  font-style: normal;
+  margin-left: auto;
+}
+.sentinel-app .sentinel-labels {
+  min-height: 34px;
+  align-items: center;
+  gap: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 11px;
+  background: #14181d;
+}
+.sentinel-level {
+  font: 500 13px var(--ui);
+  color: #89bfff;
+  gap: 7px;
+}
+.sentinel-level[data-level="High"] {
+  color: #ff806e;
+}
+.sentinel-level[data-level="Medium"] {
+  color: #ffbf51;
+}
+.sentinel-empty {
+  justify-content: center;
+  padding: 50px 0;
+  color: var(--dim);
+}
+.sentinel-empty button {
+  color: var(--gold);
+}
+.sentinel-search input {
+  width: 125px;
+}
+.sentinel-app .sentinel-search input:focus {
+  outline: 0;
+}
+.sentinel-details,
+.sentinel-clear {
+  padding: var(--pad);
+}
+.sentinel-meta {
+  color: var(--dim);
+  gap: 15px;
+}
+.sentinel-meta .sentinel-level {
+  border-left: 1px solid #3c4148;
+  padding-left: 14px;
+}
+.sentinel-meta > span:last-child {
+  margin-left: auto;
+  color: var(--gold);
+  font-size: 12px;
+}
+.sentinel-meta > span:last-child:before {
+  content: "●";
+  margin-right: 7px;
+}
+.sentinel-panel h2 {
+  font-size: clamp(22px, 1.8vw, 29px);
+  margin: 18px 0 10px;
+}
+.sentinel-hostname {
+  color: #e0e5ea;
+}
+.sentinel-hostname span,
+.sentinel-clear span {
+  color: var(--dim);
+}
+.sentinel-hostname span:before {
+  content: "/";
+  margin-right: 9px;
+  color: #68727d;
+}
+.sentinel-trace {
+  margin-top: 28px;
+}
+.sentinel-trace div,
+.sentinel-trace footer,
+.sentinel-clear p {
+  justify-content: space-between;
+  color: var(--dim);
+}
+.sentinel-trace strong {
+  color: var(--gold);
+  font-size: 15px;
+  gap: 4px;
+}
+.sentinel-trace > svg {
+  width: 100%;
+  height: 80px;
+  display: block;
+  margin: 6px 0;
+}
+.sentinel-trace footer {
+  display: flex;
+  color: var(--dim);
+  font-size: 11px;
+}
+.sentinel-events,
+.sentinel-actions {
+  padding: 20px var(--pad);
+  border-top: 1px solid var(--line);
+}
+.sentinel-events {
+  flex: 1;
+}
+.sentinel-panel h3 {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+.sentinel-event,
+.sentinel-events details {
+  position: relative;
+  padding: 10px 0;
+}
+.sentinel-event:before,
+.sentinel-events details:before {
+  content: "";
+  width: 1px;
+  background: #373c44;
+  position: absolute;
+  top: 35px;
+  bottom: -10px;
+  left: 12px;
+}
+.sentinel-event:has(+ .sentinel-links):before,
+.sentinel-event:last-child:before {
+  display: none;
+}
+.sentinel-event button,
+.sentinel-events summary {
+  width: 100%;
+  text-align: left;
+  font: 500 14px/1.35 var(--ui);
+  align-items: flex-start;
+  gap: 12px;
+  list-style: none;
+}
+.sentinel-events .lucide:first-child {
+  border: 1px solid #39414b;
+  border-radius: 50%;
+  width: 25px;
+  height: 25px;
+  color: var(--dim);
+  padding: 4px;
+}
+.sentinel-event:first-of-type .lucide:first-child {
+  color: var(--gold);
+  background: #342715;
+  border-color: #544223;
+}
+.sentinel-event .lucide:last-child {
+  margin-left: auto;
+  color: var(--dim);
+}
+.sentinel-event button[aria-expanded="true"] .lucide:last-child {
+  transform: rotate(180deg);
+}
+.sentinel-events time {
+  display: block;
+  font: 11px var(--mono);
+  color: var(--dim);
+  margin-top: 5px;
+}
+.sentinel-events summary time {
+  margin-left: auto;
+}
+.sentinel-events p {
+  margin: 8px 12px 0 37px;
+  font: 14px/1.5 var(--ui);
+  color: var(--dim);
+}
+.sentinel-event input {
+  float: left;
+  margin: 3px 15px 0 3px;
+  width: 19px;
+  height: 19px;
+  accent-color: var(--gold);
+}
+.sentinel-event input + button {
+  width: calc(100% - 37px);
+}
+.sentinel-links {
+  margin-top: 12px;
+}
+.sentinel-links button,
+.sentinel-actions button {
+  justify-content: center;
+  font: 600 14px var(--ui);
+  height: 41px;
+  width: 100%;
+  border: 1px solid #414751;
+  border-radius: 6px;
+}
+.sentinel-links button .lucide:first-child {
+  border: none;
+  padding: 0;
+  width: 16px;
+  color: inherit;
+}
+.sentinel-actions button,
+.sentinel-links button + button {
+  background: var(--gold);
+  color: #1c1406;
+  border: none;
+}
+.sentinel-app
+  :is(.sentinel-actions button, .sentinel-links button + button):hover:enabled {
+  background: #ffc752;
+  color: #15100a;
+}
+.sentinel-actions label {
+  margin-bottom: 14px;
+  height: 42px;
+  font-size: 14px;
+}
+.sentinel-actions strong {
+  margin-left: auto;
+  color: var(--ink);
+  font-weight: 500;
+}
+.sentinel-actions p {
+  color: #ffab90;
+  margin-bottom: 12px;
+}
+.sentinel-clear > .lucide {
+  color: #69cab3;
+  margin: 36px 10px 36px 0;
+  display: inline;
+}
+.sentinel-clear p {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+}
+@container (max-width:1080px) {
+  .sentinel-app .sentinel-row {
+    grid-template-columns: 19% 1fr 19% 17px;
+  }
+  .sentinel-row span:nth-child(4) {
+    display: none;
+  }
+  .sentinel-clock time {
+    display: none;
+  }
+  .sentinel-header nav {
+    gap: 12px;
+  }
+}
+@container (max-width:900px) {
+  .sentinel-body {
+    display: flex;
+    flex-direction: column;
+  }
+  .sentinel-panel {
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+  .sentinel-stage {
+    min-height: 480px;
+  }
+  .sentinel-header {
+    gap: 3vw;
+  }
+  .sentinel-clock button {
+    font-size: 11px;
+  }
+}
+@container (max-width:690px) {
+  .sentinel-header {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 0;
+    padding-top: 13px;
+  }
+  .sentinel-brand {
+    font-size: 21px;
+  }
+  .sentinel-header nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    height: 50px;
+    margin-top: 7px;
+  }
+  .sentinel-header nav button {
+    gap: 6px;
+    font-size: 13px;
+  }
+  .sentinel-stage {
+    min-height: clamp(410px, 120cqw, 540px);
+  }
+  .sentinel-viewport {
+    inset: 45px 0 54px;
+  }
+  .sentinel-tools {
+    bottom: 11px;
+  }
+  .sentinel-tools button {
+    width: 39px;
+    height: 38px;
+  }
+  .sentinel-app .sentinel-row {
+    grid-template-columns: 84px 1fr 16px;
+    gap: 4px 8px;
+  }
+  .sentinel-row b {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .sentinel-row .lucide {
+    grid-column: 3;
+    grid-row: 1/3;
+  }
+  .sentinel-row span:nth-child(4) {
+    display: block;
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .sentinel-row span:nth-child(3) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .sentinel-row span:nth-child(n + 3) {
+    font-size: 11px;
+    color: var(--dim);
+  }
+  .sentinel-app .sentinel-labels,
+  .sentinel-asset span {
+    display: none;
+  }
+  .sentinel-heading {
+    height: 54px;
+  }
+  .sentinel-clock time {
+    display: none;
+  }
+  .sentinel-trace {
+    margin-top: 20px;
+  }
+}
+@container (max-width:370px) {
+  .sentinel-header nav .lucide,
+  .sentinel-heading > span .lucide {
+    display: none;
+  }
+  .sentinel-app :is(.sentinel-row, .sentinel-asset) {
+    padding-inline: 10px;
+  }
+  .sentinel-app .sentinel-row {
+    grid-template-columns: 72px 1fr 14px;
+  }
+}
+.sentinel-app .sentinel-actions button:focus-visible,
+.sentinel-links button + button:focus-visible {
+  outline: 2px solid var(--bg);
+  outline-offset: -4px;
+}
+@container (min-width:901px) and (max-width:968px) {
+  .sentinel-viewport {
+    inset: 48px 0 55px;
+  }
+}
