@@ -1,0 +1,557 @@
+.tidal-root {
+  --tidal-edge: 5vw;
+  --tidal-accent: #a3ffec;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  color: #f6ffff;
+  background: #042142;
+  font:
+    16px/1.5 Arial,
+    sans-serif;
+}
+.tidal-root * {
+  box-sizing: border-box;
+}
+.tidal-root button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  min-height: 44px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.tidal-root button:focus-visible,
+.tidal-scroll:focus-visible {
+  outline: 2px solid var(--tidal-accent);
+  outline-offset: 4px;
+}
+.tidal-scroll:focus-visible {
+  outline-offset: -3px;
+}
+.tidal-root svg {
+  flex: none;
+}
+.tidal-water,
+.tidal-water > *,
+.tidal-water:after,
+.tidal-scroll {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.tidal-water {
+  background:
+    radial-gradient(ellipse at 70% 24%, #12618d, transparent 54%),
+    linear-gradient(#043d67, #03102c);
+}
+.tidal-sun {
+  background:
+    radial-gradient(
+      ellipse 37% 46% at 62% -4%,
+      #eefffa,
+      #64eadd99 26%,
+      transparent 95%
+    ),
+    radial-gradient(
+      ellipse 65% 81% at 63% 12%,
+      #04c4c1 0%,
+      #00799a 44%,
+      transparent 82%
+    ),
+    linear-gradient(160deg, #007184, #003556 54%, #00152d);
+}
+.tidal-dark {
+  background: radial-gradient(
+    ellipse at 68% 50%,
+    #102442,
+    #050b1f 52%,
+    #020611
+  );
+}
+.tidal-water:after {
+  content: "";
+  background:
+    linear-gradient(90deg, #00152d70, transparent 56%),
+    linear-gradient(#001b3377, transparent 19%, transparent 63%, #000f24b0);
+}
+.tidal-header,
+.tidal-foot {
+  position: absolute;
+  z-index: 2;
+  left: var(--tidal-edge);
+  right: var(--tidal-edge);
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  pointer-events: none;
+}
+.tidal-header {
+  top: 4.4vh;
+  text-shadow: 0 1px 6px #00223d;
+}
+.tidal-root .tidal-guide {
+  text-shadow: inherit;
+}
+.tidal-header button {
+  pointer-events: auto;
+}
+.tidal-root .tidal-brand {
+  font-size: 22px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 600;
+  gap: 14px;
+  margin-right: auto;
+}
+.tidal-root .tidal-guide,
+.tidal-row {
+  font-size: 15px;
+  font-weight: 500;
+}
+.tidal-root .tidal-round {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff73;
+  border-radius: 50%;
+  background: #021d3524;
+}
+.tidal-root .tidal-round:hover,
+.tidal-root .tidal-entry:hover {
+  background: #ffffff20;
+}
+.tidal-root .tidal-guide:hover,
+.tidal-root .tidal-brand:hover {
+  color: var(--tidal-accent);
+}
+.tidal-scroll {
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+.tidal-scroll::-webkit-scrollbar {
+  display: none;
+}
+.tidal-scene {
+  height: 100%;
+  position: relative;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow: hidden;
+}
+.tidal-copy {
+  position: absolute;
+  left: 7.6%;
+  top: 51%;
+  transform: translateY(-50%);
+}
+.tidal-label,
+.tidal-foot > span,
+.tidal-count,
+.tidal-entry small {
+  font:
+    500 11px/1.5 "Courier New",
+    monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.tidal-label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--tidal-accent);
+  font-weight: 600;
+}
+.tidal-label span {
+  height: 1px;
+  width: 42px;
+  background: currentColor;
+}
+.tidal-copy h1 {
+  font:
+    400 min(8.7vw, 16vh)/0.94 "Times New Roman",
+    serif;
+  letter-spacing: -0.055em;
+  margin: 3.4vh 0 5.5vh;
+  text-shadow: 0 4px 38px #0013273d;
+}
+.tidal-copy em {
+  font-style: italic;
+  letter-spacing: -0.056em;
+}
+.tidal-root .tidal-action {
+  background: var(--tidal-accent);
+  color: #002638;
+  font-size: 15px;
+  font-weight: 600;
+  gap: 25px;
+  border-radius: 50px;
+  padding: 0 24px;
+  min-height: 54px;
+}
+.tidal-action svg {
+  width: 19px;
+}
+.tidal-root .tidal-action:hover {
+  background: white;
+}
+.tidal-animal {
+  position: absolute;
+  top: 47%;
+  left: 70%;
+  width: min(53%, 107vh);
+  transform: translate(-50%, -50%) rotate(-8deg);
+  pointer-events: none;
+}
+.tidal-scene:not(:first-child) .tidal-animal {
+  width: min(61%, 112vh);
+  transform: translate(-50%, -50%);
+}
+.tidal-specimen {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.tidal-animal .tidal-specimen {
+  animation: tidal-float 8s ease-in-out infinite;
+}
+.tidal-animal .tidal-tail {
+  transform-origin: 810px 247px;
+  animation: tidal-swim 5s ease-in-out infinite;
+}
+.tidal-animal .tidal-caustics {
+  animation: tidal-light 6s ease-in-out infinite alternate;
+}
+@keyframes tidal-light {
+  to {
+    transform: translate(45px, 8px) skewX(-10deg);
+    opacity: 0.09;
+  }
+}
+.tidal-animal .tidal-specimen[data-still="true"] .tidal-caustics,
+.tidal-animal .tidal-specimen[data-still="true"],
+.tidal-animal .tidal-specimen[data-still="true"] .tidal-tail {
+  animation-play-state: paused;
+}
+@keyframes tidal-float {
+  50% {
+    transform: translate(-1%, 2%) rotate(1deg);
+  }
+}
+@keyframes tidal-swim {
+  50% {
+    transform: scaleX(0.87) rotate(5deg);
+  }
+}
+.tidal-root .tidal-tag {
+  position: absolute;
+  top: calc(47% + min(14vw, 27vh));
+  left: 64%;
+  font-size: 14px;
+  gap: 15px;
+  text-shadow: 0 1px 5px #001626;
+}
+.tidal-tag span {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #fff;
+  width: 32px;
+  height: 32px;
+  background: #07355280;
+  box-shadow: 0 0 0 6px #fff2;
+}
+.tidal-tag:hover span {
+  color: #002438;
+  background: var(--tidal-accent);
+}
+.tidal-rail {
+  position: absolute;
+  right: calc(var(--tidal-edge) - 22px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+.tidal-rail:before {
+  position: absolute;
+  content: "";
+  top: 12.5%;
+  bottom: 12.5%;
+  left: 50%;
+  width: 1px;
+  background: #ffffff55;
+}
+.tidal-rail button {
+  height: min(8vh, 72px);
+  width: 44px;
+  position: relative;
+}
+.tidal-rail button:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: #b4d4e3;
+  border-radius: 100%;
+}
+.tidal-rail button[aria-current]:before {
+  background: var(--tidal-accent);
+  outline: 1px solid var(--tidal-accent);
+  outline-offset: 6px;
+}
+.tidal-rail span {
+  position: absolute;
+  right: 100%;
+  white-space: nowrap;
+  font-size: 13px;
+  opacity: 0;
+  padding: 6px 14px;
+  background: #001d36;
+  border-radius: 30px;
+  pointer-events: none;
+}
+.tidal-rail button:is(:hover, :focus-visible) span {
+  opacity: 1;
+}
+.tidal-foot {
+  bottom: 5vh;
+  gap: 20px;
+}
+.tidal-depth,
+.tidal-count,
+.tidal-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.tidal-depth {
+  font-size: 21px;
+  letter-spacing: -0.02em;
+}
+.tidal-depth svg {
+  color: var(--tidal-accent);
+}
+.tidal-foot > span {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.tidal-foot > span:before {
+  content: "";
+  width: 1px;
+  height: 20px;
+  background: #fff6;
+}
+.tidal-count {
+  margin-left: auto;
+  font-size: 13px;
+}
+.tidal-count span {
+  height: 1px;
+  width: 72px;
+  background: #fff7;
+}
+.tidal-dialog {
+  padding: 0;
+  margin: auto;
+  width: min(92vw, 500px);
+  max-height: 88dvh;
+  background: #061d30;
+  color: #f5ffff;
+  border: 1px solid #ffffff40;
+  border-radius: 24px;
+  overscroll-behavior: contain;
+}
+.tidal-dialog::backdrop {
+  background: #011024bf;
+  backdrop-filter: blur(10px);
+}
+.tidal-paper {
+  padding: clamp(20px, 4vw, 36px);
+}
+.tidal-row button {
+  margin-left: auto;
+}
+.tidal-dialog h2,
+.tidal-dialog h3 {
+  font:
+    400 38px/1.05 "Times New Roman",
+    serif;
+  letter-spacing: -0.03em;
+  margin: 28px 0 6px;
+}
+.tidal-dialog h3 {
+  font-size: 26px;
+}
+.tidal-dialog p {
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 12px 0 22px;
+  color: #c0d5e3;
+}
+.tidal-dialog em {
+  color: var(--tidal-accent);
+}
+.tidal-root .tidal-entry {
+  width: 100%;
+  text-align: left;
+  gap: 18px;
+  padding: 14px 0;
+}
+.tidal-entry span:first-child {
+  width: 24%;
+}
+.tidal-entry small {
+  display: block;
+  letter-spacing: 0.05em;
+  color: #a9cad7;
+  margin-top: 5px;
+}
+.tidal-entry > svg {
+  margin-left: auto;
+}
+.tidal-plate {
+  width: 68%;
+  margin: 0 auto 20px;
+}
+.tidal-dialog .tidal-label + h2 {
+  margin-top: 10px;
+}
+@media (max-aspect-ratio: 1/1) {
+  .tidal-root {
+    --tidal-edge: 6vw;
+  }
+  .tidal-header {
+    gap: 17px;
+    top: 3vh;
+  }
+  .tidal-root .tidal-brand {
+    font-size: 17px;
+    gap: 8px;
+  }
+  .tidal-brand svg {
+    width: 33px;
+  }
+  .tidal-root .tidal-guide {
+    font-size: 14px;
+    gap: 7px;
+  }
+  .tidal-copy {
+    top: 16%;
+    left: 8%;
+    transform: none;
+  }
+  .tidal-label {
+    font-size: 10px;
+  }
+  .tidal-copy h1 {
+    font-size: min(16vw, 9vh);
+    margin: 2vh 0 3vh;
+  }
+  .tidal-root .tidal-action {
+    min-height: 46px;
+    font-size: 14px;
+    padding: 0 20px;
+    gap: 16px;
+  }
+  .tidal-animal,
+  .tidal-scene:not(:first-child) .tidal-animal {
+    left: 47%;
+    top: 65%;
+    width: min(92%, 56vh);
+  }
+  .tidal-root .tidal-tag {
+    top: 80%;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  .tidal-foot {
+    gap: 12px;
+    bottom: 4vh;
+  }
+  .tidal-foot > span {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    gap: 12px;
+  }
+  .tidal-depth {
+    font-size: 17px;
+    gap: 8px;
+  }
+  .tidal-count {
+    font-size: 11px;
+    gap: 8px;
+  }
+  .tidal-count span {
+    width: 28px;
+  }
+  .tidal-sun {
+    background:
+      radial-gradient(
+        ellipse 75% 65% at 72% -6%,
+        #ddfffc,
+        #00abba55 40%,
+        transparent
+      ),
+      linear-gradient(160deg, #037a8a, #003556 64%, #00152d);
+  }
+}
+@media (max-width: 360px), (max-height: 500px) {
+  .tidal-guide svg,
+  .tidal-count,
+  .tidal-label span {
+    display: none;
+  }
+  .tidal-header {
+    top: 2vh;
+    gap: 10px;
+  }
+  .tidal-root .tidal-brand {
+    font-size: 16px;
+  }
+  .tidal-root .tidal-action {
+    min-height: 44px;
+  }
+  .tidal-foot {
+    bottom: 2vh;
+  }
+  .tidal-copy h1 {
+    margin: 1.5vh 0 2vh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tidal-root button {
+    transition: none;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .tidal-animal {
+    width: min(50%, 92vh);
+    top: 49%;
+  }
+  .tidal-root .tidal-tag {
+    top: 73%;
+  }
+  .tidal-root .tidal-round {
+    background: #05253966;
+  }
+}
+@media (orientation: portrait) {
+  .tidal-water:after {
+    background:
+      linear-gradient(#00223f99, transparent 24%, transparent 70%, #00142799),
+      linear-gradient(90deg, #00152d77, transparent 65%);
+  }
+}
