@@ -673,3 +673,39 @@
     inset: 48px 0 55px;
   }
 }
+@supports (appearance: base-select) {
+  .sentinel-app select,
+  .sentinel-app select::picker(select) {
+    appearance: base-select;
+  }
+
+  .sentinel-app select::picker(select) {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 5px;
+    margin-block: 5px;
+    box-shadow: 0 8px 24px #0002;
+    max-height: min(45dvh, 320px);
+    max-width: calc(100vw - 16px);
+  }
+  .sentinel-app select option {
+    padding: 9px 12px;
+    min-height: 40px;
+    border-radius: 2px;
+    font: 500 14px/1.4 system-ui;
+    cursor: pointer;
+  }
+  .sentinel-app select option:checked {
+    color: var(--gold);
+    font-weight: 650;
+  }
+  .sentinel-app select option:is(:hover, :focus-visible, :checked) {
+    background: color-mix(in srgb, var(--gold) 10%, var(--surface));
+  }
+  .sentinel-app select option:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: -2px;
+  }
+}
