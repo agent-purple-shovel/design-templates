@@ -1,0 +1,768 @@
+.muse-app {
+  --muse-ink: #25232d;
+  --muse-muted: #716e69;
+  --muse-rule: #e2ded6;
+  --muse-paper: #fffdf8;
+  --muse-blue: #4841a1;
+  --muse-soft: #eeecfb;
+  --muse-serif: Georgia, "Times New Roman", serif;
+  color: var(--muse-ink);
+  background: var(--muse-paper);
+  font:
+    14px/1.5 Arial,
+    sans-serif;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 460px;
+}
+.muse-app * {
+  box-sizing: border-box;
+}
+.muse-app :is(h1, p, ul) {
+  margin: 0;
+  padding: 0;
+}
+.muse-app :is(button, textarea, select) {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: none;
+  padding: 0;
+  background: none;
+}
+.muse-app :is(button, select) {
+  cursor: pointer;
+}
+.muse-app button,
+.muse-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.muse-app button {
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 9px;
+  min-height: 34px;
+  transition:
+    background 0.16s,
+    box-shadow 0.16s;
+}
+.muse-app button:hover:not(:disabled) {
+  background-color: var(--muse-soft);
+  color: var(--muse-blue);
+}
+.muse-app :disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.muse-app :focus-visible {
+  outline: 3px solid #7166ce;
+  outline-offset: 2px;
+}
+.muse-app svg {
+  flex-shrink: 0;
+}
+.muse-app small {
+  font-size: 12px;
+  color: var(--muse-muted);
+  font-weight: 400;
+}
+.muse-app .muse-primary {
+  background: var(--muse-blue);
+  color: white;
+  padding: 0 16px;
+  min-height: 39px;
+}
+.muse-app .muse-primary:hover:not(:disabled) {
+  background: #35307d;
+  color: white;
+}
+.muse-top {
+  height: 76px;
+  flex: none;
+  border-bottom: 1px solid var(--muse-rule);
+  padding: 0 32px;
+  gap: 24px;
+}
+.muse-brand {
+  font: bold 32px var(--muse-serif);
+  letter-spacing: -1.6px;
+}
+.muse-brand svg,
+.muse-author svg,
+.muse-maphead svg {
+  color: var(--muse-blue);
+}
+.muse-project {
+  border-left: 1px solid var(--muse-rule);
+  padding-left: 24px;
+  font-size: 15px;
+}
+.muse-project svg,
+.muse-offline {
+  color: var(--muse-muted);
+}
+.muse-offline {
+  margin-left: auto;
+  font-size: 13px;
+}
+.muse-optional {
+  margin-left: -5px;
+}
+.muse-work {
+  flex: 1;
+  display: grid;
+  min-height: 0;
+  grid-template-columns: clamp(430px, 38%, 680px) 1fr;
+  grid-template-rows: 100%;
+}
+.muse-map {
+  display: flex;
+  flex-direction: column;
+  background-color: #f5f3ec;
+  background-image: radial-gradient(#dcd9d0 0.85px, transparent 1px);
+  background-size: 17px 17px;
+  border-right: 1px solid var(--muse-rule);
+  min-height: 0;
+}
+.muse-maphead {
+  padding: 24px 27px 8px;
+  font-weight: 600;
+  font-size: 15px;
+  gap: 10px;
+}
+.muse-maphead small,
+.muse-arrows,
+.muse-prompt button,
+.muse-compose button {
+  margin-left: auto;
+}
+.muse-pan {
+  overflow: auto;
+  display: flex;
+  scrollbar-width: thin;
+}
+.muse-app .muse-pan:focus-visible {
+  outline-offset: -3px;
+}
+.muse-pan,
+.muse-page {
+  flex: 1;
+  min-height: 0;
+}
+.muse-tree {
+  margin: auto;
+  padding: 28px 12px;
+  width: max-content;
+  --muse-stem: 30px;
+  --muse-wire: 2px solid #918bcc;
+}
+.muse-tree ul,
+.muse-tree li {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  list-style: none;
+}
+.muse-tree li {
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+.muse-tree li ul,
+.muse-tree ul ul li {
+  padding-top: var(--muse-stem);
+}
+.muse-tree li ul:before,
+.muse-tree ul ul li:before,
+.muse-tree ul ul li:not(:last-child):after {
+  content: "";
+  position: absolute;
+  height: var(--muse-stem);
+  top: 0;
+  left: 50%;
+  border-left: var(--muse-wire);
+  width: 50%;
+}
+.muse-tree ul ul li:not(:only-child):before,
+.muse-tree ul ul li:not(:last-child):after {
+  border-top: var(--muse-wire);
+}
+.muse-tree ul ul li:not(:first-child):before {
+  left: 0;
+  border-left: none;
+  border-right: var(--muse-wire);
+}
+.muse-tree ul ul li:first-child:not(:only-child):before {
+  border-radius: 16px 0 0;
+}
+.muse-tree ul ul li:last-child:not(:only-child):before {
+  border-radius: 0 16px 0 0;
+}
+.muse-tree ul ul li:not(:last-child):after {
+  border-left: none;
+}
+.muse-tree ul ul li:first-child:after {
+  display: none;
+}
+.muse-tree li > ul:after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  width: 9px;
+  height: 9px;
+  background: var(--muse-blue);
+  border: 2px solid white;
+  border-radius: 50%;
+}
+
+.muse-tree button {
+  position: relative;
+  margin: 0 12px;
+  background: var(--muse-paper);
+  box-shadow:
+    0 3px 7px #4639220c,
+    0 1px 2px #4639220b;
+  border: 1px solid #d9d5cc;
+  border-radius: 13px;
+  text-align: left;
+}
+.muse-tree button[aria-pressed="true"] {
+  border: 2px solid var(--muse-blue);
+  box-shadow:
+    0 0 0 4px #5149bc1c,
+    0 5px 14px #37305818;
+}
+.muse-tree .muse-step {
+  width: 210px;
+  height: 82px;
+  padding: 14px;
+  justify-content: flex-start;
+  gap: 12px;
+}
+.muse-step small {
+  display: block;
+  margin-top: 2px;
+}
+.muse-tree b {
+  font-size: 15px;
+  letter-spacing: -0.25px;
+}
+.muse-symbol,
+.muse-tick,
+.muse-app strong {
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  color: var(--muse-blue);
+  background: var(--muse-soft);
+  width: 38px;
+  height: 38px;
+}
+.muse-symbol svg {
+  width: 20px;
+}
+.muse-step:first-child .muse-symbol {
+  background: #eeece5;
+  color: #615c50;
+}
+.muse-tree .muse-card {
+  display: block;
+  width: 171px;
+  height: 136px;
+  overflow: hidden;
+}
+.muse-coast {
+  height: 80px;
+  width: 100%;
+  display: block;
+}
+.muse-card .muse-line {
+  padding: 0 14px;
+  height: 54px;
+  gap: 10px;
+}
+.muse-app strong {
+  height: 25px;
+  width: 25px;
+  border-radius: 7px;
+  font-size: 13px;
+}
+.muse-tick,
+.muse-heading strong,
+.muse-card[aria-pressed="true"] strong {
+  background: var(--muse-blue);
+  color: white;
+}
+.muse-tick {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  border: 2px solid var(--muse-paper);
+}
+.muse-zoom,
+.muse-arrows {
+  gap: 0;
+  border-radius: 10px;
+  border: 1px solid var(--muse-rule);
+  background: var(--muse-paper);
+}
+.muse-zoom {
+  align-self: flex-start;
+  margin: 8px 26px 70px;
+  padding: 2px;
+  box-shadow: 0 2px 4px #241d110a;
+  font-size: 12px;
+}
+.muse-zoom span {
+  width: 42px;
+  text-align: center;
+}
+.muse-zoom button,
+.muse-arrows button {
+  width: 36px;
+}
+.muse-zoom button:last-child,
+.muse-arrows button + button {
+  border-left: 1px solid var(--muse-rule);
+  border-radius: 0 8px 8px 0;
+}
+.muse-work main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.muse-page {
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.muse-width {
+  width: min(84%, 710px);
+  margin: 0 auto;
+}
+.muse-heading {
+  margin: clamp(20px, 4vh, 56px) 0 24px;
+  gap: 12px;
+}
+.muse-heading strong {
+  width: 32px;
+  height: 32px;
+  font-size: 16px;
+}
+.muse-app h1 {
+  font: normal 32px/1.2 var(--muse-serif);
+  letter-spacing: -1px;
+}
+.muse-prompt {
+  background: #f5f2ec;
+  border-radius: 15px;
+  padding: 12px 22px 20px;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.muse-prompt b {
+  font-size: 14px;
+}
+.muse-prompt button {
+  color: var(--muse-blue);
+  padding: 0 6px;
+  margin-right: -6px;
+}
+.muse-author {
+  margin: 30px 0 14px;
+  font: bold 21px var(--muse-serif);
+  letter-spacing: -0.6px;
+}
+.muse-app article {
+  font: clamp(19px, 1.56vw, 23px)/1.55 var(--muse-serif);
+  color: #302e30;
+}
+.muse-app article p + p {
+  margin-top: 0.85em;
+}
+.muse-actions {
+  margin: 22px 0 12px;
+  gap: 14px;
+  color: var(--muse-blue);
+  font-size: 13px;
+}
+.muse-actions button,
+.muse-compare button {
+  padding: 0 12px;
+  border: 1px solid #d6d2e8;
+  color: var(--muse-blue);
+  min-height: 37px;
+}
+.muse-bottom {
+  padding: 12px 0 64px;
+}
+.muse-compose {
+  background: white;
+  border: 1px solid #d5d0c9;
+  border-radius: 17px;
+  box-shadow:
+    0 3px 14px #382b180c,
+    0 1px 3px #382b1807;
+  padding: 12px 13px 12px 18px;
+  color: var(--muse-muted);
+}
+.muse-compose:focus-within {
+  border-color: var(--muse-blue);
+  box-shadow: 0 0 0 3px #5149bc20;
+}
+.muse-compose .muse-line {
+  gap: 12px;
+}
+.muse-app textarea {
+  resize: none;
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  color: var(--muse-ink);
+  field-sizing: content;
+  max-height: 120px;
+}
+.muse-app textarea:focus-visible {
+  outline: none;
+}
+.muse-compose .muse-primary {
+  padding: 0 10px;
+  border-radius: 11px;
+}
+.muse-bottom small,
+.muse-compare small {
+  text-align: center;
+  margin-top: 12px;
+  display: block;
+}
+.muse-bottom [role="alert"] {
+  color: #96331c;
+}
+.muse-app .muse-saved {
+  color: var(--muse-blue);
+  padding: 0 5px;
+}
+.muse-compare {
+  overflow: auto;
+  padding: 36px max(5%, (100% - 1340px)/2) 70px;
+}
+.muse-comparehead {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.muse-compare [aria-pressed="true"] {
+  background: var(--muse-soft);
+  border-color: var(--muse-blue);
+}
+.muse-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.muse-pair section {
+  background: white;
+  border: 1px solid var(--muse-rule);
+  border-radius: 16px;
+  padding: 28px;
+}
+.muse-pair label {
+  position: relative;
+}
+.muse-pair select {
+  appearance: none;
+  width: 100%;
+  border-radius: 9px;
+  background: var(--muse-soft);
+  color: var(--muse-blue);
+  padding: 11px 36px 11px 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+.muse-pair option {
+  background: var(--muse-paper);
+  color: var(--muse-ink);
+  padding: 10px;
+}
+.muse-pair option:checked {
+  background: var(--muse-soft);
+  color: var(--muse-blue);
+}
+.muse-pair option:disabled {
+  color: var(--muse-muted);
+}
+.muse-pair label svg {
+  position: absolute;
+  right: 12px;
+  pointer-events: none;
+}
+.muse-app .muse-context {
+  margin: 20px 0;
+  color: var(--muse-muted);
+  overflow-wrap: anywhere;
+}
+.muse-pair mark {
+  background: #dfdcfc;
+  color: inherit;
+}
+.muse-pair section + section mark {
+  background: #fee7bc;
+}
+.muse-pair button {
+  margin-top: 24px;
+}
+.muse-app .muse-mobile {
+  display: none;
+}
+@media (max-height: 820px) {
+  .muse-top {
+    height: 62px;
+  }
+  .muse-heading {
+    margin: 18px 0;
+  }
+  .muse-tree {
+    --muse-stem: 20px;
+    padding-block: 12px;
+  }
+  .muse-author {
+    margin: 18px 0 10px;
+  }
+  .muse-app article {
+    font-size: 18px;
+    line-height: 1.45;
+  }
+  .muse-app article p + p {
+    margin-top: 0.6em;
+  }
+  .muse-prompt {
+    padding: 8px 16px 14px;
+  }
+  .muse-actions {
+    margin: 12px 0 4px;
+  }
+  .muse-bottom {
+    padding: 8px 0 56px;
+  }
+}
+@media (max-width: 1050px) {
+  .muse-width {
+    width: 89%;
+  }
+  .muse-work {
+    grid-template-columns: 365px 1fr;
+  }
+  .muse-tree .muse-card {
+    width: 147px;
+    margin: 0 7px;
+  }
+}
+@media (max-width: 830px) {
+  .muse-work {
+    display: flex;
+    flex-direction: column;
+  }
+  .muse-work main,
+  .muse-map {
+    flex: 1;
+    min-height: 0;
+  }
+  .muse-map:not(.muse-open),
+  .muse-work .muse-behind,
+  .muse-project svg,
+  .muse-optional {
+    display: none;
+  }
+  .muse-app .muse-mobile {
+    display: flex;
+    color: var(--muse-blue);
+    min-height: 40px;
+    padding: 0 7px;
+  }
+  .muse-heading .muse-mobile {
+    margin-right: 4px;
+    margin-left: -6px;
+  }
+  .muse-top {
+    height: 62px;
+    padding: 0 18px;
+    gap: 14px;
+  }
+  .muse-brand {
+    font-size: 26px;
+    gap: 5px;
+  }
+  .muse-brand svg {
+    width: 28px;
+  }
+  .muse-project {
+    padding-left: 14px;
+    font-size: 14px;
+  }
+  .muse-top .muse-primary {
+    margin-left: auto;
+    padding: 0 12px;
+  }
+  .muse-compare {
+    padding-top: 20px;
+  }
+  .muse-pair section {
+    padding: 16px;
+  }
+  .muse-heading {
+    margin: 14px 0;
+    gap: 8px;
+  }
+  .muse-app h1 {
+    font-size: 26px;
+  }
+  .muse-actions button,
+  .muse-arrows button,
+  .muse-zoom button,
+  .muse-prompt button {
+    min-height: 40px;
+  }
+  .muse-prompt {
+    padding: 6px 16px 14px;
+    font-size: 14px;
+  }
+  .muse-author {
+    margin: 18px 0 10px;
+  }
+  .muse-app article {
+    font-size: 18px;
+    line-height: 1.45;
+  }
+  .muse-app article p + p {
+    margin-top: 0.7em;
+  }
+  .muse-bottom {
+    padding-bottom: 60px;
+  }
+}
+@media (max-width: 620px) {
+  .muse-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .muse-offline {
+    display: none;
+  }
+  .muse-top {
+    gap: 10px;
+    padding: 0 14px;
+  }
+  .muse-top .muse-primary {
+    font-size: 12px;
+    padding: 0 10px;
+    gap: 5px;
+  }
+  .muse-project {
+    padding-left: 10px;
+  }
+  .muse-maphead {
+    padding: 14px 14px 4px;
+  }
+  .muse-width {
+    width: 91%;
+  }
+  .muse-compose {
+    padding: 8px 9px 8px 14px;
+  }
+  .muse-bottom small {
+    font-size: 11px;
+    margin-top: 8px;
+  }
+  .muse-heading strong {
+    width: 26px;
+    height: 26px;
+    font-size: 13px;
+  }
+  .muse-actions {
+    margin: 14px 0 2px;
+  }
+  .muse-pair label {
+    position: sticky;
+    top: 0;
+  }
+}
+@media (max-width: 370px) {
+  .muse-project {
+    font-size: 12px;
+  }
+  .muse-top {
+    padding: 0 9px;
+    gap: 7px;
+  }
+  .muse-top .muse-primary svg {
+    display: none;
+  }
+  .muse-tree .muse-card {
+    width: 133px;
+    margin: 0 5px;
+  }
+  .muse-app h1 {
+    font-size: 21px;
+  }
+  .muse-arrows button {
+    width: 32px;
+  }
+  .muse-tree .muse-line {
+    padding: 0 8px;
+  }
+}
+
+.muse-app .muse-page:focus-visible {
+  outline-offset: -3px;
+}
+.muse-app textarea::placeholder {
+  color: #77747d;
+}
+.muse-tree ul:after {
+  left: calc(50% - 4.5px);
+}
+@supports (appearance: base-select) {
+  .muse-pair select,
+  .muse-pair select::picker(select) {
+    appearance: base-select;
+  }
+  .muse-pair select::picker-icon {
+    display: none;
+  }
+  .muse-pair select::picker(select) {
+    background: var(--muse-paper);
+    color: var(--muse-ink);
+    padding: 6px;
+    border: 1px solid var(--muse-rule);
+    box-shadow: 0 8px 22px #3128481c;
+    border-radius: 12px;
+    margin-block: 6px;
+    max-height: min(42dvh, 310px);
+    max-width: calc(100vw - 20px);
+  }
+  .muse-pair option {
+    border-radius: 7px;
+    min-height: 42px;
+    cursor: pointer;
+    font:
+      14px Arial,
+      sans-serif;
+  }
+  .muse-pair option:is(:hover, :focus-visible):enabled {
+    background: #e9e6fb;
+  }
+  .muse-pair option:focus-visible {
+    outline-offset: -2px;
+  }
+}
+.muse-sample {
+  font-size: 13px;
+  color: var(--muse-muted);
+}
