@@ -47,7 +47,6 @@
     height: calc(100dvh - 68px);
     min-height: 410px;
     border-bottom: 0;
-    border-right: 1px solid #0003;
   }
   .sheet {
     width: min(100%, max(200px, calc(75dvh - 156px)));
@@ -114,5 +113,64 @@
   }
   .slip dl {
     row-gap: 0;
+  }
+}
+
+@supports (appearance: base-select) and selector(::picker(select)) {
+  .overprint .ink-picker,
+  .overprint .ink-picker::picker(select) {
+    appearance: base-select;
+    align-items: center;
+  }
+  .overprint .ink-picker::picker-icon {
+    display: none;
+  }
+  .overprint .ink-picker:open {
+    border-color: currentColor;
+    background: #f3f1e8;
+  }
+  .overprint .ink-picker:open + svg {
+    rotate: 180deg;
+  }
+  .overprint .ink-picker::picker(select) {
+    margin-block: 4px;
+    position-try-order: normal;
+    min-width: 10rem;
+    padding: 4px;
+    background: #fffef9;
+    color: #171717;
+    border: 1px solid #17171766;
+    border-radius: 9px;
+    box-shadow: 0 5px 16px #0002;
+  }
+  .overprint .ink-picker option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 6px 8px;
+    border-radius: 5px;
+    font-size: 14px;
+  }
+  .overprint .ink-picker option::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: 1px solid #0002;
+  }
+  .overprint .ink-picker option::checkmark {
+    order: 1;
+    margin-left: auto;
+  }
+  .overprint .ink-picker option:checked {
+    background: #eeece2;
+    font-weight: bold;
+  }
+  .overprint .ink-picker option:is(:hover, :focus-visible) {
+    background: #ffe58a;
+    outline: 2px solid currentColor !important;
+    outline-offset: -2px !important;
   }
 }

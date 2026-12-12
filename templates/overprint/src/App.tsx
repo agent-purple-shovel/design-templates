@@ -67,7 +67,7 @@ function LightTable({ run }: { run: Run }) {
               aria-pressed={visible[i]}
               title={`${visible[i] ? "Lift" : "Show"} ${ink.name} plate`}
               onClick={() => show(visible.map((v, j) => (i === j ? !v : v)))}
-              className="flex h-10 items-center gap-2 first:border-r first:border-black/20 first:rounded-l-full last:rounded-r-full px-4 text-sm font-medium hover:bg-black/5 lg:h-11 lg:px-5"
+              className="flex h-10 items-center gap-2 first:rounded-l-full last:rounded-r-full px-4 text-sm font-medium hover:bg-black/5 lg:h-11 lg:px-5"
             >
               <span className={dot} style={{ background: ink.colour }} />
               <span className={visible[i] ? "" : "line-through"}>
@@ -190,7 +190,7 @@ function OrderSlip({
                 <select
                   aria-label={`Plate ${i + 1} ink`}
                   value={ink.name}
-                  className="w-full appearance-none rounded-md border border-black/30 h-11 pl-8 pr-5 text-sm font-medium"
+                  className="ink-picker w-full appearance-none hover:border-black rounded-md border border-black/30 h-11 pl-8 pr-5 text-sm font-medium"
                   onChange={(e) =>
                     edit({
                       ...run,
@@ -199,7 +199,13 @@ function OrderSlip({
                   }
                 >
                   {inks.map((option) => (
-                    <option key={option.name}>{option.name}</option>
+                    <option
+                      key={option.name}
+                      value={option.name}
+                      style={{ "--ink": option.colour } as React.CSSProperties}
+                    >
+                      {option.name}
+                    </option>
                   ))}
                 </select>
                 <ChevronDown

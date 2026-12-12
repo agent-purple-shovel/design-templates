@@ -4,7 +4,7 @@ import { registerHooks } from "node:module";
 import { JSDOM } from "jsdom";
 import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";
-import { papers } from "./src/shop.ts";
+import { inks, papers } from "./src/shop.ts";
 
 // Vite handles the stylesheet in the preview. Node only needs the components.
 const hooks = registerHooks({
@@ -119,4 +119,25 @@ test("replacement stock flows through proof, pricing, reservation and release", 
   assert.ok(button("Add run").disabled);
   await click("Remove run");
   assert.equal(button("Add run").disabled, false);
+});
+
+test("both ink pickers pair names with swatches and follow plate reassignment", async (t) => {
+  const { get, select, colours } = await render(t);
+  const fields = [1, 2].map((n) => get(`select[aria-label="Plate ${n} ink"]`));
+  for (const field of fields) {
+    assert.deepEqual(
+      [...field.options].map((option) => ({
+        name: option.textContent,
+        colour: option.style.getPropertyValue("--ink"),
+      })),
+      inks,
+    );
+  }
+  await select(1, "Violet");
+  await select(0, "Violet");
+  assert.deepEqual(
+    fields.map((field) => field.selectedOptions[0].value),
+    ["Violet", "Vermilion"],
+  );
+  assert.deepEqual(colours(), ["#8135ca", "#fa3928"]);
 });
