@@ -194,7 +194,7 @@
   background: linear-gradient(160deg, #fff1ac, #fff6ca);
   color: #b8371b;
   padding: 29px 12px 20px;
-  min-width: calc(var(--gap) * 1.45);
+  width: calc(var(--gap) * 1.4);
   box-shadow:
     1px 4px 5px #352f1d38,
     1px 12px 9px -9px #352f1d55;
@@ -214,7 +214,7 @@
   color: var(--ink);
 }
 .obo .note .font-mono {
-  font-size: clamp(25px, 2.4vw, 36px);
+  font-size: calc(var(--gap) * 0.23);
   letter-spacing: -0.06em;
   font-weight: 600;
   margin-top: 4px;
@@ -419,6 +419,7 @@
     font-size: 14px;
   }
   .obo .note {
+    width: auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
