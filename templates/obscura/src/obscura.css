@@ -1,0 +1,409 @@
+.obscura {
+  --obscura-pad: 4vw;
+  --obscura-gap: 24px;
+  --obscura-paper: #f7f6f1;
+  --obscura-line: #24231f33;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 560px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--obscura-paper);
+  color: #201f1b;
+  font:
+    500 14px/1.3 Arial,
+    Helvetica,
+    sans-serif;
+  transition:
+    background 0.55s,
+    color 0.45s;
+}
+.obscura * {
+  box-sizing: border-box;
+}
+.obscura button {
+  color: inherit;
+  background: none;
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  min-height: 44px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.obscura button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.obscura h1,
+.obscura p {
+  margin: 0;
+}
+.obscura header,
+.obscura footer,
+.obscura-caption {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 var(--obscura-pad);
+  z-index: 2;
+}
+.obscura header {
+  height: 13%;
+  min-height: 70px;
+  transition: height 0.65s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+.obscura button.obscura-logo {
+  font:
+    normal 36px/1 "Times New Roman",
+    serif;
+  letter-spacing: -2px;
+  justify-self: start;
+}
+.obscura nav {
+  display: flex;
+  gap: 32px;
+}
+.obscura nav button {
+  color: #6e6d66;
+}
+.obscura nav [aria-current] {
+  color: #201f1b;
+  position: relative;
+}
+.obscura nav [aria-current]:before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.obscura-list,
+.obscura-close,
+.obscura footer > button,
+.obscura-actions {
+  grid-column: 3;
+  justify-self: end;
+}
+.obscura-list span {
+  font: 12px monospace;
+  border-radius: 22px;
+  padding: 4px 7px;
+  background: #e9e7df;
+}
+.obscura-stage {
+  display: grid;
+  place-items: center;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  position: relative;
+  height: 56%;
+  margin-top: 1vh;
+  transition:
+    height 0.65s cubic-bezier(0.2, 0.75, 0.2, 1),
+    margin 0.65s;
+}
+.obscura button.obscura-frame {
+  grid-area: 1/1;
+  width: clamp(37vw, 90vh, 59vw);
+  height: 100%;
+  overflow: hidden;
+  cursor: grab;
+  position: absolute;
+  transition: width 0.65s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+.obscura-stage[data-drag="true"] button {
+  cursor: grabbing;
+}
+.obscura-frame canvas {
+  position: absolute;
+  inset: 0;
+}
+.obscura canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.obscura-caption {
+  height: 19%;
+  min-height: 99px;
+  text-align: center;
+}
+.obscura h1,
+.obscura strong {
+  font:
+    normal clamp(43px, 4.4vw, 84px)/1 "Times New Roman",
+    serif;
+  letter-spacing: -0.055em;
+}
+.obscura p {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  margin-top: 13px;
+}
+.obscura p b {
+  margin: 0 6px;
+}
+.obscura-arrows,
+.obscura-actions,
+.obscura footer > span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.obscura-arrows button,
+.obscura button.obscura-save {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--obscura-line);
+}
+.obscura-arrows span {
+  margin-left: 14px;
+  font: 13px monospace;
+}
+.obscura i {
+  font-style: normal;
+  opacity: 0.45;
+  margin: 0 5px;
+}
+.obscura-actions {
+  gap: 28px;
+}
+.obscura-actions button:first-child:not(.obscura-save) {
+  position: relative;
+}
+.obscura-actions button:first-child:not(.obscura-save):after {
+  content: "";
+  position: absolute;
+  inset: auto 0 5px;
+  height: 1px;
+  background: currentColor;
+}
+.obscura footer {
+  margin: auto var(--obscura-pad) 0;
+  border-top: 1px solid var(--obscura-line);
+  height: 11.5%;
+  padding: 0;
+  font-size: 13px;
+}
+.obscura footer > span {
+  color: #66645f;
+}
+.obscura footer > button svg {
+  width: 15px;
+}
+.obscura-strip {
+  display: flex;
+  gap: 6px;
+}
+.obscura-strip button {
+  padding: 3px;
+  width: clamp(48px, 4.4vw, 72px);
+  height: clamp(38px, 4.8vh, 54px);
+  min-height: 0;
+  opacity: 0.64;
+}
+.obscura-strip [aria-current] {
+  outline: 1px solid;
+  opacity: 1;
+}
+.obscura-detail {
+  background: #131310;
+  color: var(--obscura-paper);
+  --obscura-line: #ffffff66;
+}
+.obscura-detail header {
+  height: 10%;
+}
+.obscura-detail .obscura-stage {
+  height: 71%;
+  margin: 0;
+}
+.obscura-detail button.obscura-frame {
+  width: 100%;
+  cursor: zoom-out;
+}
+.obscura-detail .obscura-frame canvas {
+  object-fit: contain;
+}
+.obscura-detail h1 {
+  font-size: 40px;
+}
+.obscura-index {
+  height: 87%;
+  overflow: auto;
+  padding: 2vh var(--obscura-pad) 7vh;
+}
+.obscura-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px 2vw;
+  margin-top: 5vh;
+}
+.obscura article {
+  position: relative;
+}
+.obscura article > button:first-child {
+  width: 100%;
+  align-items: flex-start;
+  flex-direction: column;
+  text-align: left;
+}
+.obscura article canvas {
+  aspect-ratio: 1.5;
+  height: auto;
+}
+.obscura strong {
+  font-size: 32px;
+  margin-top: 10px;
+}
+.obscura article p {
+  font-size: 10px;
+  margin: 0;
+}
+.obscura article .obscura-save {
+  position: absolute;
+  bottom: 4px;
+  right: 0;
+}
+.obscura-empty p {
+  letter-spacing: normal;
+  text-transform: none;
+  font-size: 17px;
+  margin: 32px 0 10px;
+}
+@media (hover: hover) {
+  .obscura-arrows button:hover,
+  .obscura button.obscura-save:hover {
+    background: #dedcd4;
+    color: #151515;
+  }
+  .obscura nav button:hover,
+  .obscura-list:hover,
+  .obscura footer button:hover,
+  .obscura-actions button:hover,
+  .obscura-empty button:hover {
+    text-decoration: underline;
+    opacity: 1;
+  }
+  .obscura article button:hover strong {
+    text-decoration: underline;
+  }
+}
+@media (max-width: 900px) {
+  .obscura-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .obscura button.obscura-frame {
+    width: 68vw;
+  }
+  .obscura-detail button.obscura-frame {
+    width: 100%;
+  }
+  .obscura-arrows span {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .obscura {
+    --obscura-pad: 5vw;
+    --obscura-gap: 12px;
+    font-size: 13px;
+    min-height: 620px;
+  }
+  .obscura header {
+    height: 15%;
+    grid-template-rows: 1fr 44px;
+  }
+  .obscura nav {
+    grid-area: 2/1/3/4;
+    justify-self: center;
+  }
+  .obscura button.obscura-logo {
+    font-size: 29px;
+    gap: 5px;
+  }
+  .obscura-logo svg {
+    width: 28px;
+  }
+  .obscura-list span {
+    font-size: 11px;
+  }
+  .obscura-stage {
+    height: 48%;
+    margin: 0;
+  }
+  .obscura button.obscura-frame {
+    width: 81vw;
+  }
+  .obscura-caption {
+    height: 21%;
+    grid-template-rows: 1fr 60px;
+  }
+  .obscura-caption > div:nth-child(2) {
+    grid-area: 1/1/2/4;
+  }
+  .obscura p {
+    font-size: 10px;
+    margin-top: 9px;
+  }
+  .obscura-arrows {
+    grid-area: 2/1/3/2;
+  }
+  .obscura-actions {
+    gap: 16px;
+  }
+  .obscura footer {
+    height: 14%;
+    grid-template-rows: 1fr 44px;
+  }
+  .obscura-strip {
+    grid-area: 1/1/2/4;
+    justify-self: center;
+    gap: 4px;
+  }
+  .obscura-strip button {
+    width: min(13.5vw, 64px);
+    height: 38px;
+  }
+  .obscura footer > span {
+    grid-area: 2/1/3/3;
+  }
+  .obscura-detail header {
+    height: 11%;
+    display: flex;
+    justify-content: space-between;
+  }
+  .obscura-detail .obscura-stage {
+    height: 66%;
+  }
+  .obscura-detail button.obscura-frame {
+    width: 100%;
+  }
+  .obscura-grid {
+    grid-template-columns: 1fr;
+  }
+  .obscura-index {
+    height: 85%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .obscura,
+  .obscura * {
+    transition: none !important;
+  }
+}
