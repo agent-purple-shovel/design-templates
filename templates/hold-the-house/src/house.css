@@ -1,0 +1,443 @@
+.house {
+  --wine: #671d31;
+  --paper: #f7f0df;
+  --line: #cab795;
+  --green: #08605a;
+  font:
+    16px/1.4 Arial,
+    sans-serif;
+  color: #391e21;
+  background:
+    radial-gradient(ellipse at 40% 40%, #fffaed, transparent 72%), var(--paper);
+  padding-bottom: 36px;
+}
+.house :focus-visible,
+.house .picker:focus-within {
+  outline: 3px solid #1260a4;
+  outline-offset: 4px;
+}
+.house button:enabled,
+.house select,
+.house input {
+  cursor: pointer;
+}
+.house header {
+  background: var(--wine);
+  color: var(--paper);
+  border-bottom: 4px double #dfc391;
+}
+.house header .wrap {
+  min-height: 64px;
+}
+.house .wrap {
+  width: min(1180px, 92%);
+  margin: auto;
+}
+.house .brand {
+  font:
+    24px Georgia,
+    serif;
+}
+.house .cap {
+  font:
+    bold 12px/1.4 Arial,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+.house .headline {
+  padding: 23px 0 20px;
+  margin-bottom: 26px;
+  border-bottom: 3px double var(--line);
+}
+.house h1,
+.house h2,
+.house .total,
+.house b {
+  font:
+    normal 30px/1.1 Georgia,
+    serif;
+  color: var(--wine);
+}
+.house h1 {
+  font-size: clamp(38px, 4vw, 56px);
+  font-style: italic;
+  letter-spacing: -0.035em;
+}
+.house .picker,
+.house .count {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--wine);
+  font-weight: 600;
+  font-size: 15px;
+}
+.house .picker {
+  border: 1px solid var(--line);
+  padding: 10px 14px;
+  border-radius: 5px;
+  background: #fffcf3;
+}
+.house .picker:has(:disabled) {
+  opacity: 0.65;
+}
+.house .picker select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.house .picker.small {
+  padding: 7px 9px;
+  font-size: 14px;
+  gap: 4px;
+}
+.house .picker:has(select:enabled:hover),
+.house .picker:has(select:open) {
+  border-color: var(--wine);
+  background: var(--paper);
+}
+.house .picker:has(select:open) svg:last-of-type {
+  transform: rotate(180deg);
+}
+.house .picker select:disabled {
+  cursor: default;
+}
+@supports (appearance: base-select) and selector(::picker(select)) {
+  .house .picker select,
+  .house .picker select::picker(select) {
+    appearance: base-select;
+  }
+  .house .picker select::picker(select) {
+    margin-block: 7px;
+    padding: 5px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px #391e2133;
+    background: #fffcf3;
+    color: #391e21;
+    font:
+      15px/1.35 Arial,
+      sans-serif;
+    max-block-size: min(20rem, 48dvh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-color: var(--wine) var(--paper);
+  }
+  .house .small select::picker(select) {
+    inline-size: min(21rem, 92vw);
+  }
+  .house .small option {
+    white-space: pre-line;
+  }
+  .house .small option + option {
+    border-top: 1px dashed #e8d9c1;
+  }
+  .house .picker option {
+    padding: 10px;
+    min-height: 44px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .house .picker option:checked {
+    background: var(--green);
+    color: white;
+    font-weight: bold;
+  }
+  .house .picker option:hover,
+  .house .picker option:focus {
+    background: var(--wine);
+    color: white;
+    outline-color: var(--paper);
+    outline-offset: -4px;
+  }
+}
+.house .layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(354px, 36%);
+  gap: 4%;
+  align-items: start;
+}
+.house .ticket {
+  grid-area: 1/2;
+  padding: 22px 25px 17px;
+  border-radius: 8px;
+  background: #fffaf0;
+  border: 1px solid var(--line);
+  box-shadow:
+    0 5px 16px #5224090c,
+    inset 0 0 0 4px #fffaf0,
+    inset 0 0 0 5px #e8d9c1;
+}
+.house .offer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  text-align: left;
+  padding: 11px 14px;
+  background: #fffcf6;
+}
+.house .offer:enabled:hover {
+  border-color: var(--wine);
+}
+.house .offer[aria-pressed="true"] {
+  background: #e7f0e9;
+  border-color: var(--green);
+  box-shadow: inset 0 0 0 1px var(--green);
+  color: #094c48;
+}
+.house .radio {
+  display: grid;
+  place-items: center;
+  border: 1px solid #957c61;
+  width: 19px;
+  height: 19px;
+  flex: none;
+  border-radius: 50%;
+}
+.house [aria-pressed="true"] .radio {
+  background: var(--green);
+  color: white;
+  border: none;
+}
+.house .offer small {
+  display: block;
+  font-size: 14px;
+  margin-top: 1px;
+}
+.house b {
+  font-size: 24px;
+  color: inherit;
+}
+.house .note {
+  font-size: 14px;
+  margin-top: 8px;
+}
+.house .tear {
+  margin: 17px -25px 12px;
+  border-top: 1px dashed #bba47d;
+  position: relative;
+}
+.house .tear:before,
+.house .tear:after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  width: 11px;
+  height: 20px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.house .tear:before {
+  left: -1px;
+  border-left: 0;
+  border-radius: 0 12px 12px 0;
+}
+.house .tear:after {
+  right: -1px;
+  border-right: 0;
+  border-radius: 12px 0 0 12px;
+}
+.house #hold,
+.house .back,
+.house .locate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  color: white;
+  background: var(--wine);
+  border-radius: 5px;
+  padding: 14px;
+  width: 100%;
+}
+.house #hold:hover {
+  background: #4e1323;
+}
+.house #hold:disabled {
+  opacity: 0.55;
+}
+.house input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--green);
+}
+.house .back,
+.house .locate {
+  display: none;
+}
+.house .drawing {
+  position: relative;
+  margin: 12px auto;
+}
+.house .seat {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 3.6%;
+  aspect-ratio: 1;
+}
+.house .mark {
+  width: 72%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--wine);
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.house .mark[data-state="taken"] {
+  background: #e3d8c1;
+  color: #8d795e;
+}
+.house .mark[data-state="taken"]:before,
+.house .mark[data-state="taken"]:after {
+  content: "";
+  position: absolute;
+  width: 55%;
+  height: 1px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.house .mark[data-state="taken"]:after {
+  transform: rotate(-45deg);
+}
+.house .mark[data-state="restricted"] {
+  border: 2px solid var(--wine);
+  background: transparent;
+  overflow: hidden;
+}
+.house .mark[data-state="restricted"]:after {
+  content: "";
+  width: 130%;
+  height: 2px;
+  background: var(--wine);
+  position: absolute;
+  transform: rotate(-45deg);
+}
+.house .mark:is([data-state="selected"], [data-state="held"]) {
+  width: 86%;
+  background: var(--green);
+  color: white;
+  outline: 1px solid var(--green);
+  outline-offset: 2px;
+}
+.house .mark svg {
+  width: 70%;
+  height: 70%;
+  stroke-width: 3;
+}
+.house .seat:enabled:hover .mark {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+.house .legend {
+  gap: 12px 18px;
+  font-size: 14px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+.house .legend .mark {
+  width: 16px;
+}
+@media (max-width: 900px) {
+  .house .layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 26px;
+  }
+  .house .ticket {
+    width: min(100%, 480px);
+  }
+  .house #plan {
+    width: min(100%, 700px);
+  }
+  .house .locate,
+  .house .back {
+    display: flex;
+    color: var(--wine);
+    background: transparent;
+    padding: 6px;
+    text-decoration: underline;
+    font-size: 14px;
+  }
+  .house .back {
+    margin: 18px auto;
+    padding: 12px;
+    border: 1px solid var(--wine);
+    max-width: 330px;
+    text-decoration: none;
+  }
+}
+@media (max-width: 600px) {
+  .house header .wrap {
+    min-height: 53px;
+  }
+  .house .brand {
+    font-size: 19px;
+  }
+  .house .cap {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+  .house .headline {
+    padding: 14px 0;
+    margin-bottom: 16px;
+  }
+  .house .ticket {
+    padding: 17px;
+  }
+  .house .tear {
+    margin-left: -17px;
+    margin-right: -17px;
+  }
+  .house .offer {
+    font-size: 14px;
+    gap: 8px;
+    padding: 10px;
+  }
+  .house b {
+    font-size: 21px;
+  }
+  .house .legend {
+    font-size: 12px;
+    gap: 10px 16px;
+  }
+  .house .mark[data-state="restricted"] {
+    border-width: 1px;
+  }
+  .house .mark[data-state="restricted"]:after {
+    height: 1px;
+  }
+  .house .mark:is([data-state="selected"], [data-state="held"]) {
+    outline-offset: 1px;
+  }
+}
+
+.house .mark[data-state="single"] {
+  background: transparent;
+  border: 1px solid var(--wine);
+}
+.house .mark[data-state="single"]:before {
+  content: "";
+  background: var(--wine);
+  border-radius: 50%;
+  width: 35%;
+  aspect-ratio: 1;
+}
+.house .seat:focus-visible {
+  z-index: 1;
+  border-radius: 50%;
+}
+.house .drawing:focus-within + .legend {
+  color: var(--wine);
+}
