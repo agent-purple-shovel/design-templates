@@ -1,0 +1,749 @@
+.waveform-app {
+  --waveform-gold: #ffb342;
+  --waveform-muted: #99a1b2;
+  --waveform-edge: 1px solid #343942;
+  --waveform-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --waveform-key: linear-gradient(#303640, #242932);
+  container: waveform-frame / inline-size;
+  background:
+    radial-gradient(ellipse at 50% 0, #191d26, transparent 78%), #0b0d12;
+  color: #f1f3f7;
+  min-height: calc(100dvh - 48px);
+  box-shadow: 0 48px #0b0d12;
+  font:
+    14px/1.3 Inter,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.waveform-app * {
+  box-sizing: border-box;
+}
+.waveform-app :is(h1, h2) {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-weight: 650;
+}
+.waveform-app h1 {
+  font-size: 28px;
+  letter-spacing: -1.45px;
+}
+.waveform-app h2 {
+  font-size: 17px;
+  letter-spacing: -0.45px;
+  margin-right: 6px;
+}
+.waveform-app :is(h1, h2) svg,
+.waveform-channel svg,
+.waveform-app b {
+  color: var(--waveform-gold);
+}
+.waveform-app small,
+.waveform-model,
+.waveform-numbers {
+  font: 600 11px/1 var(--waveform-mono);
+  letter-spacing: 1px;
+  color: var(--waveform-muted);
+}
+.waveform-app button {
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  color: #d2d7e1;
+  border: 1px solid #080a0e;
+  background: var(--waveform-key);
+  box-shadow:
+    inset 0 1px #ffffff18,
+    0 2px 2px #0005;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px;
+  height: 35px;
+  border-radius: 7px;
+  touch-action: manipulation;
+}
+.waveform-app button:hover:enabled {
+  filter: brightness(1.22);
+}
+.waveform-app button:active:enabled {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 4px #0005;
+}
+.waveform-app button:disabled {
+  cursor: default;
+  color: #727985;
+}
+.waveform-app button:focus-visible,
+.waveform-dial:focus-within {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+.waveform-machine {
+  width: min(1240px, 94%);
+  margin: auto;
+  padding: clamp(16px, 3vh, 40px) 0;
+  display: grid;
+  gap: 16px;
+}
+.waveform-top,
+.waveform-history,
+.waveform-heading,
+.waveform-run,
+.waveform-tempo,
+.waveform-control,
+.waveform-channel,
+.waveform-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.waveform-top {
+  gap: 20px;
+  margin: 0 3px 6px;
+}
+.waveform-model,
+.waveform-history {
+  border-left: var(--waveform-edge);
+  padding-left: 18px;
+}
+.waveform-model {
+  letter-spacing: 1.7px;
+}
+.waveform-top button,
+.waveform-heading button {
+  background: #20242c;
+  border: var(--waveform-edge);
+  box-shadow: 0 2px 3px #0002;
+  height: 36px;
+}
+.waveform-history button {
+  padding: 0;
+  width: 36px;
+}
+.waveform-presets {
+  margin-left: auto;
+  position: relative;
+  z-index: 3;
+}
+.waveform-presets button {
+  height: 42px;
+  padding-left: 7px;
+  gap: 11px;
+  font-size: 14px;
+}
+.waveform-presets svg {
+  margin-left: 10px;
+}
+.waveform-cover {
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  background:
+    linear-gradient(150deg, transparent 57%, #191525 58% 68%, transparent 69%),
+    linear-gradient(22deg, #0a0919 38%, transparent 39%),
+    radial-gradient(circle at 58% 54%, #ffda78 27%, transparent 29%),
+    linear-gradient(#423272, #ef7762, #ffae42);
+}
+.waveform-art1 {
+  filter: hue-rotate(180deg);
+}
+.waveform-art2 {
+  filter: hue-rotate(300deg);
+}
+.waveform-options {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  padding: 6px;
+  background: #191d24;
+  border: var(--waveform-edge);
+  border-radius: 10px;
+  box-shadow: 0 16px 35px #000a;
+  width: 286px;
+}
+.waveform-options button {
+  width: 100%;
+  justify-content: flex-start;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+.waveform-options button:hover {
+  background: #2c303a;
+}
+.waveform-options small {
+  margin-left: auto;
+}
+.waveform-panel {
+  border: 1px solid #383c46;
+  border-radius: 16px;
+  background: linear-gradient(115deg, #20242d, #191d25 80%);
+  box-shadow:
+    inset 0 1px #ffffff08,
+    0 5px 12px #0003;
+  padding: 20px 24px;
+}
+.waveform-transport {
+  display: grid;
+  grid-template-columns: auto auto auto 1fr auto;
+  gap: clamp(18px, 3cqw, 44px);
+  align-items: center;
+}
+.waveform-run button {
+  width: 55px;
+  height: 55px;
+  border-radius: 11px;
+  box-shadow:
+    inset 0 1px 2px #fff3,
+    0 3px 0 #0a0c10,
+    0 5px 7px #0007;
+}
+.waveform-run button:first-child {
+  width: 72px;
+  background: linear-gradient(#ffcb68, #ffa125);
+  color: #271800;
+  border-color: #ffb23d;
+  box-shadow:
+    inset 0 1px #ffe2ad,
+    0 3px 0 #a45409,
+    0 5px 16px #ff991830;
+}
+.waveform-tempo {
+  gap: 0;
+  background: #0e1117;
+  padding: 5px;
+  box-shadow:
+    0 1px #fff1,
+    inset 0 2px 5px #0009;
+  border-radius: 10px;
+}
+.waveform-tempo div {
+  text-align: center;
+  width: 74px;
+}
+.waveform-tempo button {
+  width: 32px;
+  padding: 0;
+  height: 45px;
+}
+.waveform-tempo strong {
+  display: block;
+  font: 600 26px/1 var(--waveform-mono);
+  letter-spacing: -1px;
+  color: var(--waveform-gold);
+}
+.waveform-tempo small {
+  font-size: 10px;
+}
+.waveform-control {
+  gap: 13px;
+}
+.waveform-control span:last-child {
+  font-weight: 600;
+  font-size: 13px;
+}
+.waveform-app b {
+  font: 600 12px/1.2 var(--waveform-mono);
+}
+.waveform-control b {
+  display: block;
+  margin-top: 4px;
+}
+.waveform-dial {
+  touch-action: none;
+  cursor: ns-resize;
+  flex: none;
+  width: 54px;
+  aspect-ratio: 1;
+  position: relative;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.waveform-dial > span {
+  width: 85%;
+  height: 85%;
+  border-radius: 50%;
+  position: relative;
+  background:
+    radial-gradient(circle, #343a45 49%, #292f38 60%, transparent 62%),
+    repeating-conic-gradient(#181a20 0deg 4deg, #424752 5deg 8deg);
+  border: 2px solid #11141a;
+  box-shadow:
+    0 0 0 2px #171a21,
+    0 0 8px 3px #0007,
+    inset 0 0 6px #0006;
+}
+.waveform-dial > span:before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 1.5px);
+  width: 3px;
+  top: 6%;
+  height: 31%;
+  border-radius: 2px;
+  background: #ffcb70;
+  box-shadow: 0 0 5px #ffbe3844;
+}
+.waveform-dial input {
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+}
+.waveform-scope {
+  height: 66px;
+  overflow: hidden;
+  border: 1px solid #08090b;
+  box-shadow:
+    inset 0 2px 8px #000,
+    0 1px #ffffff1a;
+  background:
+    linear-gradient(#b6985617 1px, transparent 1px),
+    linear-gradient(90deg, #b6985617 1px, transparent 1px), #111212;
+  background-size: 6.25% 25%;
+  border-radius: 8px;
+}
+.waveform-scope svg {
+  height: 100%;
+  width: 100%;
+  stroke: #ffb744;
+  filter: drop-shadow(0 0 3px #ffa21688);
+}
+.waveform-heading button:first-of-type {
+  margin-left: auto;
+}
+.waveform-heading small {
+  background: #12151b;
+  padding: 6px 8px;
+  border-radius: 5px;
+  letter-spacing: 0.6px;
+}
+.waveform-grid {
+  padding-bottom: 25px;
+}
+.waveform-sequence {
+  display: grid;
+  gap: 9px;
+  margin-top: 18px;
+}
+.waveform-row {
+  display: grid;
+  grid-template-columns: clamp(175px, 17cqw, 224px) repeat(16, 1fr);
+  gap: clamp(5px, 0.65cqw, 10px);
+}
+.waveform-numbers {
+  padding-bottom: 3px;
+  text-align: center;
+  letter-spacing: 0;
+  font-size: 12px;
+}
+.waveform-numbers div {
+  text-align: left;
+  letter-spacing: 1.4px;
+  font-size: 10px;
+}
+.waveform-row > :nth-child(4n + 6) {
+  margin-left: 6px;
+}
+.waveform-numbers > :nth-child(4n + 2) {
+  color: #e8ebf0;
+}
+.waveform-numbers [data-active="true"] {
+  color: var(--waveform-gold);
+}
+.waveform-channel {
+  padding-right: 10px;
+  gap: 6px;
+}
+.waveform-channel strong {
+  margin: 0 auto 0 5px;
+  font-size: 14px;
+  letter-spacing: -0.2px;
+  font-weight: 600;
+}
+.waveform-channel button {
+  padding: 0;
+  width: 29px;
+  height: 29px;
+  font: 600 12px var(--waveform-mono);
+  border-radius: 6px;
+  color: #adb4c2;
+}
+.waveform-channel button[aria-pressed="true"],
+.waveform-banks button[aria-pressed="true"] {
+  background: var(--waveform-gold);
+  color: #221900;
+}
+.waveform-channel button:first-of-type[aria-pressed="true"] {
+  background: #ff896e;
+}
+.waveform-app .waveform-pad {
+  position: relative;
+  padding: 0;
+  height: clamp(36px, min(4.4cqw, 5.5vh), 58px);
+  border: 1px solid #090c11;
+  border-radius: 8px;
+  background: linear-gradient(#393f4b, #2c313c);
+  box-shadow:
+    inset 0 1px #ffffff21,
+    inset 0 -3px #222732,
+    0 2px 2px #080b10,
+    0 0 0 2px #14181f;
+}
+.waveform-pad:before {
+  content: "";
+  height: 3px;
+  width: 26%;
+  position: absolute;
+  bottom: 18%;
+  border-radius: 3px;
+  background: #161a22;
+  box-shadow: 0 1px #ffffff13;
+}
+.waveform-pad[aria-pressed="true"] {
+  border-color: #f5a735;
+  background: linear-gradient(165deg, #ffdb88, #ffae32 68%, #ff9a19);
+  box-shadow:
+    inset 0 1px 1px #fff6d2,
+    inset 0 -3px #ce7111,
+    0 2px 1px #0c0d11,
+    0 0 14px #ff980038;
+}
+.waveform-pad[aria-pressed="true"]:before {
+  background: #9e530a;
+  box-shadow: 0 1px #ffdc78;
+}
+.waveform-pad[data-active="true"] {
+  outline: 2px solid #fff0c3;
+  outline-offset: -3px;
+}
+.waveform-row[data-muted="true"] .waveform-pad,
+.waveform-row[data-muted="true"] svg,
+.waveform-strip[data-muted="true"] > div {
+  opacity: 0.42;
+}
+.waveform-status {
+  color: #ffcd77;
+  margin-top: 16px;
+}
+.waveform-banks {
+  display: none;
+}
+.waveform-mixer {
+  padding-top: 15px;
+}
+.waveform-mixer .waveform-heading button {
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  color: #b6bfce;
+}
+.waveform-strips {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  margin-top: 13px;
+}
+.waveform-strip {
+  gap: 12px;
+  padding: 4px 1.3cqw;
+  border-left: var(--waveform-edge);
+}
+.waveform-strip:first-child {
+  border: 0;
+  padding-left: 0;
+}
+.waveform-strip:last-child {
+  padding-right: 0;
+}
+.waveform-strip > div {
+  flex: 1;
+}
+.waveform-strip strong {
+  font-size: 13px;
+  font-weight: 600;
+  display: block;
+}
+.waveform-meter {
+  margin-top: 6px;
+  height: 7px;
+  background: #0a0c11;
+  mask-image: repeating-linear-gradient(
+    90deg,
+    black 0 5px,
+    transparent 5px 7px
+  );
+}
+.waveform-meter span {
+  height: 100%;
+  display: block;
+  background: linear-gradient(90deg, #ff9737, #ffce61);
+  transition: width 65ms linear;
+}
+@container waveform-frame (max-width:1080px) {
+  .waveform-strip {
+    gap: 8px;
+  }
+  .waveform-strip .waveform-dial {
+    width: 44px;
+  }
+  .waveform-channel svg {
+    width: 20px;
+  }
+  .waveform-channel strong {
+    margin-left: 0;
+    font-size: 13px;
+  }
+  .waveform-grid,
+  .waveform-panel {
+    padding: 16px;
+  }
+  .waveform-row > :nth-child(4n + 6) {
+    margin-left: 3px;
+  }
+}
+@container waveform-frame (max-width:930px) {
+  .waveform-model {
+    display: none;
+  }
+  .waveform-strips {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 16px;
+  }
+  .waveform-strip:nth-child(4) {
+    border: 0;
+    padding-left: 0;
+  }
+  .waveform-strip {
+    padding: 0 16px;
+  }
+  .waveform-transport {
+    gap: 14px;
+  }
+  .waveform-control {
+    gap: 6px;
+  }
+  .waveform-control .waveform-dial {
+    width: 46px;
+  }
+  .waveform-row {
+    gap: 4px;
+    grid-template-columns: 152px repeat(16, 1fr);
+  }
+  .waveform-channel {
+    gap: 4px;
+    padding-right: 4px;
+  }
+  .waveform-channel svg {
+    display: none;
+  }
+  .waveform-app .waveform-pad {
+    border-radius: 5px;
+  }
+}
+@container waveform-frame (max-width:770px) {
+  .waveform-transport {
+    grid-template-columns: auto 1fr auto auto;
+  }
+  .waveform-scope {
+    grid-column: 1/-1;
+    grid-row: 2;
+    height: 44px;
+  }
+  .waveform-tempo {
+    justify-self: center;
+  }
+  .waveform-banks {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .waveform-row {
+    grid-template-columns: 175px repeat(4, 1fr);
+    gap: 8px;
+  }
+  .waveform-channel svg {
+    display: block;
+  }
+  .waveform-row > :nth-child(4n + 6) {
+    margin-left: 0;
+  }
+  .waveform-sequence[data-bank="0"] .waveform-row > :nth-child(n + 6),
+  .waveform-sequence[data-bank="1"]
+    .waveform-row
+    > :nth-child(n + 2):nth-child(-n + 5),
+  .waveform-sequence[data-bank="1"] .waveform-row > :nth-child(n + 10),
+  .waveform-sequence[data-bank="2"]
+    .waveform-row
+    > :nth-child(n + 2):nth-child(-n + 9),
+  .waveform-sequence[data-bank="2"] .waveform-row > :nth-child(n + 14),
+  .waveform-sequence[data-bank="3"]
+    .waveform-row
+    > :nth-child(n + 2):nth-child(-n + 13) {
+    display: none;
+  }
+  .waveform-app .waveform-pad {
+    height: 45px;
+    border-radius: 7px;
+  }
+}
+@container waveform-frame (max-width:620px) {
+  .waveform-machine {
+    gap: 12px;
+    width: 96%;
+  }
+  .waveform-top {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    margin: 0 4px;
+  }
+  .waveform-presets {
+    grid-column: 1/-1;
+    grid-row: 2;
+    margin: 0;
+  }
+  .waveform-presets button,
+  .waveform-options {
+    width: 100%;
+  }
+  .waveform-presets button {
+    justify-content: flex-start;
+  }
+  .waveform-presets svg {
+    margin-left: auto;
+  }
+  .waveform-history {
+    border: 0;
+    padding: 0;
+  }
+  .waveform-history button {
+    width: 34px;
+  }
+  .waveform-top h1 {
+    font-size: 24px;
+    gap: 6px;
+  }
+  .waveform-top h1 svg {
+    width: 35px;
+  }
+  .waveform-panel {
+    padding: 13px 10px;
+    border-radius: 12px;
+  }
+  .waveform-transport {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 6px;
+  }
+  .waveform-run {
+    gap: 6px;
+  }
+  .waveform-run button {
+    width: 44%;
+    height: 48px;
+  }
+  .waveform-run button:first-child {
+    width: 55%;
+  }
+  .waveform-tempo {
+    justify-self: stretch;
+    justify-content: space-between;
+    padding: 3px;
+  }
+  .waveform-tempo div {
+    width: auto;
+  }
+  .waveform-tempo strong {
+    font-size: 21px;
+  }
+  .waveform-control {
+    justify-content: center;
+    gap: 12px;
+  }
+  .waveform-scope {
+    grid-row: 3;
+    height: 36px;
+  }
+  .waveform-heading small,
+  .waveform-heading button span {
+    display: none;
+  }
+  .waveform-heading button {
+    width: 38px;
+    padding: 0;
+  }
+  .waveform-mixer .waveform-heading button {
+    width: auto;
+  }
+  .waveform-heading h2 {
+    font-size: 16px;
+    gap: 7px;
+  }
+  .waveform-banks button {
+    padding: 0;
+    font: 600 12px var(--waveform-mono);
+  }
+  .waveform-strips {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .waveform-strip:nth-child(odd) {
+    border: 0;
+    padding-left: 0;
+  }
+  .waveform-strip:nth-child(even) {
+    border-left: var(--waveform-edge);
+    padding: 0 0 0 12px;
+  }
+  .waveform-sequence {
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .waveform-row {
+    grid-template-columns: clamp(130px, 36cqw, 175px) repeat(4, 1fr);
+    gap: 6px;
+  }
+  .waveform-channel svg {
+    display: none;
+  }
+  .waveform-channel button {
+    height: 33px;
+  }
+  .waveform-channel strong {
+    font-size: 12px;
+  }
+  .waveform-app .waveform-pad {
+    height: clamp(38px, 11cqw, 48px);
+  }
+}
+@media (max-height: 840px) {
+  @container waveform-frame (min-width:931px) {
+    .waveform-machine {
+      padding: 14px 0;
+      gap: 12px;
+    }
+    .waveform-panel {
+      padding-block: 14px;
+    }
+    .waveform-sequence {
+      gap: 7px;
+      margin-top: 12px;
+    }
+    .waveform-strips {
+      margin-top: 6px;
+    }
+    .waveform-transport .waveform-scope {
+      height: 58px;
+    }
+  }
+}
