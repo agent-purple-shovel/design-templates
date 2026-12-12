@@ -1,0 +1,463 @@
+.obo {
+  --ink: #182e46;
+  --blue: #48647b;
+  --red: #cf4023;
+  --rule: #97b7c67a;
+  --edge: clamp(36px, 4.2vw, 64px);
+  --gap: clamp(98px, 9.6vw, 128px);
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 50% 30%, #f7f6ef, transparent 75%), #eae8df;
+  padding: clamp(22px, 5vh, 70px) 4vw 54px;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+}
+.obo .desk {
+  max-width: 1220px;
+}
+.obo header {
+  margin-bottom: 32px;
+}
+.obo .logo {
+  color: var(--red);
+  width: 38px;
+  margin-right: 8px;
+}
+.obo h1,
+.obo h2 {
+  font-family: Georgia, serif;
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+}
+.obo h1 {
+  font-size: 32px;
+  font-weight: bold;
+}
+.obo .caption {
+  margin-left: 20px;
+  border-left: 1px solid #b0b4b3;
+  padding-left: 20px;
+  font-size: 14px;
+  color: #465662;
+}
+.obo button:enabled,
+.obo input:enabled,
+.obo label:has(:enabled) {
+  cursor: pointer;
+}
+.obo :focus-visible {
+  outline: 3px solid #005fbb;
+  outline-offset: 3px;
+}
+.obo button:disabled {
+  color: #687681;
+}
+.obo header button {
+  font-weight: 600;
+  font-size: 14px;
+  min-height: 44px;
+  padding: 0 12px;
+}
+.obo header button:last-child {
+  border: 1px solid #9ea5a5;
+  border-radius: 7px;
+  margin-left: 12px;
+}
+.obo header button:hover:enabled {
+  background: #14263d0a;
+}
+.obo .spread {
+  position: relative;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-radius: 7px;
+  background: #eaf5fc;
+  box-shadow:
+    0 2px #b4c3ca,
+    0 5px #edf6fb,
+    0 6px #b4c3ca,
+    0 9px #e3f1f9,
+    0 10px #a5b3b9,
+    0 15px 14px #29364524,
+    0 23px 34px #3d382927,
+    0 0 3px #14263d40;
+}
+.obo .page {
+  padding: 0 var(--edge) 32px;
+  border-radius: inherit;
+  background:
+    linear-gradient(
+      to right,
+      transparent 25px,
+      #d27c705c 25px 26px,
+      transparent 26px
+    ),
+    repeating-linear-gradient(transparent 0 35px, #95bdde55 35px 36px),
+    linear-gradient(100deg, #ffffff60, transparent);
+}
+.obo .bank {
+  padding-right: var(--gap);
+}
+.obo .sales {
+  padding-left: var(--gap);
+  background-size:
+    0 0,
+    auto,
+    auto;
+  display: flex;
+  flex-direction: column;
+}
+.obo .spread:before {
+  content: "";
+  position: absolute;
+  inset: 0 auto -9px 50%;
+  width: 90px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    transparent,
+    #42607d0d 30%,
+    #36536c33 47%,
+    #1c37515c 50%,
+    #43627e29 53%,
+    #ffffff59 79%,
+    transparent
+  );
+}
+.obo .heading {
+  height: 108px;
+  border-bottom: 3px double var(--blue);
+  padding-top: 15px;
+}
+.obo .heading > svg {
+  color: var(--blue);
+}
+.obo h2 {
+  font-size: clamp(30px, 2.6vw, 40px);
+}
+.obo .label {
+  font:
+    600 12px/18px ui-monospace,
+    monospace;
+  letter-spacing: 0.115em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.obo .receipt {
+  padding-top: 26px;
+}
+.obo .amount {
+  font-size: clamp(40px, 4.25vw, 60px);
+  font-weight: 500;
+  letter-spacing: -0.07em;
+  line-height: 72px;
+}
+.obo dl {
+  margin-top: 28px;
+}
+.obo dl div,
+.obo .breakdown div,
+.obo .breakdown h3,
+.obo .breakdown p {
+  min-height: 36px;
+  align-items: center;
+  line-height: 36px;
+}
+.obo dt,
+.obo .meta {
+  color: var(--blue);
+}
+.obo dd {
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.obo .breakdown {
+  margin-top: 36px;
+}
+.obo .sum {
+  border-top: 1px solid var(--blue);
+  margin-top: 35px;
+  padding-top: 8px;
+  font-size: 18px;
+}
+.obo .meta {
+  font-size: 14px;
+}
+.obo .note {
+  position: absolute;
+  left: 50%;
+  top: 260px;
+  transform: translateX(-50%) rotate(-4deg);
+  z-index: 1;
+  text-align: center;
+  background: linear-gradient(160deg, #fff1ac, #fff6ca);
+  color: #b8371b;
+  padding: 29px 12px 20px;
+  min-width: calc(var(--gap) * 1.45);
+  box-shadow:
+    1px 4px 5px #352f1d38,
+    1px 12px 9px -9px #352f1d55;
+}
+.obo .note:before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 20%;
+  width: 60%;
+  height: 23px;
+  transform: rotate(7deg);
+  background: #e5d3a789;
+  border-inline: 1px dashed #c9b58680;
+}
+.obo .note .label {
+  color: var(--ink);
+}
+.obo .note .font-mono {
+  font-size: clamp(25px, 2.4vw, 36px);
+  letter-spacing: -0.06em;
+  font-weight: 600;
+  margin-top: 4px;
+}
+.obo .note svg {
+  margin: auto;
+  width: 82%;
+}
+.obo .exact {
+  color: #1c644d;
+}
+.obo .line {
+  min-height: 72px;
+  border-bottom: 1px solid var(--rule);
+  background: #eaf5fc99;
+}
+.obo label {
+  width: 42px;
+  min-height: 50px;
+  justify-items: start;
+}
+.obo input {
+  appearance: none;
+  border: 1.5px solid #63839c;
+  width: 21px;
+  height: 21px;
+  border-radius: 4px;
+}
+.obo input:checked {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.obo label svg {
+  color: white;
+  margin-left: 1px;
+}
+.obo .details {
+  min-height: 68px;
+}
+.obo .details:hover,
+.obo .details[aria-expanded="true"] {
+  color: #09538e;
+}
+.obo .details strong {
+  font-size: 16px;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+.obo .details .meta {
+  font-size: 13px;
+}
+.obo .value {
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.03em;
+}
+.obo .detail {
+  font-size: 14px;
+  padding: 12px 12px 12px 42px;
+  background: #d9ebfa;
+}
+.obo .detail button {
+  color: #98301b;
+  font-weight: bold;
+  min-height: 44px;
+  text-decoration: underline;
+}
+.obo .actions {
+  margin-top: auto;
+  padding-top: 34px;
+}
+.obo .confirm {
+  background: var(--ink);
+  color: white;
+  border-radius: 7px;
+  min-height: 50px;
+  font-weight: 600;
+}
+.obo .confirm:hover:enabled {
+  background: #274d6f;
+}
+.obo .confirm:disabled {
+  color: #4b6071;
+  background: #d2dfe8;
+}
+.obo .actions p {
+  font-size: 14px;
+  margin-top: 10px;
+  color: var(--blue);
+}
+.obo .pencil {
+  position: absolute;
+  top: 30px;
+  right: 100%;
+  height: 70px;
+  width: calc(2 * var(--gap));
+  color: var(--red);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.7;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.obo .pencil circle {
+  fill: currentColor;
+}
+.obo li {
+  position: relative;
+}
+.obo .trunk:before,
+.obo .tip:before,
+.obo .twig:after {
+  position: absolute;
+  content: "";
+  left: calc(-0.19 * var(--gap));
+  top: 0;
+  border-left: 2.5px solid var(--red);
+  bottom: 0;
+}
+.obo .trunk:first-of-type:before {
+  top: 68px;
+}
+.obo .tip:before,
+.obo .twig:after {
+  height: 37px;
+  width: calc(0.19 * var(--gap) - 4px);
+  border-bottom: 2.5px solid var(--red);
+  border-radius: 0 0 0 9px;
+}
+.obo .mobile-total {
+  display: none;
+}
+@media (max-width: 960px) {
+  .obo .mobile-total {
+    display: block;
+    font-size: 12px;
+    color: var(--ink);
+  }
+  .obo {
+    padding: 16px 3vw 40px;
+    --edge: 24px;
+  }
+  .obo .desk {
+    max-width: 600px;
+  }
+  .obo header {
+    margin-bottom: 16px;
+  }
+  .obo .caption,
+  .obo .spread:before,
+  .obo .pencil,
+  .obo .note:before,
+  .obo .note svg,
+  .obo .breakdown,
+  .obo li:before,
+  .obo li:after {
+    display: none;
+  }
+  .obo .spread {
+    display: block;
+  }
+  .obo .page {
+    padding: 0 var(--edge);
+    background-size:
+      0 0,
+      auto,
+      auto;
+  }
+  .obo .heading {
+    height: 62px;
+    padding-top: 0;
+  }
+  .obo h2 {
+    font-size: 27px;
+  }
+  .obo h1 {
+    font-size: 25px;
+  }
+  .obo .logo {
+    width: 29px;
+    margin-right: 5px;
+  }
+  .obo header button {
+    font-size: 13px;
+    padding: 0 8px;
+  }
+  .obo header button:last-child {
+    margin-left: 4px;
+  }
+  .obo .receipt {
+    padding: 13px 0 18px;
+  }
+  .obo .amount {
+    line-height: 54px;
+  }
+  .obo dl {
+    margin: 0;
+  }
+  .obo dl div {
+    min-height: 25px;
+    line-height: 25px;
+    font-size: 14px;
+  }
+  .obo .note {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    left: auto;
+    transform: none;
+    padding: 8px var(--edge);
+    box-shadow: 0 2px 4px #182e4622;
+  }
+  .obo .note .font-mono {
+    margin: 0;
+  }
+  .obo .actions {
+    padding: 20px 0;
+  }
+  .obo button,
+  .obo input {
+    scroll-margin-top: 76px;
+  }
+}
+@media (max-width: 460px) {
+  .obo {
+    --edge: 14px;
+  }
+  .obo .details strong,
+  .obo .value {
+    font-size: 14px;
+  }
+  .obo label {
+    width: 32px;
+  }
+  .obo .details .meta {
+    font-size: 11px;
+  }
+  .obo .details {
+    gap: 4px;
+  }
+  .obo .detail {
+    padding-left: 32px;
+  }
+}
