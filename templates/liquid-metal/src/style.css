@@ -1,0 +1,378 @@
+.liquid-metal {
+  --liquid-metal-size: min(53vw, 72svh, 910px);
+  --liquid-metal-pad: 5.5vw;
+  --liquid-metal-line: #18191b3d;
+  --liquid-metal-accent: #f54c1a;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 36fr 54fr;
+  grid-template-rows: 100px 1fr 136px;
+  align-items: center;
+  background: radial-gradient(
+    ellipse at 64% 37%,
+    #fff 0%,
+    #eff0f1 45%,
+    #e4e5e6 100%
+  );
+  min-height: max(100svh, 600px);
+  padding: 0 var(--liquid-metal-pad);
+  color: #161719;
+  font:
+    500 14px/1.35 "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.025em;
+}
+.liquid-metal *,
+.liquid-metal {
+  box-sizing: border-box;
+}
+.liquid-metal :is(h1, h2, p, dl, dd) {
+  margin: 0;
+}
+.liquid-metal button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  min-height: 44px;
+}
+.liquid-metal button:hover {
+  opacity: 0.65;
+}
+.liquid-metal :focus-visible {
+  outline: 3px solid #2766b7;
+  outline-offset: 4px;
+}
+.liquid-metal header,
+.liquid-metal nav,
+.liquid-metal-brand,
+.liquid-metal-label,
+.liquid-metal-options,
+.liquid-metal-rotate {
+  display: flex;
+  align-items: center;
+}
+.liquid-metal header {
+  grid-column: 1/-1;
+  justify-content: space-between;
+  z-index: 1;
+}
+.liquid-metal-brand {
+  gap: 9px;
+  font-weight: 600;
+  font-size: 32px;
+  letter-spacing: -0.075em;
+}
+.liquid-metal nav {
+  gap: 2.5vw;
+}
+.liquid-metal .liquid-metal-round {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--liquid-metal-line);
+}
+.liquid-metal-label {
+  text-transform: uppercase;
+  letter-spacing: 0.115em;
+  font:
+    500 12px/1.2 "Courier New",
+    monospace;
+  gap: 10px;
+}
+.liquid-metal-label i {
+  background: var(--liquid-metal-accent);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.liquid-metal-intro {
+  padding-left: 1.9vw;
+  z-index: 1;
+  pointer-events: none;
+}
+.liquid-metal h1 {
+  font-size: min(13vw, 23svh);
+  letter-spacing: -0.08em;
+  line-height: 1.1;
+  font-weight: 400;
+  margin: 0.06em 0 0.14em -0.054em;
+}
+.liquid-metal sup {
+  position: relative;
+  top: 0;
+  vertical-align: top;
+  font-size: 0.225em;
+  display: inline-block;
+  line-height: 1;
+  margin: 0.72em 0 0 0.36em;
+  letter-spacing: -0.07em;
+}
+.liquid-metal p {
+  font-size: clamp(17px, 1.55vw, 27px);
+  letter-spacing: -0.035em;
+  color: #505257;
+  line-height: 1.38;
+}
+.liquid-metal-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+}
+.liquid-metal-stage:before,
+.liquid-metal-stage:after {
+  content: "";
+  position: absolute;
+  top: calc(50% + var(--liquid-metal-size) * 0.5);
+  width: calc(var(--liquid-metal-size) * 1.2);
+  height: calc(var(--liquid-metal-size) * 0.14);
+  background: radial-gradient(ellipse closest-side, #23212559, transparent);
+  transform: translate(6%, -45%);
+}
+.liquid-metal-stage:after {
+  width: calc(var(--liquid-metal-size) * 0.55);
+  height: calc(var(--liquid-metal-size) * 0.046);
+  transform: translateY(-40%);
+  background: radial-gradient(ellipse closest-side, #1c1d2066, transparent);
+}
+.liquid-metal-orb {
+  position: absolute;
+  z-index: 1;
+  width: var(--liquid-metal-size);
+  aspect-ratio: 1;
+  cursor: grab;
+  touch-action: pan-y;
+  border-radius: 50%;
+  user-select: none;
+}
+.liquid-metal-orb:active {
+  cursor: grabbing;
+}
+.liquid-metal-orb canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.liquid-metal-orb canvas[hidden] {
+  position: absolute;
+  visibility: hidden;
+  inset: 0;
+}
+.liquid-metal-divider {
+  position: absolute;
+  top: 1%;
+  bottom: 1%;
+  left: 50%;
+  width: 2px;
+  background: white;
+  box-shadow: 0 0 6px #0005;
+}
+.liquid-metal-finishes {
+  padding-left: 1.9vw;
+  z-index: 2;
+}
+.liquid-metal-options {
+  margin-top: 14px;
+  gap: 7px;
+}
+.liquid-metal-options button:not(:last-child) {
+  width: 44px;
+  border-radius: 50%;
+}
+.liquid-metal-options button[aria-pressed="true"]:not(:last-child) {
+  box-shadow: inset 0 0 0 1px;
+}
+.liquid-metal-options button:disabled {
+  cursor: default;
+  outline: 1px dashed #555;
+  outline-offset: -1px;
+}
+.liquid-metal-options button span {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(
+    145deg,
+    #858587 6%,
+    #fff 27%,
+    #8e9093 46%,
+    #363638 52%,
+    #eee 73%,
+    #737477
+  );
+  box-shadow:
+    inset 0 0 0 1px #0002,
+    0 2px 4px #0001;
+}
+.liquid-metal-options button:nth-child(2) span {
+  background: linear-gradient(
+    145deg,
+    #94694a,
+    #fff4dc 24%,
+    #c2996b 49%,
+    #70482f 54%,
+    #ffeccd 73%,
+    #c5a583
+  );
+}
+.liquid-metal-options button:nth-child(3) span {
+  background: linear-gradient(
+    145deg,
+    #25262a,
+    #828589 27%,
+    #141519 55%,
+    #525458 78%,
+    #212329
+  );
+}
+.liquid-metal .liquid-metal-compare {
+  margin-left: 16px;
+}
+.liquid-metal-rotate {
+  place-self: center;
+  gap: 22px;
+  margin-top: 20px;
+  text-align: center;
+  color: #343639;
+  z-index: 2;
+}
+.liquid-metal-scale {
+  height: 11px;
+  width: 130px;
+  background: repeating-linear-gradient(
+      90deg,
+      #727477 0 1px,
+      transparent 1px 6px
+    )
+    center/100% 7px repeat-x;
+  position: relative;
+  margin-bottom: 6px;
+}
+.liquid-metal-scale:after {
+  content: "";
+  position: absolute;
+  height: 15px;
+  top: -2px;
+  width: 2px;
+  background: var(--liquid-metal-accent);
+}
+.liquid-metal-rotate span {
+  font-size: 13px;
+}
+.liquid-metal dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(460px, 92vw);
+  border: 0;
+  border-radius: 24px;
+  background: #f5f5f5;
+  color: inherit;
+  padding: 0;
+}
+.liquid-metal dialog::backdrop {
+  background: #1b1e2359;
+  backdrop-filter: blur(10px);
+}
+.liquid-metal article {
+  padding: clamp(22px, 4vw, 40px);
+}
+.liquid-metal article button {
+  float: right;
+}
+.liquid-metal h2 {
+  font-size: 54px;
+  font-weight: 400;
+  letter-spacing: -0.07em;
+  margin: 30px 0 16px;
+}
+.liquid-metal dl div {
+  border-top: 1px solid var(--liquid-metal-line);
+  padding: 14px 0;
+  display: flex;
+  justify-content: space-between;
+}
+.liquid-metal dt {
+  color: #656568;
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .liquid-metal {
+    --liquid-metal-size: min(89vw, 50svh);
+    grid-template-columns: 100%;
+    grid-template-rows: 78px auto 1fr 68px 108px;
+    min-height: 100svh;
+    padding-bottom: 12px;
+  }
+  .liquid-metal-brand {
+    font-size: 25px;
+    gap: 4px;
+  }
+  .liquid-metal-brand svg {
+    width: 34px;
+  }
+  .liquid-metal nav {
+    gap: 14px;
+  }
+  .liquid-metal-intro {
+    padding: 12px 0 0;
+    text-align: center;
+  }
+  .liquid-metal-label,
+  .liquid-metal-options {
+    justify-content: center;
+  }
+  .liquid-metal h1 {
+    font-size: min(22vw, 12svh);
+    margin: 0 0 0.05em 0.26em;
+  }
+  .liquid-metal p {
+    font-size: 16px;
+    max-width: 290px;
+    margin: auto;
+  }
+
+  .liquid-metal-stage {
+    min-height: calc(var(--liquid-metal-size) + 34px);
+  }
+  .liquid-metal-rotate {
+    grid-row: 4;
+    margin: 0;
+  }
+  .liquid-metal-finishes {
+    padding: 0;
+  }
+  .liquid-metal-options {
+    margin-top: 10px;
+  }
+}
+@media (max-width: 760px) and (max-height: 760px) {
+  .liquid-metal {
+    --liquid-metal-size: min(84vw, max(204px, 100svh - 380px));
+    grid-template-rows: 62px auto 1fr 54px 88px;
+    padding-bottom: 6px;
+  }
+  .liquid-metal-intro {
+    padding: 0;
+  }
+  .liquid-metal h1 {
+    font-size: min(20vw, 10svh);
+  }
+  .liquid-metal p {
+    font-size: 14px;
+  }
+  .liquid-metal-options {
+    margin-top: 5px;
+  }
+}
