@@ -1,0 +1,768 @@
+.dwell-app {
+  --dwell-paper: #fffcf7;
+  --dwell-ink: #322d26;
+  --dwell-muted: #736b61;
+  --dwell-rust: #a64726;
+  --dwell-line: #e5dfd6;
+  container: dwell-frame / inline-size;
+  font:
+    14px/1.4 "Helvetica Neue",
+    Arial,
+    sans-serif;
+  color: var(--dwell-ink);
+  background: var(--dwell-paper);
+  letter-spacing: -0.01em;
+}
+.dwell-app * {
+  box-sizing: border-box;
+}
+.dwell-app :is(h1, h2, p) {
+  margin: 0;
+}
+.dwell-app :is(button, select, input) {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  background: transparent;
+  padding: 0;
+  border: 0;
+}
+.dwell-app button,
+.dwell-app select {
+  cursor: pointer;
+}
+.dwell-app button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.dwell-app :is(button, select, input):focus-visible {
+  outline: 3px solid #386777;
+  outline-offset: 2px;
+}
+.dwell-app button:disabled {
+  cursor: default;
+}
+.dwell-app svg {
+  display: block;
+  flex-shrink: 0;
+}
+.dwell-app .lucide {
+  stroke-width: 1.7;
+}
+.dwell-workspace {
+  display: grid;
+  grid-template:
+    "bar bar" 72px "catalogue main" minmax(0, 1fr) / clamp(300px, 24cqw, 360px)
+    minmax(0, 1fr);
+  height: max(730px, calc(100dvh - 48px));
+}
+.dwell-preview {
+  grid-template: "bar" 72px "main" minmax(0, 1fr) / 1fr;
+}
+.dwell-header,
+.dwell-heading,
+.dwell-actions,
+.dwell-project,
+.dwell-logo,
+.dwell-search,
+.dwell-tools,
+.dwell-picker,
+.dwell-inspector,
+.dwell-swatches,
+.dwell-commands,
+.dwell-description,
+.dwell-nudge {
+  display: flex;
+  align-items: center;
+}
+.dwell-header {
+  grid-area: bar;
+  padding: 0 32px;
+  gap: 28px;
+  border-bottom: 1px solid var(--dwell-line);
+}
+.dwell-logo {
+  font:
+    bold 34px/1 Georgia,
+    serif;
+  letter-spacing: -2px;
+  gap: 10px;
+}
+.dwell-logo svg {
+  color: var(--dwell-rust);
+}
+.dwell-project {
+  padding-left: 28px;
+  gap: 12px;
+  border-left: 1px solid var(--dwell-line);
+  font-weight: 500;
+  min-height: 26px;
+}
+.dwell-project :is(svg, span) {
+  color: var(--dwell-muted);
+}
+.dwell-actions {
+  margin-left: auto;
+  gap: 4px;
+}
+.dwell-app
+  :is(.dwell-actions, .dwell-commands, .dwell-nudge, .dwell-tools)
+  button {
+  height: 39px;
+  min-width: 39px;
+  border-radius: 10px;
+}
+.dwell-app
+  :is(.dwell-actions, .dwell-commands, .dwell-nudge, .dwell-tools)
+  button:is(:hover, [aria-pressed="true"]):enabled {
+  background: #f2e6db;
+  color: var(--dwell-rust);
+}
+.dwell-app
+  :is(.dwell-actions, .dwell-commands, .dwell-tools, .dwell-nudge)
+  button
+  svg {
+  width: 18px;
+  height: 18px;
+}
+.dwell-actions button:disabled {
+  opacity: 0.35;
+}
+.dwell-app .dwell-actions .dwell-primary {
+  margin-left: 16px;
+  background: var(--dwell-ink);
+  color: white;
+  padding: 0 19px;
+  font-weight: 500;
+}
+.dwell-app .dwell-actions .dwell-primary:hover:enabled {
+  background: var(--dwell-rust);
+  color: white;
+}
+.dwell-catalogue {
+  grid-area: catalogue;
+  border-right: 1px solid var(--dwell-line);
+  padding: 26px 22px 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.dwell-app h2,
+.dwell-app h1 {
+  font:
+    normal 28px/1.1 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+}
+.dwell-search {
+  margin: 20px 0 16px;
+  border: 1px solid #ddd6cc;
+  background: #fffdf9;
+  border-radius: 10px;
+  gap: 9px;
+  padding: 0 12px;
+  min-height: 42px;
+  color: var(--dwell-muted);
+}
+.dwell-search input {
+  min-width: 0;
+  width: 100%;
+  font-size: 13px;
+  color: var(--dwell-ink);
+}
+.dwell-search input::placeholder {
+  color: #83796d;
+}
+.dwell-search:focus-within {
+  outline: 2px solid #386777;
+}
+.dwell-search input:focus-visible {
+  outline: none;
+}
+.dwell-tabs {
+  display: flex;
+  gap: 4px;
+  justify-content: space-between;
+  padding-bottom: 18px;
+}
+.dwell-app .dwell-tabs button {
+  padding: 0 10px;
+  height: 32px;
+  font-size: 13px;
+  border-radius: 20px;
+  color: #655d53;
+}
+.dwell-app .dwell-tabs button:hover {
+  background: #f1e8de;
+}
+.dwell-app .dwell-tabs button[aria-pressed="true"] {
+  background: var(--dwell-ink);
+  color: white;
+}
+.dwell-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px 12px;
+  overflow-y: auto;
+  padding: 5px 6px 22px;
+  margin: 0 -6px;
+  scrollbar-width: thin;
+  scrollbar-color: #cfc7bb transparent;
+}
+.dwell-app .dwell-card {
+  flex-direction: column;
+  align-items: start;
+  font-size: 13px;
+  line-height: 1.2;
+  font-weight: 500;
+  text-align: left;
+  border-radius: 10px;
+  justify-content: start;
+}
+.dwell-image {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1.1;
+  border-radius: 12px;
+  background: linear-gradient(150deg, #f6f2eb, #efe8df);
+}
+.dwell-image > svg {
+  width: 88%;
+  height: 85%;
+}
+.dwell-image span {
+  position: absolute;
+  right: 7px;
+  top: 7px;
+  padding: 4px;
+  background: #fffdf9;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px #4b3c2912;
+}
+.dwell-card:hover .dwell-image {
+  box-shadow: inset 0 0 0 1px #cdad96;
+}
+.dwell-card:hover .dwell-image span {
+  background: var(--dwell-rust);
+  color: white;
+}
+.dwell-empty {
+  grid-column: 1/-1;
+  padding: 24px 0;
+  text-align: center;
+}
+.dwell-empty button {
+  color: var(--dwell-rust);
+  text-decoration: underline;
+  margin-top: 10px;
+}
+.dwell-main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  position: relative;
+  background:
+    radial-gradient(#dcd3c8 0.8px, transparent 1px) center/19px 19px,
+    #f6f3ed;
+}
+.dwell-heading {
+  padding: 27px 3.2cqw 0;
+  justify-content: space-between;
+}
+.dwell-app h1 {
+  font-size: 34px;
+}
+.dwell-heading p,
+.dwell-description p {
+  color: var(--dwell-muted);
+  font-size: 13px;
+  margin-top: 5px;
+}
+.dwell-heading p span {
+  margin: 0 5px;
+}
+.dwell-tools {
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.dwell-app .dwell-tools button,
+.dwell-picker {
+  background: var(--dwell-paper);
+  border: 1px solid #ded6cb;
+  box-shadow: 0 2px 4px #62503b08;
+  height: 39px;
+  border-radius: 10px;
+}
+.dwell-app .dwell-tools button {
+  padding: 0 14px;
+}
+.dwell-app .dwell-tools button[aria-pressed="true"]:enabled {
+  border-color: #d4a58e;
+  background: #f9ebe1;
+}
+.dwell-picker {
+  position: relative;
+}
+.dwell-app .dwell-picker select {
+  display: flex;
+  align-items: center;
+  appearance: none;
+  height: 100%;
+  padding: 0 30px 0 39px;
+  border-radius: 10px;
+}
+.dwell-picker svg,
+.dwell-sample {
+  pointer-events: none;
+  position: absolute;
+  right: 10px;
+}
+.dwell-sample {
+  left: 11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background:
+    repeating-linear-gradient(120deg, #0001 0, transparent 2px 4px), #d7a370;
+}
+.dwell-floor-1 {
+  background-color: #936849;
+}
+.dwell-floor-2 {
+  background: #bd6d4a;
+}
+@supports (appearance: base-select) {
+  .dwell-picker select,
+  .dwell-picker select::picker(select) {
+    appearance: base-select;
+  }
+  .dwell-picker select::picker-icon {
+    display: none;
+  }
+  .dwell-picker select::picker(select) {
+    background: var(--dwell-paper);
+    color: var(--dwell-ink);
+    padding: 5px;
+    border: 1px solid var(--dwell-line);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px #4b37251a;
+    margin-block: 4px;
+  }
+  .dwell-picker option {
+    padding: 9px 12px;
+    min-height: 40px;
+    border-radius: 7px;
+    font:
+      14px Arial,
+      sans-serif;
+  }
+  .dwell-picker option:is(:hover, :checked, :focus) {
+    background: #f4e8da;
+    color: var(--dwell-rust);
+  }
+}
+.dwell-stage {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  container: dwell-stage / size;
+  min-height: 0;
+  overflow: hidden;
+}
+.dwell-plan {
+  width: min(84cqw, 119cqh);
+  aspect-ratio: 640/440;
+  position: relative;
+  isolation: isolate;
+  box-shadow: 7px 15px 20px 5px #39200b35;
+  user-select: none;
+}
+.dwell-shell,
+.dwell-light {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  pointer-events: none;
+}
+.dwell-shell {
+  overflow: visible;
+}
+.dwell-light {
+  z-index: 2;
+  mix-blend-mode: soft-light;
+  box-shadow: inset 5px 9px 17px #160e04;
+}
+.dwell-length,
+.dwell-width {
+  white-space: nowrap;
+  position: absolute;
+  color: #686055;
+  background: #f6f3ed;
+  font-size: 12px;
+  padding: 2px 9px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.dwell-length {
+  left: 50%;
+  top: -6.36%;
+  transform: translate(-50%, -50%);
+}
+.dwell-width {
+  left: 104.375%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+.dwell-app .dwell-piece {
+  position: absolute;
+  touch-action: none;
+  cursor: grab;
+  filter: drop-shadow(3px 6px 4px #331b0b66) drop-shadow(0 1px 1px #2a190e70);
+}
+.dwell-app .dwell-rug {
+  filter: drop-shadow(1px 2px 2px #32170855);
+}
+.dwell-piece > svg,
+.dwell-outline {
+  pointer-events: none;
+}
+.dwell-app .dwell-piece:active {
+  cursor: grabbing;
+}
+.dwell-app .dwell-piece:focus-visible {
+  outline-offset: 7px;
+}
+.dwell-outline {
+  position: absolute;
+  inset: -4px;
+  border: 2px solid #ae4320;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px #fffc;
+}
+.dwell-invalid .dwell-outline {
+  background: #c62a2244;
+  border-color: #bc1508;
+}
+.dwell-outline i {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid #b44925;
+  background: white;
+}
+.dwell-outline i:nth-child(odd) {
+  left: -5px;
+}
+.dwell-outline i:nth-child(even) {
+  right: -5px;
+}
+.dwell-outline i:nth-child(-n + 2) {
+  top: -5px;
+}
+.dwell-outline i:nth-child(n + 3) {
+  bottom: -5px;
+}
+.dwell-bottom {
+  position: relative;
+  align-self: center;
+  margin-bottom: 28px;
+  max-width: 96%;
+  min-height: 78px;
+}
+.dwell-status:not(:empty),
+.dwell-nudge,
+.dwell-inspector,
+.dwell-hint {
+  background: var(--dwell-paper);
+  border: 1px solid #e4dbce;
+  border-radius: 17px;
+  box-shadow:
+    0 7px 25px #553b2414,
+    0 2px 4px #553b240a;
+}
+.dwell-inspector {
+  padding: 12px 18px;
+  gap: 19px;
+  min-height: 78px;
+}
+.dwell-description {
+  gap: 12px;
+}
+.dwell-description strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+.dwell-description p {
+  font-size: 12px;
+  margin-top: 2px;
+}
+.dwell-thumb {
+  background: #f2ece4;
+  width: 57px;
+  height: 50px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+}
+.dwell-swatches {
+  border-inline: 1px solid var(--dwell-line);
+  padding: 0 16px;
+}
+.dwell-app .dwell-swatches button {
+  height: 36px;
+  width: 35px;
+  border-radius: 50%;
+}
+.dwell-swatches span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #3a281523;
+}
+.dwell-swatches button[aria-pressed="true"] span {
+  outline: 1.5px solid var(--dwell-ink);
+  outline-offset: 3px;
+}
+.dwell-commands button:last-child {
+  color: var(--dwell-rust);
+}
+.dwell-nudge,
+.dwell-status:not(:empty) {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(100% + 9px);
+  padding: 6px 14px;
+  font-size: 13px;
+  white-space: nowrap;
+  z-index: 2;
+}
+.dwell-nudge {
+  gap: 6px;
+}
+.dwell-status:not(:empty) {
+  z-index: 3;
+  background: #89381e;
+  color: white;
+  white-space: normal;
+  width: max-content;
+  max-width: 88cqw;
+  pointer-events: none;
+}
+.dwell-app .dwell-hint {
+  padding: 16px;
+  text-align: center;
+}
+@container dwell-frame (max-width:980px) {
+  .dwell-thumb {
+    display: none;
+  }
+  .dwell-inspector {
+    padding: 10px;
+    gap: 8px;
+  }
+  .dwell-swatches {
+    padding: 0 6px;
+  }
+  .dwell-tools button span {
+    display: none;
+  }
+  .dwell-app .dwell-tools button {
+    padding: 0;
+  }
+  .dwell-heading {
+    padding: 20px 18px 0;
+  }
+}
+@container dwell-frame (max-width:830px) {
+  .dwell-workspace {
+    height: auto;
+    grid-template: "bar" 60px "main" auto "catalogue" auto / minmax(0, 1fr);
+  }
+  .dwell-header {
+    padding: 0 14px;
+    gap: 14px;
+  }
+  .dwell-logo {
+    font-size: 28px;
+    gap: 6px;
+  }
+  .dwell-logo svg {
+    width: 25px;
+  }
+  .dwell-project {
+    padding-left: 14px;
+    font-size: 12px;
+  }
+  .dwell-project :is(span, svg) {
+    display: none;
+  }
+  .dwell-app .dwell-actions .dwell-primary {
+    padding: 0 11px;
+    margin-left: 4px;
+    font-size: 12px;
+  }
+  .dwell-app h1 {
+    font-size: 26px;
+  }
+  .dwell-heading p {
+    font-size: 12px;
+  }
+  .dwell-stage {
+    flex: none;
+    height: min(74cqw, 530px);
+  }
+  .dwell-plan {
+    width: min(84cqw, 117cqh);
+  }
+  .dwell-bottom {
+    margin-bottom: 16px;
+  }
+  .dwell-catalogue {
+    border: 0;
+    border-top: 1px solid var(--dwell-line);
+    padding: 20px;
+  }
+  .dwell-grid {
+    overflow: visible;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .dwell-search {
+    margin: 12px 0;
+  }
+  .dwell-tabs {
+    justify-content: flex-start;
+    gap: 8px;
+    padding-bottom: 10px;
+  }
+  .dwell-app .dwell-tabs button {
+    padding: 0 15px;
+    height: 36px;
+  }
+  .dwell-app h2 {
+    font-size: 24px;
+  }
+  .dwell-preview .dwell-main {
+    min-height: calc(100dvh - 108px);
+  }
+  .dwell-preview .dwell-stage {
+    flex: auto;
+  }
+}
+@container dwell-frame (max-width:540px) {
+  .dwell-project {
+    display: none;
+  }
+  .dwell-heading {
+    padding: 16px 12px 0;
+  }
+  .dwell-tools {
+    gap: 5px;
+    font-size: 12px;
+  }
+  .dwell-app .dwell-picker select {
+    padding: 0 23px 0 31px;
+  }
+  .dwell-sample {
+    width: 16px;
+    height: 16px;
+    left: 8px;
+  }
+  .dwell-picker svg {
+    right: 6px;
+  }
+  .dwell-bottom {
+    width: calc(100% - 24px);
+    min-height: 102px;
+  }
+  .dwell-inspector {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 9px 12px 3px;
+    gap: 5px;
+  }
+  .dwell-swatches {
+    border: 0;
+    padding: 0;
+  }
+  .dwell-commands {
+    grid-column: 1/-1;
+    border-top: 1px solid var(--dwell-line);
+    justify-content: space-around;
+    padding-top: 3px;
+  }
+  .dwell-app .dwell-commands button {
+    width: 23%;
+  }
+  .dwell-description strong {
+    font-size: 14px;
+  }
+  .dwell-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dwell-image {
+    aspect-ratio: 1.3;
+  }
+  .dwell-length,
+  .dwell-width {
+    font-size: 10px;
+    padding: 0 5px;
+  }
+  .dwell-status:not(:empty) {
+    bottom: calc(100% + 55px);
+    text-align: center;
+  }
+  .dwell-app .dwell-tabs button {
+    padding: 0 11px;
+  }
+  .dwell-catalogue {
+    padding: 16px;
+  }
+  .dwell-thumb {
+    display: none;
+  }
+}
+@container dwell-frame (max-width:360px) {
+  .dwell-app h1 {
+    font-size: 22px;
+  }
+  .dwell-header {
+    padding: 0 9px;
+    gap: 5px;
+  }
+  .dwell-app .dwell-swatches button {
+    width: 32px;
+  }
+  .dwell-tabs {
+    gap: 3px;
+  }
+  .dwell-inspector {
+    padding-inline: 7px;
+  }
+  .dwell-app .dwell-actions button {
+    min-width: 33px;
+  }
+}
+.dwell-rug {
+  z-index: 0;
+}
+.dwell-piece:not(.dwell-rug) {
+  z-index: 1;
+}
+.dwell-moving .dwell-status:not(:empty) {
+  bottom: calc(100% + 68px);
+}
+.dwell-app .dwell-piece:disabled {
+  touch-action: auto;
+}
