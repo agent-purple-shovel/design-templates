@@ -66,6 +66,13 @@ test("filter the map and cards, shortlist a pin, compare and undo", async (t) =>
   await budget("Up to $1m");
   assert.equal(count(".habitat-pin"), 1);
   assert.match(find("article").textContent, /7 Arden Lane/);
+  const details = find('[aria-label="Details for 7 Arden Lane"]');
+  await act(() => details.focus());
+  assert.equal(find("article").dataset.active, "true");
+  assert.equal(find(".habitat-pin").dataset.active, "true");
+  await act(() => details.blur());
+  assert.equal(find("article").dataset.active, "false");
+  assert.equal(find(".habitat-pin").dataset.active, "false");
   await click(".habitat-pin");
   assert.match(find("dialog[open]").textContent, /7 Arden Lane/);
   await click("dialog .habitat-save");

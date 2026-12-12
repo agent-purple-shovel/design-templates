@@ -160,14 +160,14 @@ export default function App() {
     shortlist(savedOnly);
     reset();
     setPhoneMap(false);
-    highlight();
+    highlight(undefined);
     if (list.current) list.current.scrollTop = 0;
   }
   function toggle(id: number) {
     setSaved((prev) =>
       prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
     );
-    highlight();
+    highlight(undefined);
   }
   function open(home?: Home) {
     setOpened(true);
@@ -322,9 +322,9 @@ export default function App() {
                     className="habitat-card"
                     data-active={active === home.id}
                     onMouseEnter={() => highlight(home.id)}
-                    onMouseLeave={() => highlight()}
+                    onMouseLeave={() => highlight(undefined)}
                     onFocus={() => highlight(home.id)}
-                    onBlur={() => highlight()}
+                    onBlur={() => highlight(undefined)}
                   >
                     <Portrait id={home.id} />
                     {home.id < 2 && <span className="habitat-new">New</span>}

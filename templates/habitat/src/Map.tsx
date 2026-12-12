@@ -212,7 +212,7 @@ type Props = {
   results: Home[];
   saved: number[];
   active?: number;
-  highlight: (id?: number) => void;
+  highlight: (id: number | undefined) => void;
   open: (home: Home) => void;
 };
 export default function MapView({
@@ -283,7 +283,7 @@ export default function MapView({
               data-active={active === home.id}
               style={{ left: home.x + "%", top: home.y + "%" }}
               onMouseEnter={() => highlight(home.id)}
-              onMouseLeave={() => highlight()}
+              onMouseLeave={() => highlight(undefined)}
               onClick={() => open(home)}
             >
               {saved.includes(home.id) && (
