@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import ts from "typescript";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
@@ -6,6 +8,24 @@ import { createRoot } from "react-dom/client";
 import App from "./src/App.tsx";
 import { chapters } from "./src/story.ts";
 import { locations } from "./src/map.ts";
+
+test("Studio can import each ink colour as a separate exported constant", () => {
+  // Studio's Sucrase loader loses later bindings in grouped exports.
+  const source = readFileSync(new URL("./src/ink.ts", import.meta.url), "utf8");
+  const file = ts.createSourceFile("ink.ts", source, ts.ScriptTarget.Latest);
+  const colours = new Set(["paper", "blue", "green", "red"]);
+  for (const statement of file.statements) {
+    if (!ts.isVariableStatement(statement)) continue;
+    const { declarations, flags } = statement.declarationList;
+    if (declarations.length !== 1 || !(flags & ts.NodeFlags.Const)) continue;
+    if (
+      !statement.modifiers?.some((m) => m.kind === ts.SyntaxKind.ExportKeyword)
+    )
+      continue;
+    colours.delete(declarations[0].name.getText(file));
+  }
+  assert.deepEqual([...colours], [], "Each colour needs its own export const");
+});
 
 async function edition(t, story = chapters, phone = false) {
   const { window } = new JSDOM('<div id="root"></div>');
