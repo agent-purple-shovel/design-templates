@@ -741,3 +741,43 @@
     display: none;
   }
 }
+@supports (appearance: base-select) {
+  .statute-dialog select,
+  .statute-dialog select::picker(select) {
+    appearance: base-select;
+  }
+  .statute-dialog select {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .statute-dialog select::picker(select) {
+    background: white;
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    padding: 5px;
+    margin-block: 5px;
+    box-shadow: 0 8px 24px #0002;
+    max-height: min(45dvh, 320px);
+    max-width: calc(100vw - 16px);
+  }
+  .statute-dialog select option {
+    padding: 9px 12px;
+    min-height: 40px;
+    border-radius: 2px;
+    font: 500 14px/1.4 system-ui;
+    cursor: pointer;
+  }
+  .statute-dialog select option:checked {
+    color: var(--green);
+    font-weight: 650;
+  }
+  .statute-dialog select option:is(:hover, :focus-visible, :checked) {
+    background: color-mix(in srgb, var(--green) 10%, white);
+  }
+  .statute-dialog select option:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: -2px;
+  }
+}
