@@ -1,0 +1,118 @@
+.overprint {
+  font-family: Arial, sans-serif;
+}
+.overprint :is(button, select):enabled {
+  cursor: pointer;
+}
+.overprint :focus-visible {
+  outline: 3px solid #114bea !important;
+  outline-offset: 4px !important;
+}
+.mat {
+  background:
+    radial-gradient(#0002 0.75px, transparent 0.8px) 0 0 / 13px 13px,
+    #e6e5df;
+  padding: 26px 24px 12px;
+  border-bottom: 1px solid #0003;
+}
+.sheet {
+  width: min(100%, 22dvh);
+}
+.slip {
+  max-width: 510px;
+  margin: auto;
+  width: 100%;
+}
+.slip :is(button, select) {
+  scroll-margin-top: calc(30dvh + 110px);
+}
+.sold::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom right,
+    transparent 49%,
+    #0008 50%,
+    transparent 52%
+  );
+}
+@media (min-width: 64rem) {
+  .press {
+    grid-template-columns: 1fr clamp(410px, 33vw, 510px);
+  }
+  .mat {
+    top: 68px;
+    padding: 36px 36px 20px;
+    height: calc(100dvh - 68px);
+    min-height: 410px;
+    border-bottom: 0;
+    border-right: 1px solid #0003;
+  }
+  .sheet {
+    width: min(100%, max(200px, calc(75dvh - 156px)));
+  }
+}
+@media (max-width: 365px) {
+  .slip {
+    padding-inline: 14px;
+  }
+  .overprint header button {
+    padding-inline: 8px;
+    gap: 5px;
+    font-size: 13px;
+  }
+  .slip select {
+    font-size: 12px;
+  }
+  .overprint header {
+    padding-inline: 10px;
+  }
+}
+@media (min-width: 64rem) {
+  .overprint header {
+    position: sticky;
+    top: 0;
+    background: inherit;
+    z-index: 20;
+  }
+
+  .slip :is(button, select) {
+    scroll-margin-top: 84px;
+  }
+}
+@media (min-width: 64rem) and (max-height: 830px) {
+  .slip {
+    padding-block: 16px;
+  }
+  .slip fieldset,
+  .slip dl,
+  .slip > button {
+    margin-top: 16px;
+  }
+  .slip > div:first-child {
+    padding-bottom: 10px;
+  }
+  .slip > div:nth-child(2),
+  .slip dl {
+    padding-top: 10px;
+  }
+  .slip h1 {
+    font-size: 30px;
+  }
+}
+@media (min-width: 64rem) and (max-height: 755px) {
+  .slip fieldset,
+  .slip dl,
+  .slip > button {
+    margin-top: 10px;
+  }
+  .slip fieldset > div,
+  .slip fieldset > p,
+  .slip dl > * {
+    margin-top: 5px;
+  }
+  .slip dl {
+    row-gap: 0;
+  }
+}
