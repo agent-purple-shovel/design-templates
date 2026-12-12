@@ -1,0 +1,525 @@
+.redline-root {
+  --redline-ink: #fff4dc;
+  --redline-signal: #ff4825;
+  --redline-edge: 5vw;
+  background: #101011;
+  color: var(--redline-ink);
+  font:
+    bold 13px/1.2 Arial,
+    sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  isolation: isolate;
+}
+.redline-root * {
+  box-sizing: border-box;
+}
+.redline-root :is(h1, h2, p) {
+  margin: 0;
+}
+.redline-root button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  font: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0;
+}
+.redline-root :focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
+}
+.redline-stage {
+  position: relative;
+  flex: 1;
+  min-height: max(570px, 44vw);
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(#ae2116, #ff6128 54%, #391618 65%, #111 85%);
+}
+.redline-scene,
+.redline-scene canvas,
+.redline-noise,
+.redline-stage:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.redline-scene {
+  z-index: -2;
+}
+.redline-noise {
+  opacity: 0.24;
+  mix-blend-mode: overlay;
+}
+.redline-stage:after {
+  content: "";
+  background: linear-gradient(
+    #21060455,
+    transparent 24%,
+    transparent 67%,
+    #0b090b26 75%,
+    #0c0b0de8
+  );
+  z-index: -1;
+}
+.redline-nav,
+.redline-data,
+.redline-controls,
+.redline-dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.redline-nav,
+.redline-data,
+.redline-title {
+  position: absolute;
+  left: var(--redline-edge);
+  right: var(--redline-edge);
+}
+.redline-nav {
+  top: 3.8%;
+}
+.redline-nav > div,
+.redline-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.redline-brand {
+  font-size: 21px;
+  letter-spacing: -1px;
+  font-style: italic;
+  font-weight: 1000;
+}
+.redline-brand svg {
+  width: 48px;
+}
+.redline-nav button {
+  padding: 0 20px;
+  border: 1px solid #ffe6c587;
+  border-radius: 40px;
+  background: #47060038;
+}
+.redline-nav button:first-child:not(:only-child) {
+  gap: 10px;
+}
+.redline-nav button:last-child svg {
+  margin-left: 11px;
+}
+.redline-nav button:last-child span {
+  white-space: pre;
+}
+.redline-nav button:hover {
+  background: var(--redline-ink);
+  color: #261414;
+}
+.redline-title {
+  top: 16%;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font: 700 clamp(12px, 1vw, 17px) monospace;
+}
+.redline-title div {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+}
+.redline-title b,
+.redline-map b {
+  opacity: 0.7;
+}
+.redline-title i {
+  width: 2.8em;
+  height: 1.04em;
+  transform: skewX(-18deg);
+  background: repeating-conic-gradient(currentColor 0 25%, transparent 0 50%) 0
+    0/0.7em 0.7em;
+}
+.redline-title h1 {
+  width: min(54vw, max(469px, calc((100svh - 135px) * 0.86)));
+  margin: 1.2vw 0 1vw -0.4vw;
+}
+.redline-title svg,
+.redline-car {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.redline-title p {
+  letter-spacing: 0.12em;
+}
+.redline-profile {
+  position: absolute;
+  width: min(72vw, max(812px, calc((100svh - 135px) * 1.49)));
+  right: 3%;
+  top: 61%;
+  translate: 0 -50%;
+}
+.redline-rear {
+  position: absolute;
+  bottom: 11%;
+  width: min(37vw, max(365px, calc((100svh - 135px) * 0.67)));
+  left: 50%;
+  translate: -50%;
+}
+.redline-hood {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 20%;
+}
+.redline-running .redline-spin {
+  animation: redline-roll 0.31s linear infinite;
+}
+@keyframes redline-roll {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+.redline-data {
+  bottom: 5%;
+  align-items: end;
+  font: 700 12px/1.1 monospace;
+  letter-spacing: 0.08em;
+}
+.redline-speed {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  text-shadow: 0 2px 8px #130808;
+}
+.redline-speed strong,
+.redline-speed em {
+  font:
+    1000 italic clamp(64px, 6.3vw, 124px)/0.93 Arial,
+    sans-serif;
+  letter-spacing: -0.07em;
+}
+.redline-speed em {
+  font-size: 2.3em;
+  margin-left: 12px;
+  letter-spacing: 0;
+}
+.redline-revs {
+  display: flex;
+  gap: 3px;
+  transform: skewX(-19deg);
+  margin-top: 11px;
+}
+.redline-revs i {
+  height: 10px;
+  flex: 1;
+  background: currentColor;
+}
+.redline-revs i:nth-child(n + 21) {
+  background: var(--redline-signal);
+}
+.redline-map {
+  text-align: right;
+  text-transform: uppercase;
+  text-shadow: 0 2px 6px black;
+}
+.redline-map svg {
+  width: clamp(125px, 12vw, 220px);
+  margin: 0 0 6px auto;
+  display: block;
+  filter: drop-shadow(0 1px 3px #000);
+}
+.redline-controls {
+  position: relative;
+  padding: 22px var(--redline-edge);
+  gap: 4vw;
+  border-top: 1px solid #ffffff29;
+  font-family: monospace;
+  font-weight: normal;
+}
+.redline-playback {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.redline-root .redline-play {
+  width: 60px;
+  height: 60px;
+  background: var(--redline-signal);
+  color: #100d0c;
+  border-radius: 50%;
+}
+.redline-root .redline-play:hover {
+  background: var(--redline-ink);
+}
+.redline-clock {
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: -0.04em;
+}
+.redline-clock small {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  margin-top: 5px;
+  color: #b5b2ae;
+}
+.redline-strip {
+  flex: 1;
+}
+.redline-slider {
+  height: 44px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: repeating-linear-gradient(
+      to right,
+      #ffffff50 0 1px,
+      transparent 1px 10px
+    )
+    top left/100% 8px no-repeat;
+}
+.redline-slider:before,
+.redline-slider div {
+  position: absolute;
+  content: "";
+  height: 4px;
+  width: 100%;
+  background: #524e4e;
+}
+.redline-slider div {
+  background: var(--redline-signal);
+}
+.redline-slider input {
+  appearance: none;
+  margin: 0;
+  width: calc(100% + 16px);
+  left: -8px;
+  position: absolute;
+  height: 44px;
+  background: transparent;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.redline-slider input::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--redline-signal);
+}
+.redline-slider input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--redline-signal);
+}
+.redline-sectors {
+  display: flex;
+  margin-top: -6px;
+}
+.redline-sectors button {
+  justify-content: start;
+  position: relative;
+  gap: 12px;
+  font-weight: 700;
+  color: #cbc9c5;
+}
+.redline-sectors span {
+  font-weight: 400;
+  color: #b0adaa;
+}
+.redline-sectors [aria-current="true"],
+.redline-sectors button:hover,
+.redline-playback button + button:hover,
+.redline-dialog button:hover {
+  color: var(--redline-signal);
+}
+.redline-sectors button + button:before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 9px);
+  height: 15px;
+  width: 2px;
+  background: var(--redline-ink);
+  pointer-events: none;
+}
+.redline-distance {
+  position: absolute;
+  right: var(--redline-edge);
+  bottom: 36px;
+  font-size: 12px;
+  color: #c4bfbc;
+}
+.redline-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(94vw, 550px);
+  padding: 0;
+  background: #171619;
+  color: var(--redline-ink);
+  border: 1px solid #ffffff40;
+}
+.redline-dialog::backdrop {
+  background: #0d080bbb;
+}
+.redline-dialog > div {
+  padding: clamp(16px, 3vw, 32px);
+}
+.redline-dialog header {
+  font: 700 13px monospace;
+  letter-spacing: 0.1em;
+  color: var(--redline-signal);
+}
+.redline-dialog h2 {
+  font-size: clamp(25px, 4vw, 40px);
+  letter-spacing: -0.05em;
+}
+.redline-dialog p {
+  font-weight: 400;
+  color: #cec8c4;
+  margin: 12px 0 24px;
+}
+.redline-dialog table {
+  width: 100%;
+  border-collapse: collapse;
+  font: normal clamp(12px, 2vw, 16px) monospace;
+  text-align: right;
+}
+.redline-dialog tr {
+  border-bottom: 1px solid #ffffff2b;
+  height: 54px;
+}
+.redline-dialog th:first-child {
+  text-align: left;
+}
+.redline-dialog button {
+  gap: 6px;
+}
+.redline-dialog tbody tr:last-child {
+  color: var(--redline-signal);
+}
+@media (max-width: 960px) {
+  .redline-distance {
+    display: none;
+  }
+  .redline-profile {
+    width: min(81vw, max(790px, calc((100svh - 135px) * 1.45)));
+    right: 1%;
+  }
+  .redline-title h1 {
+    width: min(64vw, max(480px, calc((100svh - 135px) * 0.88)));
+  }
+}
+@media (max-width: 700px), (max-aspect-ratio: 4/5) {
+  .redline-stage {
+    min-height: 545px;
+  }
+  .redline-nav {
+    top: 2.5%;
+  }
+  .redline-brand {
+    font-size: 15px;
+  }
+  .redline-brand svg {
+    width: 32px;
+  }
+  .redline-nav > div {
+    gap: 6px;
+  }
+  .redline-nav button {
+    padding: 0 13px;
+    font-size: 12px;
+  }
+  .redline-nav button span {
+    display: none;
+  }
+  .redline-nav button:last-child svg {
+    margin-left: 4px;
+  }
+  .redline-title {
+    top: 17%;
+    font-size: 11px;
+  }
+  .redline-title h1 {
+    width: min(91vw, max(330px, calc((100svh - 170px) * 0.61)));
+    margin: min(3vw, 15px) 0;
+  }
+  .redline-profile {
+    width: min(98vw, max(752px, calc((100svh - 135px) * 1.38)));
+    right: 1%;
+    top: 63%;
+  }
+  .redline-rear {
+    width: min(69vw, max(338px, calc((100svh - 135px) * 0.62)));
+    bottom: 18%;
+  }
+  .redline-data {
+    font-size: 10px;
+    bottom: 5%;
+  }
+  .redline-speed {
+    gap: 5px;
+  }
+  .redline-speed strong {
+    font-size: clamp(44px, 12vw, 65px);
+  }
+  .redline-speed em {
+    font-size: 21px;
+    margin-left: 4px;
+  }
+  .redline-revs {
+    gap: 2px;
+  }
+  .redline-revs i {
+    height: 7px;
+  }
+  .redline-map {
+    letter-spacing: 0;
+  }
+  .redline-map svg {
+    width: 105px;
+  }
+  .redline-controls {
+    display: block;
+    padding: 16px var(--redline-edge) 5px;
+  }
+  .redline-playback {
+    margin-bottom: 17px;
+  }
+  .redline-clock {
+    margin-left: auto;
+    font-size: 15px;
+  }
+  .redline-clock small {
+    display: inline;
+  }
+  .redline-root .redline-play {
+    width: 49px;
+    height: 49px;
+  }
+  .redline-sectors button {
+    gap: 5px;
+    font-size: 12px;
+  }
+  .redline-sectors button:last-child {
+    justify-content: end;
+  }
+  .redline-sectors button + button:before {
+    left: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .redline-running .redline-spin {
+    animation: none;
+  }
+}
