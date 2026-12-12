@@ -55,12 +55,12 @@ test("resume, seek, practise, and retry a quiz without duplicating credit", asyn
   await click("Show course content");
   const seek = get('[aria-label="Seek lesson"]');
   await act(() => {
-    seek.value = "12";
+    seek.value = "12.5";
     seek.dispatchEvent(new window.Event("input", { bubbles: true }));
   });
   await click("Next lesson");
   await click("Previous lesson");
-  assert.equal(get('[aria-label="Seek lesson"]').value, "12");
+  assert.equal(get('[aria-label="Seek lesson"]').value, "12.5");
   await click("Exercise");
   await click("Cobalt");
   assert.match(document.body.textContent, /Try again/);

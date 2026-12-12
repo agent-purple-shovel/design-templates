@@ -149,7 +149,7 @@ function Quiz({
 }
 export default function App() {
   const [index, setIndex] = useState(2);
-  const [positions, setPositions] = useState(
+  const [positions, setPositions] = useState<number[]>(
     lessons.map((_, i) => (i === 2 ? 6 : 0)),
   );
   const [done, setDone] = useState([0, 1]);
