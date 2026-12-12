@@ -26,6 +26,9 @@ export function Dispatch({
         <label>
           Reassign to
           <select
+            onKeyDown={(event) => {
+              if (event.key === "Escape") event.stopPropagation();
+            }}
             value={choice}
             onChange={(e) => choose(Number(e.target.value))}
           >

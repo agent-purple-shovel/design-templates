@@ -746,3 +746,43 @@
     display: none;
   }
 }
+@supports (appearance: base-select) {
+  .meridian-box select,
+  .meridian-box select::picker(select) {
+    appearance: base-select;
+  }
+  .meridian-box select {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .meridian-box select::picker(select) {
+    background: white;
+    color: #172136;
+    border: 1px solid var(--meridian-line);
+    border-radius: 10px;
+    padding: 5px;
+    margin-block: 5px;
+    box-shadow: 0 8px 24px #0002;
+    max-height: min(45dvh, 320px);
+    max-width: calc(100vw - 16px);
+  }
+  .meridian-box select option {
+    padding: 9px 12px;
+    min-height: 40px;
+    border-radius: 7px;
+    font: 500 14px/1.4 system-ui;
+    cursor: pointer;
+  }
+  .meridian-box select option:checked {
+    color: var(--meridian-blue);
+    font-weight: 650;
+  }
+  .meridian-box select option:is(:hover, :focus-visible, :checked) {
+    background: color-mix(in srgb, var(--meridian-blue) 10%, white);
+  }
+  .meridian-box select option:focus-visible {
+    outline: 2px solid var(--meridian-blue);
+    outline-offset: -2px;
+  }
+}

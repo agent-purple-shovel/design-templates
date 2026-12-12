@@ -83,6 +83,15 @@ test("dispatch prevents conflicts and offline assignments, persists when switchi
   await click("Dispatch");
   await click("Fitzroy North");
   const select = find("select");
+  await act(() =>
+    select.dispatchEvent(
+      new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+    ),
+  );
+  assert.ok(
+    find(".meridian-open select"),
+    "dismissing the picker keeps dispatch open",
+  );
   assert.ok(find(".meridian-box .meridian-primary").disabled);
   for (const i of [0, 1, 7])
     assert.ok(select.querySelector(`option[value="${i}"]`).disabled);
