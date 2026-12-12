@@ -81,16 +81,17 @@ export default function App() {
     const node = stage.current!;
     let total = 0,
       previous = -Infinity,
-      locked = false;
+      lockedUntil = -Infinity;
     function wheel(e: WheelEvent) {
       if (e.ctrlKey || e.defaultPrevented || guide.current?.open || !e.deltaY)
         return;
       if (e.timeStamp - previous > 170) {
         total = 0;
-        locked = false;
+        lockedUntil = -Infinity;
       }
       previous = e.timeStamp;
       const delta = e.deltaY * (e.deltaMode ? 40 : 1);
+      const locked = e.timeStamp < lockedUntil;
       const active = Number(node.dataset.chapter);
       if (
         !locked &&
@@ -101,8 +102,10 @@ export default function App() {
       if (locked) return;
       total += delta;
       if (Math.abs(total) >= 32) {
-        locked = true;
+        lockedUntil = e.timeStamp + 550;
+
         const direction = Math.sign(total);
+        total = 0;
         setChapter((n) => Math.max(0, Math.min(last, n + direction)));
         reset();
       }

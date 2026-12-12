@@ -114,3 +114,26 @@ test("a touch swipe changes observation while a horizontal drag orbits", async (
   assert.equal(chapter(), "Lensing");
   assert.equal(get(".event-horizon-orbit button"), null);
 });
+test("continuous scrolling reaches Shadow and can reverse without a pause", async (t) => {
+  const { window, fire, chapter } = await open(t);
+  let time = 0;
+  async function scroll(deltaY) {
+    const event = new window.WheelEvent("wheel", {
+      deltaY,
+      bubbles: true,
+      cancelable: true,
+    });
+    Object.defineProperty(event, "timeStamp", { value: time });
+    time += 100;
+    await fire(event);
+  }
+  await scroll(60);
+  assert.equal(chapter(), "Lensing");
+  time += 200;
+  await scroll(60);
+  assert.equal(chapter(), "Accretion");
+  for (let i = 0; i < 6; i++) await scroll(60);
+  assert.equal(chapter(), "Shadow");
+  for (let i = 0; i < 6; i++) await scroll(-60);
+  assert.equal(chapter(), "Accretion");
+});
