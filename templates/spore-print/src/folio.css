@@ -1,0 +1,417 @@
+.folio {
+  --ink: #282f24;
+  --rust: #963c21;
+  --line: #bfb6a0;
+  --paper: #f6f0df;
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    17px/1.4 Georgia,
+    "Times New Roman",
+    serif;
+  position: relative;
+  isolation: isolate;
+}
+.folio::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 45% 20%, #fff9ec96, transparent 75%),
+    repeating-radial-gradient(
+      ellipse at 20% 40%,
+      #79511b15 0 0.45px,
+      transparent 0.8px 2px
+    );
+  background-size:
+    auto,
+    4px 5px;
+}
+.folio button {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.folio button:focus-visible {
+  outline: 3px solid var(--rust);
+  outline-offset: 3px;
+}
+.folio .sheet {
+  width: 92%;
+  max-width: 1160px;
+}
+.folio header {
+  padding: 19px 0;
+  border-bottom: 3px double var(--ink);
+}
+.folio h1 {
+  font-size: clamp(32px, 3vw, 46px);
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+.folio em,
+.folio .subtitle {
+  font-style: italic;
+  color: #615b49;
+}
+.folio .subtitle {
+  border-left: 1px solid var(--line);
+  padding-left: 17px;
+  margin-left: 6px;
+}
+.print-mark {
+  width: 59px;
+}
+.quiz {
+  padding: 26px 0 34px;
+}
+.folio .steps {
+  gap: 30px;
+}
+.folio .steps button,
+.folio .reset,
+.folio footer span,
+.folio .row button {
+  font:
+    600 12px/1.4 system-ui,
+    sans-serif;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #645f50;
+  min-height: 35px;
+}
+.steps span {
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  letter-spacing: 0;
+}
+.folio .steps [aria-current],
+.folio .steps button:hover,
+.folio .reset:hover {
+  color: var(--rust);
+}
+.steps [aria-current] span {
+  background: var(--rust);
+  color: var(--paper);
+  border-color: var(--rust);
+}
+.folio h2 {
+  font-size: clamp(36px, 4.4vw, 68px);
+  line-height: 1.1;
+  letter-spacing: -0.047em;
+  margin: 10px 0 24px;
+  outline: none;
+}
+.choices {
+  gap: 12px;
+}
+.folio .choices button {
+  gap: 13px;
+  min-height: 64px;
+  min-width: clamp(130px, 14vw, 175px);
+  font-size: 22px;
+  border: 1px solid #968d74;
+  border-radius: 6px;
+  background: #fffdf642;
+}
+.folio .choices button:last-child {
+  border-style: dashed;
+  color: #615b49;
+  font-style: italic;
+}
+.folio .choices button:hover,
+.folio .study:hover {
+  background: #dcc89133;
+}
+.folio .choices button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--rust);
+  border-color: var(--rust);
+  background: #f4dfc7;
+}
+.results {
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+  min-height: 55px;
+}
+.results h3 {
+  font-size: 24px;
+  letter-spacing: -0.025em;
+}
+.results h3 span {
+  font-size: 16px;
+  color: var(--rust);
+  font-style: italic;
+  margin-left: 5px;
+  vertical-align: top;
+}
+.folio .reset {
+  font-size: 11px;
+}
+.plates {
+  grid-template-columns: repeat(3, 1fr);
+}
+.plates[data-count="2"] {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 800px;
+  margin: auto;
+}
+.plates[data-count="1"] {
+  grid-template-columns: 1fr;
+  max-width: 420px;
+  margin: auto;
+}
+.folio .study {
+  flex-direction: column;
+  position: relative;
+  padding: 16px 2px 20px;
+  gap: 4px;
+}
+.study:nth-child(n + 4) {
+  border-top: 1px solid var(--line);
+}
+.study:not(:nth-child(3n + 1))::before {
+  content: "";
+  position: absolute;
+  inset: 9% auto 9% 0;
+  border-left: 1px solid var(--line);
+}
+.plate {
+  width: 100%;
+  max-width: 310px;
+}
+.folio .caption {
+  display: flex;
+  align-items: baseline;
+  gap: 11px;
+  font-size: clamp(20px, 1.75vw, 26px);
+  letter-spacing: -0.025em;
+}
+.caption i {
+  font-size: 16px;
+  color: var(--rust);
+  letter-spacing: 0;
+}
+.caption svg {
+  align-self: center;
+  color: #756c57;
+}
+.study:hover .caption {
+  color: var(--rust);
+}
+.folio footer {
+  border-top: 3px double var(--ink);
+  padding: 20px 0 32px;
+  align-items: baseline;
+}
+.folio .action {
+  border-radius: 5px;
+  padding: 11px 18px;
+  background: var(--ink);
+  color: var(--paper);
+  margin: 16px 6px 0;
+}
+.folio .action:hover {
+  background: var(--rust);
+}
+.reason {
+  margin-top: 20px;
+  font-style: italic;
+}
+.folio .empty {
+  padding: 45px 0;
+}
+.folio h4 {
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+.folio dialog {
+  width: min(92%, 640px);
+  margin: auto;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 30px;
+  text-align: center;
+  border: 1px solid var(--ink);
+}
+.folio dialog::backdrop {
+  background: #231d14a6;
+}
+.folio .close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 42px;
+  height: 42px;
+}
+.folio dialog h2 {
+  font-size: 38px;
+  margin-bottom: 14px;
+}
+.detail {
+  max-width: 50%;
+  flex: 1;
+}
+.folio dialog p {
+  margin: 10px 0 15px;
+  color: var(--rust);
+  font-style: italic;
+  font-size: 21px;
+}
+.folio .row {
+  border-top: 1px solid var(--line);
+  padding: 4px 0 10px;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+}
+.row div {
+  width: 100%;
+}
+.row span {
+  flex: 1;
+}
+.row[data-different="true"] {
+  background: #e8d8b7;
+}
+.folio .row button {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 700px) {
+  .folio .subtitle {
+    display: none;
+  }
+  .folio header {
+    padding: 12px 0;
+  }
+  .folio em {
+    font-size: 14px;
+  }
+  .print-mark {
+    width: 43px;
+  }
+  .folio .steps {
+    gap: 14px;
+  }
+  .folio .steps button {
+    font-size: 10px;
+    letter-spacing: 0.045em;
+    gap: 4px;
+    min-height: 42px;
+  }
+  .steps span {
+    width: 18px;
+    height: 18px;
+  }
+  .quiz {
+    padding: 9px 0 22px;
+  }
+  .folio h2 {
+    font-size: clamp(28px, 9vw, 42px);
+    margin: 8px 0 20px;
+  }
+  .choices {
+    gap: 8px;
+  }
+  .folio .choices button {
+    min-height: 52px;
+    font-size: 19px;
+    gap: 7px;
+  }
+  .choices svg {
+    max-width: 32px;
+  }
+  .results {
+    min-height: 46px;
+  }
+  .results h3 {
+    font-size: 19px;
+  }
+  .results h3 span {
+    font-size: 13px;
+  }
+  .results em {
+    font-size: 12px;
+  }
+  .plates {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .study:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+  .folio .study::before {
+    display: none;
+  }
+  .folio .study:nth-child(even)::before {
+    display: block;
+    content: "";
+    position: absolute;
+    inset: 9% auto 9% 0;
+    border-left: 1px solid var(--line);
+  }
+  .folio .caption {
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    font-size: 19px;
+  }
+  .caption i {
+    font-size: 13px;
+  }
+  .caption svg {
+    display: none;
+  }
+  .folio .study {
+    padding: 12px 0;
+  }
+  .folio dialog {
+    padding: 30px 10px 14px;
+  }
+  .folio dialog h2 {
+    font-size: 30px;
+  }
+  .folio h4 {
+    font-size: 20px;
+  }
+}
+@media (max-width: 370px) {
+  .folio .steps {
+    gap: 7px;
+  }
+  .results em {
+    max-width: 130px;
+    text-align: right;
+  }
+}
+.folio h2:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.14em;
+}
+@media (min-width: 640px) and (max-width: 810px) {
+  .choices {
+    flex-wrap: wrap;
+  }
+  .folio .choices button {
+    min-width: 110px;
+    gap: 4px;
+    font-size: 18px;
+  }
+}
+.folio .steps b {
+  font-weight: inherit;
+}
+.folio .steps small {
+  display: block;
+  font-size: 0.8em;
+  letter-spacing: 0.06em;
+  color: #69614f;
+}
