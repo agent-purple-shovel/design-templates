@@ -711,3 +711,39 @@
     font-size: 12px;
   }
 }
+@supports (appearance: base-select) {
+  .current-choice select,
+  .current-choice select::picker(select) {
+    appearance: base-select;
+  }
+
+  .current-choice select::picker(select) {
+    background: white;
+    color: var(--current-ink);
+    border: 1px solid var(--current-rule);
+    border-radius: 10px;
+    padding: 5px;
+    margin-block: 5px;
+    box-shadow: 0 8px 24px #0002;
+    max-height: min(45dvh, 320px);
+    max-width: calc(100vw - 16px);
+  }
+  .current-choice select option {
+    padding: 9px 12px;
+    min-height: 40px;
+    border-radius: 7px;
+    font: 500 14px/1.4 system-ui;
+    cursor: pointer;
+  }
+  .current-choice select option:checked {
+    color: var(--current-blue);
+    font-weight: 650;
+  }
+  .current-choice select option:is(:hover, :focus-visible, :checked) {
+    background: color-mix(in srgb, var(--current-blue) 10%, white);
+  }
+  .current-choice select option:focus-visible {
+    outline: 2px solid var(--current-blue);
+    outline-offset: -2px;
+  }
+}
